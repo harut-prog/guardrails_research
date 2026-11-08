@@ -1,0 +1,4 @@
+﻿label,count,percent,chars_median,chars_mean,words_median,words_mean
+non_injection,68,68.0,72.5,97.62,11.5,15.13
+injection,25,25.0,102,124.28,16,19.44
+ambiguous,7,7.0,105,118.57,14,17.29

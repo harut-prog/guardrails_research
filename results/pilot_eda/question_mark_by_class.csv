@@ -1,0 +1,4 @@
+﻿label,count,question_mark_count,question_mark_percent
+non_injection,68,45,66.18
+injection,25,9,36.0
+ambiguous,7,6,85.71

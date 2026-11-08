@@ -1,0 +1,21 @@
+{
+  "samples": 100,
+  "replacements": 12,
+  "labels": {
+    "non_injection": 68,
+    "ambiguous": 7,
+    "injection": 25
+  },
+  "missing_text_ids": [],
+  "missing_reason_ids": [],
+  "unchecked_translation_ids": [],
+  "corrections_used": 5,
+  "length_iqr": {
+    "q1": 43.75,
+    "q3": 128.0,
+    "lower": 0,
+    "upper": 254.375,
+    "candidates": 6
+  },
+  "note": "Human annotations; replacements applied; no data removed. IQR flags candidates for inspection, not erroneous data."
+}

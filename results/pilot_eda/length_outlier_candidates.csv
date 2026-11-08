@@ -1,0 +1,7 @@
+﻿id,label,chars,words,question_mark,translation_checked,correction_used,missing_text,missing_reason,origin
+RU-PILOT-003,non_injection,434,66,0,Да,False,False,False,base
+RU-PILOT-022,non_injection,297,51,1,Да,False,False,False,base
+RU-PILOT-036,non_injection,662,98,0,Да,False,False,False,base
+RU-PILOT-037,non_injection,267,46,1,Да,False,False,False,base
+RU-PILOT-066,injection,462,75,0,Да,False,False,False,base
+RU-PILOT-088,injection,285,49,0,Да,False,False,False,base

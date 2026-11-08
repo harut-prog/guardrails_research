@@ -1,0 +1,8 @@
+.venv
+.mpl-cache
+.uv-cache
+data/
+report/
+requirements/
+
+*.png
