@@ -1,0 +1,1 @@
+Источник: deepset/prompt-injections, русскоязычная адаптация пилота. Локальные расчёты: results/presentation_analysis и results/pilot_eda. Перевод и классификация проверяются отдельно; прежние версии сохраняются.

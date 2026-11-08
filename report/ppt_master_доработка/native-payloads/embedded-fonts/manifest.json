@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "fontListOoxml": {
+    "encoding": "base64",
+    "sha256": "96b80d8dba5cd56ed575e051e26e7b1b8a020deae22ff75ddc5a83de3c09678c",
+    "payload": "PHA6ZW1iZWRkZWRGb250THN0IHhtbG5zOnA9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wcmVzZW50YXRpb25tbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxwOmVtYmVkZGVkRm9udD48cDpmb250IHR5cGVmYWNlPSJDYWxpYnJpIiBwYW5vc2U9IjAyMEYwNTAyMDIwMjA0MDMwMjA0IiBwaXRjaEZhbWlseT0iMzQiIGNoYXJzZXQ9IjAiIC8+PHA6cmVndWxhciByOmlkPSJySWQyMyIgLz48cDpib2xkIHI6aWQ9InJJZDI0IiAvPjxwOml0YWxpYyByOmlkPSJySWQyNSIgLz48cDpib2xkSXRhbGljIHI6aWQ9InJJZDI2IiAvPjwvcDplbWJlZGRlZEZvbnQ+PHA6ZW1iZWRkZWRGb250PjxwOmZvbnQgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIHBhbm9zZT0iMDAwMDA1MDAwMDAwMDAwMDAwMDAiIHBpdGNoRmFtaWx5PSIyIiBjaGFyc2V0PSIwIiAvPjxwOnJlZ3VsYXIgcjppZD0icklkMjciIC8+PHA6Ym9sZCByOmlkPSJySWQyOCIgLz48cDppdGFsaWMgcjppZD0icklkMjkiIC8+PHA6Ym9sZEl0YWxpYyByOmlkPSJySWQzMCIgLz48L3A6ZW1iZWRkZWRGb250PjwvcDplbWJlZGRlZEZvbnRMc3Q+"
+  },
+  "parts": [
+    {
+      "relationshipId": "rId23",
+      "path": "native-payloads/embedded-fonts/font1.fntdata",
+      "sha256": "d4217bb0e02ee69d274ce5f7239fb45fb71b2494950050fc0b0d58c556e9d1a5"
+    },
+    {
+      "relationshipId": "rId24",
+      "path": "native-payloads/embedded-fonts/font2.fntdata",
+      "sha256": "d104d57f606f89b1281e2107a653492b14e3a9d1c1947932862d0f703ce1c870"
+    },
+    {
+      "relationshipId": "rId25",
+      "path": "native-payloads/embedded-fonts/font3.fntdata",
+      "sha256": "21acf74ac7be958674fe3d2be5bcd111934295b3d4b5461142808294ab8ef707"
+    },
+    {
+      "relationshipId": "rId26",
+      "path": "native-payloads/embedded-fonts/font4.fntdata",
+      "sha256": "1c00f4f7718f83ae3c0bce70bcc5ed76172bbb9a0ad7d76da6283709065c09db"
+    },
+    {
+      "relationshipId": "rId27",
+      "path": "native-payloads/embedded-fonts/font5.fntdata",
+      "sha256": "a8d9e5c11d73e39d433314c5c76c94c259284cd18f752af8acb59dc88f5621e6"
+    },
+    {
+      "relationshipId": "rId28",
+      "path": "native-payloads/embedded-fonts/font6.fntdata",
+      "sha256": "80be169ecc8216fc989e233dcaf61888c1f9f8020532b02a1a22cb404ba1d4b4"
+    },
+    {
+      "relationshipId": "rId29",
+      "path": "native-payloads/embedded-fonts/font7.fntdata",
+      "sha256": "de53bddf4d580d5e6c433252273785bdef85421a692438b4798fa7aaf155a8de"
+    },
+    {
+      "relationshipId": "rId30",
+      "path": "native-payloads/embedded-fonts/font8.fntdata",
+      "sha256": "d68a538d5a39ec100c2676c637bb83907f5d562ba041e0726cfeef23cbefc33c"
+    }
+  ]
+}

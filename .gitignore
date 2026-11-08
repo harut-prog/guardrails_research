@@ -2,7 +2,9 @@
 .mpl-cache
 .uv-cache
 data/
-report/
 requirements/
 
 *.png
+*.pdf
+*.pptx
+*.svg

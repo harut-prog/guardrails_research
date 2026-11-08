@@ -1,0 +1,956 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\exports\\ppt_master_доработка_20261108_190845.pptx",
+    "bytes": 2839817
+  },
+  "source": {
+    "svg_slide_count": 16,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "a1583a43a843c795ac4a8b8dea0f1d704e6bbe7cc6b2f793a6159bb72d0214ad",
+      "file_count": 16,
+      "files": [
+        {
+          "file": "authoring-svg-flat/slide_01.svg",
+          "sha256": "461e9b3c8b1e6bdc1f8b9acba3bc418fe915871453fa364f6a004d360346e694"
+        },
+        {
+          "file": "authoring-svg-flat/slide_02.svg",
+          "sha256": "10e21a0d71fe581a9961b9e3fbbfc273da9185f6cbc55a7530b505d6933abf83"
+        },
+        {
+          "file": "authoring-svg-flat/slide_03.svg",
+          "sha256": "250faba1c7edefbb1af87362bef821dde8e1fcd6a98e52babbc399756b521706"
+        },
+        {
+          "file": "authoring-svg-flat/slide_04.svg",
+          "sha256": "7ac3a9840593862b3aa77c532b9542fe7d6a14cdc246322faacc473cceb78576"
+        },
+        {
+          "file": "authoring-svg-flat/slide_05.svg",
+          "sha256": "c6aa6b9edd579f605ff9ba32629e3200ac0303631d903e0a771b2077682e6204"
+        },
+        {
+          "file": "authoring-svg-flat/slide_06.svg",
+          "sha256": "ed93de16dcb814828188bcc0cc5c680826e92afcaa0edbeccd20d5d6d1ed9779"
+        },
+        {
+          "file": "authoring-svg-flat/slide_07.svg",
+          "sha256": "78c537eeaae81293b770a76eb4d1e8dc391b9ebacb4e7348d8be50f8a0c6ea28"
+        },
+        {
+          "file": "authoring-svg-flat/slide_08.svg",
+          "sha256": "dfe40e3853931f149565a5c0b7945a5a674d6c60751fe6e907543825934c5bb5"
+        },
+        {
+          "file": "authoring-svg-flat/slide_09.svg",
+          "sha256": "3258bff0ca170b4ea5211faa9d85a6afa191970f617b0383d72f1de0081163a6"
+        },
+        {
+          "file": "authoring-svg-flat/slide_10.svg",
+          "sha256": "2cb7197a7780a6a57c937e85cbab078435f287d504dfb408560e881689883c5b"
+        },
+        {
+          "file": "authoring-svg-flat/slide_11.svg",
+          "sha256": "71aa804bf4e8203291917055ec4f8d8cd65037f827a34547de3262343592c00d"
+        },
+        {
+          "file": "authoring-svg-flat/slide_12.svg",
+          "sha256": "5e75da58b6ac55287f21e0dbae703a4eb74e26f310324727736411f865b30594"
+        },
+        {
+          "file": "authoring-svg-flat/slide_13.svg",
+          "sha256": "f0ad5a3a4247e45134abc028431b4a31b294256d293c00ce1dfd0de9d9634740"
+        },
+        {
+          "file": "authoring-svg-flat/slide_14.svg",
+          "sha256": "7af789991ad6931128cb9db11a06a060e538bdff2dd4606145348ae8e813e342"
+        },
+        {
+          "file": "authoring-svg-flat/slide_15.svg",
+          "sha256": "5e0cde9cd9722f3b67391426a9d63f9aff4daa2d35f8905d3358a339fe5b64fb"
+        },
+        {
+          "file": "authoring-svg-flat/slide_16.svg",
+          "sha256": "c970c1ca6bd32dcb8616248afd22b70b2fa50abe5297809e00c293c272234989"
+        }
+      ]
+    },
+    "authoring_roundtrip": {
+      "schema": "ppt-master.authoring-roundtrip-materialization.v1",
+      "authoring_root": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat",
+      "manifest_schema": "ppt-master.svg-authoring-ir.v1",
+      "projection_kind": "flat",
+      "materialized_slide_count": 16,
+      "page_plan": null,
+      "totals": {
+        "source_ref_count": 151,
+        "unchanged_refs": 149,
+        "edited_refs": 2,
+        "deleted_refs": 0,
+        "authored_unreferenced": 1,
+        "expanded_vector_uses": 0
+      },
+      "documents": [
+        {
+          "file": "slide_01.svg",
+          "source_file": "slide_01.svg",
+          "source_slide": 1,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:2",
+            "layout:5",
+            "slide:10",
+            "slide:11",
+            "slide:2",
+            "slide:6",
+            "slide:7",
+            "slide:8",
+            "slide:9"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:2",
+            "layout:5",
+            "slide:10",
+            "slide:11",
+            "slide:2",
+            "slide:6",
+            "slide:7",
+            "slide:8",
+            "slide:9"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_02.svg",
+          "source_file": "slide_02.svg",
+          "source_slide": 2,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:2",
+            "slide:215",
+            "slide:216"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:2",
+            "slide:215",
+            "slide:216"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_03.svg",
+          "source_file": "slide_03.svg",
+          "source_slide": 3,
+          "document_unchanged": false,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:146",
+            "slide:217",
+            "slide:218"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:146",
+            "slide:217",
+            "slide:218"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 1,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_04.svg",
+          "source_file": "slide_04.svg",
+          "source_slide": 4,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:144",
+            "slide:219",
+            "slide:256"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:144",
+            "slide:219",
+            "slide:256"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_05.svg",
+          "source_file": "slide_05.svg",
+          "source_slide": 5,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:142",
+            "slide:220",
+            "slide:221"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:142",
+            "slide:220",
+            "slide:221"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_06.svg",
+          "source_file": "slide_06.svg",
+          "source_slide": 6,
+          "document_unchanged": true,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:140",
+            "slide:222",
+            "slide:223",
+            "slide:224"
+          ],
+          "unchanged_refs": 10,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:140",
+            "slide:222",
+            "slide:223",
+            "slide:224"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_07.svg",
+          "source_file": "slide_07.svg",
+          "source_slide": 7,
+          "document_unchanged": true,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:138",
+            "slide:225",
+            "slide:227",
+            "slide:228"
+          ],
+          "unchanged_refs": 10,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:138",
+            "slide:225",
+            "slide:227",
+            "slide:228"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_08.svg",
+          "source_file": "slide_08.svg",
+          "source_slide": 8,
+          "document_unchanged": true,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:136",
+            "slide:229",
+            "slide:231",
+            "slide:232"
+          ],
+          "unchanged_refs": 10,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:136",
+            "slide:229",
+            "slide:231",
+            "slide:232"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_09.svg",
+          "source_file": "slide_09.svg",
+          "source_slide": 9,
+          "document_unchanged": true,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:134",
+            "slide:233",
+            "slide:235",
+            "slide:236"
+          ],
+          "unchanged_refs": 10,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:134",
+            "slide:233",
+            "slide:235",
+            "slide:236"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_10.svg",
+          "source_file": "slide_10.svg",
+          "source_slide": 10,
+          "document_unchanged": true,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:132",
+            "slide:237",
+            "slide:239",
+            "slide:240"
+          ],
+          "unchanged_refs": 10,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:132",
+            "slide:237",
+            "slide:239",
+            "slide:240"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_11.svg",
+          "source_file": "slide_11.svg",
+          "source_slide": 11,
+          "document_unchanged": false,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:130",
+            "slide:241",
+            "slide:243",
+            "slide:244"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:130",
+            "slide:241",
+            "slide:243"
+          ],
+          "edited_refs": 1,
+          "edited_ref_ids": [
+            "slide:244"
+          ],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_12.svg",
+          "source_file": "slide_12.svg",
+          "source_slide": 12,
+          "document_unchanged": true,
+          "source_ref_count": 10,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:128",
+            "slide:245",
+            "slide:247",
+            "slide:248"
+          ],
+          "unchanged_refs": 10,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:128",
+            "slide:245",
+            "slide:247",
+            "slide:248"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_13.svg",
+          "source_file": "slide_13.svg",
+          "source_slide": 13,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:165",
+            "slide:249",
+            "slide:257"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:165",
+            "slide:249",
+            "slide:257"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_14.svg",
+          "source_file": "slide_14.svg",
+          "source_slide": 14,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:214",
+            "slide:250",
+            "slide:251"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:214",
+            "slide:250",
+            "slide:251"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_15.svg",
+          "source_file": "slide_15.svg",
+          "source_slide": 15,
+          "document_unchanged": true,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:212",
+            "slide:252",
+            "slide:253"
+          ],
+          "unchanged_refs": 9,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:212",
+            "slide:252",
+            "slide:253"
+          ],
+          "edited_refs": 0,
+          "edited_ref_ids": [],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        },
+        {
+          "file": "slide_16.svg",
+          "source_file": "slide_16.svg",
+          "source_slide": 16,
+          "document_unchanged": false,
+          "source_ref_count": 9,
+          "source_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:210",
+            "slide:254",
+            "slide:255"
+          ],
+          "unchanged_refs": 8,
+          "unchanged_ref_ids": [
+            "layout:10",
+            "layout:5",
+            "layout:6",
+            "layout:7",
+            "layout:8",
+            "layout:9",
+            "slide:210",
+            "slide:254"
+          ],
+          "edited_refs": 1,
+          "edited_ref_ids": [
+            "slide:255"
+          ],
+          "deleted_refs": 0,
+          "deleted_ref_ids": [],
+          "authored_unreferenced": 0,
+          "expanded_vector_uses": 0,
+          "defs_changed": false,
+          "warnings": []
+        }
+      ],
+      "source_slide_passthrough": {
+        "count": 13,
+        "slides": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "export_summary": {
+        "output_pages": 16,
+        "passthrough": 13,
+        "cloned_passthrough": 0,
+        "patched": 0,
+        "rebuilt": 3
+      }
+    }
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 16,
+    "notes": 15,
+    "masters": 1,
+    "layouts": 8
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "materialized-from-flat-authoring",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "warning"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "НИР Осень\\report\\ppt_master_доработка\\validation\\svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "a1583a43a843c795ac4a8b8dea0f1d704e6bbe7cc6b2f793a6159bb72d0214ad",
+      "file_count": 16,
+      "files": [
+        {
+          "file": "authoring-svg-flat/slide_01.svg",
+          "sha256": "461e9b3c8b1e6bdc1f8b9acba3bc418fe915871453fa364f6a004d360346e694"
+        },
+        {
+          "file": "authoring-svg-flat/slide_02.svg",
+          "sha256": "10e21a0d71fe581a9961b9e3fbbfc273da9185f6cbc55a7530b505d6933abf83"
+        },
+        {
+          "file": "authoring-svg-flat/slide_03.svg",
+          "sha256": "250faba1c7edefbb1af87362bef821dde8e1fcd6a98e52babbc399756b521706"
+        },
+        {
+          "file": "authoring-svg-flat/slide_04.svg",
+          "sha256": "7ac3a9840593862b3aa77c532b9542fe7d6a14cdc246322faacc473cceb78576"
+        },
+        {
+          "file": "authoring-svg-flat/slide_05.svg",
+          "sha256": "c6aa6b9edd579f605ff9ba32629e3200ac0303631d903e0a771b2077682e6204"
+        },
+        {
+          "file": "authoring-svg-flat/slide_06.svg",
+          "sha256": "ed93de16dcb814828188bcc0cc5c680826e92afcaa0edbeccd20d5d6d1ed9779"
+        },
+        {
+          "file": "authoring-svg-flat/slide_07.svg",
+          "sha256": "78c537eeaae81293b770a76eb4d1e8dc391b9ebacb4e7348d8be50f8a0c6ea28"
+        },
+        {
+          "file": "authoring-svg-flat/slide_08.svg",
+          "sha256": "dfe40e3853931f149565a5c0b7945a5a674d6c60751fe6e907543825934c5bb5"
+        },
+        {
+          "file": "authoring-svg-flat/slide_09.svg",
+          "sha256": "3258bff0ca170b4ea5211faa9d85a6afa191970f617b0383d72f1de0081163a6"
+        },
+        {
+          "file": "authoring-svg-flat/slide_10.svg",
+          "sha256": "2cb7197a7780a6a57c937e85cbab078435f287d504dfb408560e881689883c5b"
+        },
+        {
+          "file": "authoring-svg-flat/slide_11.svg",
+          "sha256": "71aa804bf4e8203291917055ec4f8d8cd65037f827a34547de3262343592c00d"
+        },
+        {
+          "file": "authoring-svg-flat/slide_12.svg",
+          "sha256": "5e75da58b6ac55287f21e0dbae703a4eb74e26f310324727736411f865b30594"
+        },
+        {
+          "file": "authoring-svg-flat/slide_13.svg",
+          "sha256": "f0ad5a3a4247e45134abc028431b4a31b294256d293c00ce1dfd0de9d9634740"
+        },
+        {
+          "file": "authoring-svg-flat/slide_14.svg",
+          "sha256": "7af789991ad6931128cb9db11a06a060e538bdff2dd4606145348ae8e813e342"
+        },
+        {
+          "file": "authoring-svg-flat/slide_15.svg",
+          "sha256": "5e0cde9cd9722f3b67391426a9d63f9aff4daa2d35f8905d3358a339fe5b64fb"
+        },
+        {
+          "file": "authoring-svg-flat/slide_16.svg",
+          "sha256": "c970c1ca6bd32dcb8616248afd22b70b2fa50abe5297809e00c293c272234989"
+        }
+      ]
+    },
+    "summary": {
+      "total": 16,
+      "passed": 15,
+      "warnings": 1,
+      "errors": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 3,
+        "issues": [
+          {
+            "file": "slide_03.svg",
+            "message": "Cannot verify owning frame for edited <text> (x=310, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+          },
+          {
+            "file": "slide_03.svg",
+            "message": "Cannot verify owning frame for edited <text> (x=582, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+          },
+          {
+            "file": "slide_03.svg",
+            "message": "Cannot verify owning frame for edited <text> (x=854, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Arial",
+        "Calibri",
+        "Calibri, sans-serif",
+        "Montserrat, Calibri, sans-serif",
+        "Montserrat, sans-serif"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": [
+        {
+          "stack": "Montserrat, Calibri, sans-serif",
+          "role": "latin",
+          "typeface": "Montserrat"
+        },
+        {
+          "stack": "Montserrat, sans-serif",
+          "role": "latin",
+          "typeface": "Montserrat"
+        }
+      ]
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 0,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "transition": {
+      "effect": null,
+      "effect_options": {},
+      "duration": 0.0,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.4,
+      "stagger": 0.5,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": null,
+  "conversion_trace_path": null
+}

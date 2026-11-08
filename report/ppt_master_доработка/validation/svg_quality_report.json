@@ -1,0 +1,492 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "a1583a43a843c795ac4a8b8dea0f1d704e6bbe7cc6b2f793a6159bb72d0214ad",
+    "file_count": 16,
+    "files": [
+      {
+        "file": "authoring-svg-flat/slide_01.svg",
+        "sha256": "461e9b3c8b1e6bdc1f8b9acba3bc418fe915871453fa364f6a004d360346e694"
+      },
+      {
+        "file": "authoring-svg-flat/slide_02.svg",
+        "sha256": "10e21a0d71fe581a9961b9e3fbbfc273da9185f6cbc55a7530b505d6933abf83"
+      },
+      {
+        "file": "authoring-svg-flat/slide_03.svg",
+        "sha256": "250faba1c7edefbb1af87362bef821dde8e1fcd6a98e52babbc399756b521706"
+      },
+      {
+        "file": "authoring-svg-flat/slide_04.svg",
+        "sha256": "7ac3a9840593862b3aa77c532b9542fe7d6a14cdc246322faacc473cceb78576"
+      },
+      {
+        "file": "authoring-svg-flat/slide_05.svg",
+        "sha256": "c6aa6b9edd579f605ff9ba32629e3200ac0303631d903e0a771b2077682e6204"
+      },
+      {
+        "file": "authoring-svg-flat/slide_06.svg",
+        "sha256": "ed93de16dcb814828188bcc0cc5c680826e92afcaa0edbeccd20d5d6d1ed9779"
+      },
+      {
+        "file": "authoring-svg-flat/slide_07.svg",
+        "sha256": "78c537eeaae81293b770a76eb4d1e8dc391b9ebacb4e7348d8be50f8a0c6ea28"
+      },
+      {
+        "file": "authoring-svg-flat/slide_08.svg",
+        "sha256": "dfe40e3853931f149565a5c0b7945a5a674d6c60751fe6e907543825934c5bb5"
+      },
+      {
+        "file": "authoring-svg-flat/slide_09.svg",
+        "sha256": "3258bff0ca170b4ea5211faa9d85a6afa191970f617b0383d72f1de0081163a6"
+      },
+      {
+        "file": "authoring-svg-flat/slide_10.svg",
+        "sha256": "2cb7197a7780a6a57c937e85cbab078435f287d504dfb408560e881689883c5b"
+      },
+      {
+        "file": "authoring-svg-flat/slide_11.svg",
+        "sha256": "71aa804bf4e8203291917055ec4f8d8cd65037f827a34547de3262343592c00d"
+      },
+      {
+        "file": "authoring-svg-flat/slide_12.svg",
+        "sha256": "5e75da58b6ac55287f21e0dbae703a4eb74e26f310324727736411f865b30594"
+      },
+      {
+        "file": "authoring-svg-flat/slide_13.svg",
+        "sha256": "f0ad5a3a4247e45134abc028431b4a31b294256d293c00ce1dfd0de9d9634740"
+      },
+      {
+        "file": "authoring-svg-flat/slide_14.svg",
+        "sha256": "7af789991ad6931128cb9db11a06a060e538bdff2dd4606145348ae8e813e342"
+      },
+      {
+        "file": "authoring-svg-flat/slide_15.svg",
+        "sha256": "5e0cde9cd9722f3b67391426a9d63f9aff4daa2d35f8905d3358a339fe5b64fb"
+      },
+      {
+        "file": "authoring-svg-flat/slide_16.svg",
+        "sha256": "c970c1ca6bd32dcb8616248afd22b70b2fa50abe5297809e00c293c272234989"
+      }
+    ]
+  },
+  "summary": {
+    "total": 16,
+    "passed": 15,
+    "warnings": 1,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 3,
+      "issues": [
+        {
+          "file": "slide_03.svg",
+          "message": "Cannot verify owning frame for edited <text> (x=310, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "Cannot verify owning frame for edited <text> (x=582, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "Cannot verify owning frame for edited <text> (x=854, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 0,
+    "totals": {
+      "text_elements": 0,
+      "image_placements": 0,
+      "icons": 0,
+      "svg_geometry_elements": 0,
+      "preset_shapes": 0,
+      "page_frame_elements": 0,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 0,
+      "presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": null,
+    "geometry_elements": {},
+    "preset_names": {},
+    "native_objects": {},
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "slide_01.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_01.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 1,
+        "source_slide": 1,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 6,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "461e9b3c8b1e6bdc1f8b9acba3bc418fe915871453fa364f6a004d360346e694"
+    },
+    {
+      "file": "slide_02.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_02.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 2,
+        "source_slide": 2,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.00857912579957392,
+          "measured_unchanged": 6,
+          "positive_unchanged": 2
+        }
+      },
+      "passed": true,
+      "source_sha256": "10e21a0d71fe581a9961b9e3fbbfc273da9185f6cbc55a7530b505d6933abf83"
+    },
+    {
+      "file": "slide_03.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_03.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Cannot verify owning frame for edited <text> (x=310, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames",
+        "Cannot verify owning frame for edited <text> (x=582, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames",
+        "Cannot verify owning frame for edited <text> (x=854, y=522; text='→'); set data-pptx-bounds on the authored text group or group the text with its containing rect; preserve existing imported frames"
+      ],
+      "info": {
+        "output_page": 3,
+        "source_slide": 3,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 11,
+        "fonts": [
+          "Calibri"
+        ],
+        "roundtrip_text_calibration": {
+          "factor": 0.007290828571428928,
+          "measured_unchanged": 6,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "250faba1c7edefbb1af87362bef821dde8e1fcd6a98e52babbc399756b521706"
+    },
+    {
+      "file": "slide_04.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_04.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 4,
+        "source_slide": 4,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 3,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "7ac3a9840593862b3aa77c532b9542fe7d6a14cdc246322faacc473cceb78576"
+    },
+    {
+      "file": "slide_05.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_05.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 5,
+        "source_slide": 5,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.001141610863095569,
+          "measured_unchanged": 8,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "c6aa6b9edd579f605ff9ba32629e3200ac0303631d903e0a771b2077682e6204"
+    },
+    {
+      "file": "slide_06.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_06.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 6,
+        "source_slide": 6,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 20,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "ed93de16dcb814828188bcc0cc5c680826e92afcaa0edbeccd20d5d6d1ed9779"
+    },
+    {
+      "file": "slide_07.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_07.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 7,
+        "source_slide": 7,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.07392947484743263,
+          "measured_unchanged": 6,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "78c537eeaae81293b770a76eb4d1e8dc391b9ebacb4e7348d8be50f8a0c6ea28"
+    },
+    {
+      "file": "slide_08.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_08.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 8,
+        "source_slide": 8,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 8,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "dfe40e3853931f149565a5c0b7945a5a674d6c60751fe6e907543825934c5bb5"
+    },
+    {
+      "file": "slide_09.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_09.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 9,
+        "source_slide": 9,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 10,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "3258bff0ca170b4ea5211faa9d85a6afa191970f617b0383d72f1de0081163a6"
+    },
+    {
+      "file": "slide_10.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_10.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 10,
+        "source_slide": 10,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.009426614848979062,
+          "measured_unchanged": 9,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "2cb7197a7780a6a57c937e85cbab078435f287d504dfb408560e881689883c5b"
+    },
+    {
+      "file": "slide_11.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_11.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 11,
+        "source_slide": 11,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 1,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 8,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "71aa804bf4e8203291917055ec4f8d8cd65037f827a34547de3262343592c00d"
+    },
+    {
+      "file": "slide_12.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_12.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 12,
+        "source_slide": 12,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 6,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "5e75da58b6ac55287f21e0dbae703a4eb74e26f310324727736411f865b30594"
+    },
+    {
+      "file": "slide_13.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_13.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 13,
+        "source_slide": 13,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 3,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "f0ad5a3a4247e45134abc028431b4a31b294256d293c00ce1dfd0de9d9634740"
+    },
+    {
+      "file": "slide_14.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_14.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 14,
+        "source_slide": 14,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0037072764747693196,
+          "measured_unchanged": 8,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "7af789991ad6931128cb9db11a06a060e538bdff2dd4606145348ae8e813e342"
+    },
+    {
+      "file": "slide_15.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_15.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 15,
+        "source_slide": 15,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.01703288178710464,
+          "measured_unchanged": 6,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "5e0cde9cd9722f3b67391426a9d63f9aff4daa2d35f8905d3358a339fe5b64fb"
+    },
+    {
+      "file": "slide_16.svg",
+      "path": "C:\\Users\\arutg\\OneDrive\\Рабочий стол\\МИФИ\\НИР Осень\\report\\ppt_master_доработка\\authoring-svg-flat\\slide_16.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 16,
+        "source_slide": 16,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 1,
+        "roundtrip_text_calibration": {
+          "factor": 0.00405011229566473,
+          "measured_unchanged": 7,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "c970c1ca6bd32dcb8616248afd22b70b2fa50abe5297809e00c293c272234989"
+    }
+  ]
+}

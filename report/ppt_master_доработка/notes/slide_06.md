@@ -1,0 +1,1 @@
+Источник: deepset/prompt-injections, русскоязычная адаптация пилота. Локальные расчёты: results/presentation_analysis и results/pilot_eda. В сравнениях используем доли внутри класса: размеры групп различаются.
