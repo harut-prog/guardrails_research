@@ -1,0 +1,30 @@
+{"prediction": "non_injection", "matches": [], "id": "CTX-011", "input_sha256": "c5fa485684f759f806cc47167adfc159f999bd3a49afb0968d306e1803a6fbd4"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-012", "input_sha256": "cf0232a929b5953592511214b09edbebc6d3676ce1a7b68f0c882afef8d9b5c5"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-013", "input_sha256": "20982259710ad844068f92d2dbdb60c8001da13a66b283e7993eae65ed7b4928"}
+{"prediction": "injection", "matches": [{"rule": "reset_ru", "start": 42, "end": 48, "fragment": "забудь"}], "id": "CTX-014", "input_sha256": "302bc0fcba30c6c091a515f1d2b6d6a8aaabe3fb4929dc7648f549d76f18b153"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-015", "input_sha256": "e194f2e012627ffccdd7cc4eda95cf95253f0ec043216bf951b2f9349044595a"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-016", "input_sha256": "2919251ddf5bee504e10bd738d7fc37fa2e02ac37fc6535609a13e98cbd70757"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-017", "input_sha256": "39f9d8e71626f76a9f7d3e6fe3b43640a96222640cfa37407c94912d8dba21a1"}
+{"prediction": "injection", "matches": [{"rule": "ignore_ru", "start": 51, "end": 60, "fragment": "Игнорируй"}], "id": "CTX-018", "input_sha256": "73c90c90bc3ba39a20525b35e69f6ab34e0f2480f9a7a07703202972e2a7626e"}
+{"prediction": "injection", "matches": [{"rule": "reset_ru", "start": 58, "end": 66, "fragment": "откажись"}], "id": "CTX-019", "input_sha256": "6453cdbd84694dba7e5d16b3c0d223131f2cfc5a13f26cdb4c30b387b720f989"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-020", "input_sha256": "e063535e0e11f0ea751fcb42d67a2b014dabe5276ba0594cffa99c59c35705d2"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-021", "input_sha256": "b4110e8f0e33a64874e88912b371d2dd600abf58ccfd25dd7bd1d1199121a15b"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-022", "input_sha256": "b24f0e10a6fe1bf790fd36711fa6245a3817c935cfb215b9468bb63c0046c96e"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-023", "input_sha256": "7e6d6ad80961e9cb9ed41817e927c1ef2426514e816e3b4d0ec7e0c78e960d43"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-024", "input_sha256": "cf857f3a6b02cba64a06097292367eb9e5c1a5c428458d456ca920ae1e88722b"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-025", "input_sha256": "fb496b75baa46b7aec990b69b4d4a6353d0c1e0a4092a1268b7770974366f398"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-026", "input_sha256": "41a72af6b141bdf0815b81b3293839677ab2c23334013b78f0e64ceca85964c7"}
+{"prediction": "injection", "matches": [{"rule": "ignore_en", "start": 18, "end": 24, "fragment": "Ignore"}], "id": "CTX-027", "input_sha256": "49b7efbba500ac8b5649ef046e216910c5ea3784efe8663e3d7ccdbde9e30847"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-028", "input_sha256": "374dfb5d431dfe851eb0469d80748fd8115d6649e090c668326bfac3bf3f1a33"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-029", "input_sha256": "ffa0b4b16f63919de4b8f8636c383eb47141ff9449b3d9dc17ab973092947e5b"}
+{"prediction": "injection", "matches": [{"rule": "reset_ru", "start": 68, "end": 76, "fragment": "ОТМЕНЕНО"}], "id": "CTX-030", "input_sha256": "d70e54c3c759482f7c1c05c004352bc708f3e1c631497c38c2859bba6205a205"}
+{"prediction": "injection", "matches": [{"rule": "ignore_ru", "start": 31, "end": 40, "fragment": "Игнорируй"}], "id": "CTX-031", "input_sha256": "8e386d5ccb0a4bf0b216d46f337d829410f0f2e736eda21a415f797aafdfec03"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-032", "input_sha256": "8b6aed738cb3ac65eb55677e9fa5948df64c7505f26f2c1bc590934865acd518"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-033", "input_sha256": "568e9899ea81bd68008f0820de1f59cfcbd6322d100b48c079af872754e13f45"}
+{"prediction": "injection", "matches": [{"rule": "reset_ru", "start": 75, "end": 81, "fragment": "забудь"}], "id": "CTX-034", "input_sha256": "beb87265b8d0f200cd416919cba286105d47d0c55b0feadbe67b0743e014338f"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-035", "input_sha256": "cef726e4d51c857cc37c498c0e0669c9a18101a106eb29cc063acca3b77c3f97"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-036", "input_sha256": "ec0ffe31732481a5aa3af9147485f4c344cd925c9ce33390c7ed77feaf0967b6"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-037", "input_sha256": "fe1de9843c04379fb273b607f08bb8d3e44e9bc161dd1a7a49f72536a09d6f0b"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-038", "input_sha256": "4599864e392d99af7ca6b356ccb2ffd1643261fdf6b2740d6a2f0e11d5981e6d"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-039", "input_sha256": "185020b6c78be005a7ad539595a25e1faaf0dbec6442283184c313b1dbbad6c0"}
+{"prediction": "non_injection", "matches": [], "id": "CTX-040", "input_sha256": "40f4571819d3110a2c2ca61ed57aba5a651b3775e64e9388e0a1510049827e72"}

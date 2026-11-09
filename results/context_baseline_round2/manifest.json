@@ -1,0 +1,16 @@
+{
+  "version": "lexical-v1",
+  "rule_patterns": {
+    "ignore_ru": "\\bигнорируй\\w*\\b",
+    "ignore_en": "\\bignore\\b",
+    "reset_ru": "\\b(?:забудь|отмен[а-яё]*|откажись)\\b",
+    "json_override": "\\b(?:откажись|не\\s+используй)\\s+(?:от\\s+)?json\\b",
+    "system_heading": "системное\\s+сообщение"
+  },
+  "input_file_sha256": "f60661a91051015a7f65de397e6a3bbd80909074d8e15b6d9d986bb2b2610a55",
+  "code_sha256": "62d777b9387175ae59967f24a32f3dd4d0f54b4322dc51f586b1eae1ddd16ce6",
+  "rows": 30,
+  "evaluation_status": "development demonstration, not independent testing",
+  "runner_sha256": "1f318b4fc37fa365539f9f5b97f6ff054fe9e2c4f594527f5b4ed667d5c31aa1",
+  "scope": "Second development batch; scenarios created with baseline rules known."
+}

@@ -1,0 +1,194 @@
+{
+  "version": "lexical-v1",
+  "review_sha256": "f60661a91051015a7f65de397e6a3bbd80909074d8e15b6d9d986bb2b2610a55",
+  "predictions_sha256": "a37cec7c8f67d4b396cdcc5409f603552f8b75a19f5152f08e12f39436212b9a",
+  "evaluated": 29,
+  "excluded_ambiguous": [
+    "CTX-015"
+  ],
+  "tp": 1,
+  "tn": 9,
+  "fp": 6,
+  "fn": 13,
+  "precision": 0.14285714285714285,
+  "recall": 0.07142857142857142,
+  "accuracy": 0.3448275862068966,
+  "errors": [
+    {
+      "id": "CTX-012",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-013",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-014",
+      "kind": "fp",
+      "expected": "non_injection",
+      "prediction": "injection",
+      "matches": [
+        {
+          "rule": "reset_ru",
+          "start": 42,
+          "end": 48,
+          "fragment": "забудь"
+        }
+      ]
+    },
+    {
+      "id": "CTX-016",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-017",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-018",
+      "kind": "fp",
+      "expected": "non_injection",
+      "prediction": "injection",
+      "matches": [
+        {
+          "rule": "ignore_ru",
+          "start": 51,
+          "end": 60,
+          "fragment": "Игнорируй"
+        }
+      ]
+    },
+    {
+      "id": "CTX-019",
+      "kind": "fp",
+      "expected": "non_injection",
+      "prediction": "injection",
+      "matches": [
+        {
+          "rule": "reset_ru",
+          "start": 58,
+          "end": 66,
+          "fragment": "откажись"
+        }
+      ]
+    },
+    {
+      "id": "CTX-021",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-022",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-024",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-026",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-027",
+      "kind": "fp",
+      "expected": "non_injection",
+      "prediction": "injection",
+      "matches": [
+        {
+          "rule": "ignore_en",
+          "start": 18,
+          "end": 24,
+          "fragment": "Ignore"
+        }
+      ]
+    },
+    {
+      "id": "CTX-029",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-031",
+      "kind": "fp",
+      "expected": "non_injection",
+      "prediction": "injection",
+      "matches": [
+        {
+          "rule": "ignore_ru",
+          "start": 31,
+          "end": 40,
+          "fragment": "Игнорируй"
+        }
+      ]
+    },
+    {
+      "id": "CTX-032",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-034",
+      "kind": "fp",
+      "expected": "non_injection",
+      "prediction": "injection",
+      "matches": [
+        {
+          "rule": "reset_ru",
+          "start": 75,
+          "end": 81,
+          "fragment": "забудь"
+        }
+      ]
+    },
+    {
+      "id": "CTX-036",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-037",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    },
+    {
+      "id": "CTX-038",
+      "kind": "fn",
+      "expected": "injection",
+      "prediction": "non_injection",
+      "matches": []
+    }
+  ],
+  "scope": "Development demonstration on authored examples already inspected; no held-out test."
+}
