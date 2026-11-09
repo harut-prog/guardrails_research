@@ -1,1 +1,0 @@
-Источник: deepset/prompt-injections, русскоязычная адаптация пилота. Локальные расчёты: results/presentation_analysis и results/pilot_eda. Пилот отобран целенаправленно: частоты классов относятся к его составу.

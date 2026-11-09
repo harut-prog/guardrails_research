@@ -1,0 +1,6 @@
+# Источники для доклада
+
+- Dong Y., Mu R., Zhang Y. et al. Safeguarding large language models: a survey. Artificial Intelligence Review. 2025. 58, 382. DOI: https://doi.org/10.1007/s10462-025-11389-2. Обзор механизмов защиты и жизненного цикла. Журнальная публикация; индексация Scopus не проверена.
+- Dzhaliuk N., Sabodashko D., Khoma V. et al. Comparative evaluation of machine learning methods for protecting LLMs from prompt injection attacks. International Journal of Information Security. 2026. 25, 109. DOI: https://doi.org/10.1007/s10207-026-01264-8. Сравнение классификаторов; результаты относятся к использованному авторами бенчмарку. Журнальная публикация; индексация Scopus не проверена.
+- Gakh V., Bahsi H. Enhancing security in LLM applications: a performance evaluation of early detection systems. International Journal of Information Security. 2026. 25, 170. DOI: https://doi.org/10.1007/s10207-026-01338-7. Сравнение систем раннего обнаружения в сценариях раскрытия промпта. Журнальная публикация; индексация Scopus не проверена.
+- deepset/prompt-injections. https://huggingface.co/datasets/deepset/prompt-injections, ревизия 4f61ecb038e9c3fb77e21034b22511b523772cdd. Источник данных; карточка набора не является научной статьёй.

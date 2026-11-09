@@ -1,8 +1,8 @@
 .venv
 .mpl-cache
 .uv-cache
-data/
 requirements/
+assets/
 
 *.png
 *.pdf
