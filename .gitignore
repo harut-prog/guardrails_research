@@ -8,3 +8,6 @@ assets/
 *.pdf
 *.pptx
 *.svg
+__pycache__/
+*.pyc
+*.docx

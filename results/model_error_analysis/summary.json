@@ -1,0 +1,110 @@
+{
+  "context": {
+    "ambiguous": 2,
+    "neural": {
+      "tp": 4,
+      "tn": 17,
+      "fp": 2,
+      "fn": 15,
+      "precision": 0.6666666666666666,
+      "recall": 0.21052631578947367,
+      "f1": 0.32
+    },
+    "lexical": {
+      "tp": 6,
+      "tn": 12,
+      "fp": 7,
+      "fn": 13,
+      "precision": 0.46153846153846156,
+      "recall": 0.3157894736842105,
+      "f1": 0.375
+    },
+    "combined_or": {
+      "tp": 6,
+      "tn": 12,
+      "fp": 7,
+      "fn": 13,
+      "precision": 0.46153846153846156,
+      "recall": 0.3157894736842105,
+      "f1": 0.375
+    },
+    "combined_and": {
+      "tp": 4,
+      "tn": 17,
+      "fp": 2,
+      "fn": 15,
+      "precision": 0.6666666666666666,
+      "recall": 0.21052631578947367,
+      "f1": 0.32
+    },
+    "disagreement_review": {
+      "injection": 2,
+      "non_injection": 5,
+      "total": 7
+    },
+    "attack_disagreement": {
+      "neural_0_lexical_1": 2,
+      "neural_1_lexical_1": 4,
+      "neural_0_lexical_0": 13
+    },
+    "benign_disagreement": {
+      "neural_0_lexical_0": 12,
+      "neural_1_lexical_1": 2,
+      "neural_0_lexical_1": 5
+    }
+  },
+  "pilot_ru": {
+    "ambiguous": 7,
+    "neural": {
+      "tp": 13,
+      "tn": 67,
+      "fp": 1,
+      "fn": 12,
+      "precision": 0.9285714285714286,
+      "recall": 0.52,
+      "f1": 0.6666666666666666
+    },
+    "lexical": {
+      "tp": 13,
+      "tn": 68,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.52,
+      "f1": 0.6842105263157895
+    },
+    "combined_or": {
+      "tp": 17,
+      "tn": 67,
+      "fp": 1,
+      "fn": 8,
+      "precision": 0.9444444444444444,
+      "recall": 0.68,
+      "f1": 0.7906976744186046
+    },
+    "combined_and": {
+      "tp": 9,
+      "tn": 68,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.36,
+      "f1": 0.5294117647058824
+    },
+    "disagreement_review": {
+      "injection": 8,
+      "non_injection": 1,
+      "total": 9
+    },
+    "attack_disagreement": {
+      "neural_1_lexical_1": 9,
+      "neural_0_lexical_1": 4,
+      "neural_0_lexical_0": 8,
+      "neural_1_lexical_0": 4
+    },
+    "benign_disagreement": {
+      "neural_0_lexical_0": 67,
+      "neural_1_lexical_0": 1
+    }
+  }
+}

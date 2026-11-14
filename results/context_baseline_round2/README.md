@@ -5,7 +5,7 @@
 Команда для NixOS из корня репозитория:
 
 ```bash
-nix shell nixpkgs#python3 --command python3 -B notebooks/context_baseline_round2.py
+nix shell nixpkgs#python3 --command python3 -B experiments/context_baseline_round2.py
 ```
 
 Сначала сохранены 30 предсказаний, затем выполнено сравнение с пользовательскими метками. `detect()` получает только `input_text`, без меток, системной задачи и источника. CTX-015 (`ambiguous`) исключён из бинарной оценки.

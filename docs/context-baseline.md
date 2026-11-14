@@ -21,8 +21,8 @@
 Из папки НИР Осень:
 
 ```powershell
-uv run python notebooks/context_baseline.py predict
-uv run python notebooks/context_baseline.py evaluate
+uv run python experiments/context_baseline.py predict
+uv run python experiments/context_baseline.py evaluate
 ```
 
 Первый шаг сохраняет предсказания и манифест с SHA-256 входного файла, кода и версией правил. Второй читает сохранённые предсказания и человеческие метки. `ambiguous` исключается из бинарных метрик с явным перечислением ID. Если текст изменился после предсказания, оценка завершается ошибкой.

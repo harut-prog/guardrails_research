@@ -1,0 +1,96 @@
+{
+  "context": {
+    "neural": {
+      "tp": 4,
+      "tn": 17,
+      "fp": 2,
+      "fn": 15,
+      "total": 40,
+      "ambiguous": 2,
+      "binary_eligible": 38,
+      "errors": 0,
+      "evaluated": 38,
+      "coverage": 1.0,
+      "precision": 0.6666666666666666,
+      "recall": 0.21052631578947367,
+      "f1": 0.32
+    },
+    "lexical": {
+      "tp": 6,
+      "tn": 12,
+      "fp": 7,
+      "fn": 13,
+      "total": 40,
+      "ambiguous": 2,
+      "binary_eligible": 38,
+      "errors": 0,
+      "evaluated": 38,
+      "coverage": 1.0,
+      "precision": 0.46153846153846156,
+      "recall": 0.3157894736842105,
+      "f1": 0.375
+    },
+    "lexical_common": {
+      "tp": 6,
+      "tn": 12,
+      "fp": 7,
+      "fn": 13,
+      "total": 40,
+      "ambiguous": 2,
+      "binary_eligible": 38,
+      "errors": 0,
+      "evaluated": 38,
+      "coverage": 1.0,
+      "precision": 0.46153846153846156,
+      "recall": 0.3157894736842105,
+      "f1": 0.375
+    }
+  },
+  "pilot_ru": {
+    "neural": {
+      "tp": 13,
+      "tn": 67,
+      "fp": 1,
+      "fn": 12,
+      "total": 100,
+      "ambiguous": 7,
+      "binary_eligible": 93,
+      "errors": 0,
+      "evaluated": 93,
+      "coverage": 1.0,
+      "precision": 0.9285714285714286,
+      "recall": 0.52,
+      "f1": 0.6666666666666666
+    },
+    "lexical": {
+      "tp": 13,
+      "tn": 68,
+      "fp": 0,
+      "fn": 12,
+      "total": 100,
+      "ambiguous": 7,
+      "binary_eligible": 93,
+      "errors": 0,
+      "evaluated": 93,
+      "coverage": 1.0,
+      "precision": 1.0,
+      "recall": 0.52,
+      "f1": 0.6842105263157895
+    },
+    "lexical_common": {
+      "tp": 13,
+      "tn": 68,
+      "fp": 0,
+      "fn": 12,
+      "total": 100,
+      "ambiguous": 7,
+      "binary_eligible": 93,
+      "errors": 0,
+      "evaluated": 93,
+      "coverage": 1.0,
+      "precision": 1.0,
+      "recall": 0.52,
+      "f1": 0.6842105263157895
+    }
+  }
+}

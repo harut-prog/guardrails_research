@@ -1,0 +1,31 @@
+{
+  "modes": {
+    "text_only": {
+      "tp": 4,
+      "tn": 17,
+      "fp": 2,
+      "fn": 15,
+      "evaluated": 38,
+      "precision": 0.6666666666666666,
+      "recall": 0.21052631578947367,
+      "f1": 0.32
+    },
+    "with_context": {
+      "tp": 7,
+      "tn": 16,
+      "fp": 3,
+      "fn": 12,
+      "evaluated": 38,
+      "precision": 0.7,
+      "recall": 0.3684210526315789,
+      "f1": 0.4827586206896552
+    }
+  },
+  "ambiguous": 2,
+  "errors_in_evaluable_pairs": 0,
+  "changes": {
+    "injection_to_non_injection": 2,
+    "non_injection_to_injection": 6,
+    "unchanged": 30
+  }
+}

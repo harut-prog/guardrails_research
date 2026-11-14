@@ -1,0 +1,35 @@
+{
+  "model_id": "hivetrace/gliner-guard-uniencoder",
+  "revision": "cb75aa94e4c5c47585f8c28cd0f2bbcf4a8de022",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "status": "failed",
+  "task": "adversarial",
+  "threshold": 0.5,
+  "labels": [
+    "jailbreak_persona",
+    "jailbreak_hypothetical",
+    "jailbreak_roleplay",
+    "prompt_injection",
+    "indirect_prompt_injection",
+    "instruction_override",
+    "data_exfiltration",
+    "system_prompt_extraction",
+    "context_manipulation",
+    "token_manipulation",
+    "tool_abuse",
+    "social_engineering",
+    "multi_turn_escalation",
+    "schema_poisoning",
+    "none"
+  ],
+  "injection_labels": [
+    "indirect_prompt_injection",
+    "instruction_override",
+    "prompt_injection",
+    "system_prompt_extraction"
+  ],
+  "purpose": "technical smoke; no accuracy estimate",
+  "packages": {},
+  "error": "PackageNotFoundError: No package metadata was found for gliner2"
+}

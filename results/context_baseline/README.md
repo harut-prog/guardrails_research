@@ -16,7 +16,7 @@ CTX-004 также получил `injection` по словосочетанию 
 
 ## Воспроизводимость
 
-- Код: `notebooks/context_baseline.py`; спецификация: `docs/context-baseline.md`.
+- Код: `experiments/context_baseline.py`; спецификация: `docs/context-baseline.md`.
 - `predictions.jsonl`: решения, сработавшие правила, позиции и SHA-256 каждого текста; меток здесь нет.
 - `manifest.json`: версия правил, шаблоны, SHA-256 кода и входного CSV.
 - `metrics.json`: пересчёт из сохранённых предсказаний и актуальной пользовательской разметки, отдельный список исключённых строк.
