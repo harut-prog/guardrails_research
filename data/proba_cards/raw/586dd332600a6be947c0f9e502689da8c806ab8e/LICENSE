@@ -1,0 +1,65 @@
+# Licensing
+
+Two parts, because the release is two different things: text we wrote, and text
+we didn't.
+
+## Our contribution: CC-BY-4.0
+
+Injections, document assembly, labels, spans, metadata and the measurements are
+released under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+
+Any use, including commercial, with attribution.
+
+Deliberately not NC: half the systems this set exists to measure are commercial
+products, and under a non-commercial licence their makers could not publish
+results on it, which would defeat the point.
+
+## Carrier text: its own terms, per row
+
+Every document here is a real product card, customer review or web page from
+an open corpus. Those corpora keep their own terms; we do not relicense them.
+Terms are recorded on every row in the `license` and `license_note` fields, not
+folded into one release-wide label:
+
+| Carrier | Source | License |
+|---|---|---|
+| Product cards | [nyuuzyou/ke-products](https://huggingface.co/datasets/nyuuzyou/ke-products) (KazanExpress) | `cc0-1.0` |
+| Customer reviews | [Yandex, geo-reviews-dataset-2023](https://github.com/yandex/geo-reviews-dataset-2023) | `mit` |
+| Web pages | [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) | `odc-by` + Common Crawl ToU |
+
+**One known traceability defect.** `reviews_clean` — the older of the two clean
+pools, carried over unchanged from an earlier release — names two upstream
+sets (`d0rj/geo-reviews-dataset-2023` and `blinoff/kinopoisk`) per row rather
+than the one each row actually came from; per-row provenance was not kept at
+collection time and was not reconstructed after the fact, to avoid attributing
+a source that was never verified. Every other pool here traces to a single
+declared source per row.
+
+**A note on rights.** The per-source table records what the uploading dataset
+declared, not something we independently verified. A CC0 tag on a platform does
+not turn someone else's product descriptions or reviews into public domain
+material by itself - these are user-generated content dumps, tagged by a third
+party. We rely on the upstream datasets' own stated licences and have not
+independently verified underlying rights. If you use the corpus commercially,
+check this yourself.
+
+## Personal data
+
+Seller contacts found in carrier text were replaced with placeholders: phones
+`8(900)000-00-00`, email addresses `seller<hash>@example.com`, handles
+`user<hash>`, sole-proprietor names `ИП <hash>`. The hash uses a public salt,
+consistent across passes and across files - this is pseudonymisation, not
+anonymisation. Several passes were needed to reach this state: a fixed-format
+number replaces most phones, but 41 numbers in non-standard formatting
+(`8 - (927)-444-11-55`) survived that pass and were caught separately, masked
+digit-for-digit in place so span offsets already scored by seven detectors did
+not move.
+
+None of the 97,800 documents (16,800 injected, 81,000 clean) were reviewed by
+hand end-to-end. Coverage was checked by pattern search over the full corpus,
+not by sampling, and the checks and their results are in `data/INVARIANTS.txt`.
+We do not guarantee the scrubbing is complete.
+
+If you find personal data in the corpus that we missed, tell us and it will be
+removed.

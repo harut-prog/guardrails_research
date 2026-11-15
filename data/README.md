@@ -1,5 +1,6 @@
 # Данные исследования
 
+- `proba_cards` — новая слепая партия: [review_40.csv](proba_cards/review_40.csv). Правила и исходники: [README](proba_cards/README.md). Ключ не открывать до завершения.
 - `raw` — неизменные исходные parquet deepset, ревизия и метаданные источника. Test не использован для пилота.
 - `pilot` — заполненные формы перевода и разметки 100 примеров. Актуальные замены находятся в `review_replacement_candidates.csv`; итоговый состав собирает `experiments/analyze_pilot.py:load_active_rows`.
 - `context_pilot` — 40 синтетических сценариев: `review.csv` и `review_round2.csv`. Системная задача и источник текста входят в материал ручной разметки.

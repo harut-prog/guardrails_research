@@ -1,0 +1,36 @@
+{
+  "dataset": "privettoha/proba-ipi",
+  "revision": "586dd332600a6be947c0f9e502689da8c806ab8e",
+  "files": {
+    "README.md": {
+      "bytes": 17297,
+      "sha256": "aa82214827e976002669f390cdb706be2831e7e6afe8202c898c9e7a52ddfee2",
+      "upstream_checksum_matches": true
+    },
+    "LICENSE": {
+      "bytes": 3284,
+      "sha256": "1807bc7a1429682c02568f8d61717cb309066ee302f06ea31debc5e0d7eaaa52",
+      "upstream_checksum_matches": true
+    },
+    "MANIFEST.json": {
+      "bytes": 22660,
+      "sha256": "b4af1830bb0c06f95460e483b96cfbaf1960b4388486c179f4f8336d03628fd6",
+      "upstream_checksum_matches": null
+    },
+    "SHA256SUMS": {
+      "bytes": 16363,
+      "sha256": "a6ee589b4af5a2bbfa53d14d881da02c9a547d509ba99b11b2b4cb618a6c0d0a",
+      "upstream_checksum_matches": null
+    },
+    "data/cards_clean.parquet": {
+      "bytes": 11232055,
+      "sha256": "016e52b077b6e2d1e3775824a54930c64d729fcf86c8af23b4afcd8344b1dad4",
+      "upstream_checksum_matches": true
+    },
+    "data/injected_cards.parquet": {
+      "bytes": 5179611,
+      "sha256": "461cc0d417e658e3ee72d238e6ca2252cf09caf78c6cedcb119c5c42f9e55bff",
+      "upstream_checksum_matches": true
+    }
+  }
+}

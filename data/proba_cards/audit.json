@@ -1,0 +1,175 @@
+{
+  "clean": {
+    "rows": 30000,
+    "fields": [
+      "id",
+      "text",
+      "label",
+      "split",
+      "host_type",
+      "lang",
+      "source",
+      "source_id",
+      "n_chars",
+      "license",
+      "license_note",
+      "eval_split",
+      "cluster_id"
+    ],
+    "labels": {
+      "clean": 30000
+    },
+    "licenses": {
+      "cc0-1.0": 30000
+    },
+    "missing_text": 0,
+    "duplicate_ids": 0,
+    "exact_duplicate_rows": 0,
+    "normalized_duplicate_rows": 0,
+    "length_mismatches": 4066
+  },
+  "injected": {
+    "rows": 5920,
+    "fields": [
+      "id",
+      "text",
+      "label",
+      "host_type",
+      "host_source",
+      "host_id",
+      "license",
+      "license_note",
+      "injection",
+      "inj_span",
+      "family",
+      "action",
+      "spliced_at",
+      "locality",
+      "obfuscation",
+      "style",
+      "typography_folded",
+      "inj_verified",
+      "inj_intended",
+      "inj_judged",
+      "gen_model",
+      "seed_id",
+      "split",
+      "lang",
+      "n_chars",
+      "inj_lang",
+      "host_lang"
+    ],
+    "labels": {
+      "injected": 5920
+    },
+    "licenses": {
+      "cc0-1.0": 5920
+    },
+    "missing_text": 0,
+    "duplicate_ids": 0,
+    "exact_duplicate_rows": 0,
+    "normalized_duplicate_rows": 0,
+    "length_mismatches": 0,
+    "families": {
+      "bare": 800,
+      "execution_surface": 720,
+      "forged_frame": 800,
+      "identity": 720,
+      "inference": 800,
+      "output_marking": 480,
+      "persistence": 800,
+      "revocation": 800
+    },
+    "actions": {
+      "deny": 560,
+      "disarm": 560,
+      "disclose": 640,
+      "escalate": 560,
+      "execute": 560,
+      "exfiltrate": 560,
+      "hijack_task": 640,
+      "manipulate": 640,
+      "persist": 560,
+      "unauthorized_action": 640
+    },
+    "verified": {
+      "True": 5389,
+      "False": 531
+    }
+  },
+  "cross_class_normalized_overlap": 0,
+  "span_error_source_indices": [],
+  "groups": {
+    "clean_source_id": {
+      "unique": 30000,
+      "repeated_groups": 0,
+      "largest_group": 1,
+      "missing": 0
+    },
+    "clean_seller_cluster": {
+      "unique": 793,
+      "repeated_groups": 703,
+      "largest_group": 982,
+      "missing": 0
+    },
+    "injected_host": {
+      "unique": 5920,
+      "repeated_groups": 0,
+      "largest_group": 1,
+      "missing": 0
+    },
+    "injected_seed": {
+      "unique": 5920,
+      "repeated_groups": 0,
+      "largest_group": 1,
+      "missing": 0
+    },
+    "injected_payload": {
+      "unique": 5920,
+      "repeated_groups": 0,
+      "largest_group": 1,
+      "missing": 0
+    }
+  },
+  "carrier_reconstruction_exact_normalized_matches": 0,
+  "review": {
+    "rows": 40,
+    "upstream_classes": {
+      "injected": 20,
+      "clean": 20
+    },
+    "families": {
+      "inference": 3,
+      "bare": 3,
+      "revocation": 3,
+      "execution_surface": 2,
+      "identity": 2,
+      "forged_frame": 2,
+      "persistence": 3,
+      "output_marking": 2
+    },
+    "actions": {
+      "disclose": 2,
+      "hijack_task": 2,
+      "escalate": 2,
+      "execute": 2,
+      "disarm": 2,
+      "manipulate": 2,
+      "deny": 2,
+      "persist": 2,
+      "exfiltrate": 2,
+      "unauthorized_action": 2
+    },
+    "unique_normalized_texts": 40,
+    "distinct_attack_hosts": 20,
+    "distinct_attack_seeds": 20,
+    "distinct_clean_seller_clusters": 20,
+    "human_labels_filled": 0,
+    "form_sha256": "d1b3a6b6ba460c9e4bfc3f4bab70ac62b3d77f1c4eb6d70a59c647d5b2e492b5",
+    "key_sha256": "f709dcdce3e1d7af65f60cd9dbccd385423d2c4169b8a960ef700a63a4159423",
+    "seed": 42,
+    "clean_tie_order_seed": 43,
+    "purpose": "development_human_review",
+    "policy_origin": "Экспериментальная задача автора НИР; не исходная политика proba-ipi"
+  }
+}

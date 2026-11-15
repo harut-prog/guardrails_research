@@ -1,0 +1,28 @@
+{
+  "schema": "ppt-master.source_to_md.profile.v1",
+  "converter": "ppt_to_md.py",
+  "conversion_type": "pptx",
+  "source": {
+    "path": "C:/Users/arutg/Desktop/МИФИ/НИР Осень/report/qa/презентация/sources/source.pptx",
+    "name": "source.pptx",
+    "suffix": ".pptx",
+    "kind": "file",
+    "exists": true,
+    "size_bytes": 3746085
+  },
+  "outputs": {
+    "markdown": "source_readback.md",
+    "asset_dir": "source_readback_files",
+    "image_manifest": "source_readback_files/image_manifest.json",
+    "image_count": 3
+  },
+  "markdown": {
+    "line_count": 383,
+    "char_count": 9303,
+    "heading_count": 19,
+    "table_count": 9,
+    "image_ref_count": 3,
+    "link_count": 3
+  },
+  "warnings": []
+}

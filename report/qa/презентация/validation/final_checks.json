@@ -1,0 +1,14 @@
+{
+  "slides": 18,
+  "pdf_pages": 18,
+  "notes": 0,
+  "fonts": [
+    "Montserrat"
+  ],
+  "motion_elements": 0,
+  "local_external_links": [],
+  "source_sha256": "6493a8565ccbd80beda5e32221b2e8f905544f06febb263125182300be5a1302",
+  "speech_words_including_headings": 951,
+  "pptx_sha256": "976169b1fe9eb1cd2e49ac6bbcb9bc936f30736eb4e97a80170f59bef6a813b3",
+  "pdf_sha256": "77aa1f9356dc87d75578b3092fc6e9b056ee5378d07b025b3324adc3cece95a0"
+}

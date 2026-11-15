@@ -1,0 +1,69 @@
+{
+  "schema": "ppt-master.roundtrip-page-plan.v1",
+  "pages": [
+    {
+      "source_slide": 1
+    },
+    {
+      "source_slide": 2
+    },
+    {
+      "source_slide": 3
+    },
+    {
+      "source_slide": 4
+    },
+    {
+      "source_slide": 6
+    },
+    {
+      "source_slide": 9
+    },
+    {
+      "source_slide": 10
+    },
+    {
+      "source_slide": 16,
+      "svg": "experiment_setup.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "detector_comparison.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "context_changes.svg"
+    },
+    {
+      "source_slide": 11,
+      "svg": "context_found_attack.svg"
+    },
+    {
+      "source_slide": 12,
+      "svg": "translation_pair.svg"
+    },
+    {
+      "source_slide": 11,
+      "svg": "context_false_positive.svg"
+    },
+    {
+      "source_slide": 14,
+      "svg": "remaining_errors.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "gateway_architecture.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "gateway_demo.svg"
+    },
+    {
+      "source_slide": 17,
+      "svg": "current_result.svg"
+    },
+    {
+      "source_slide": 18
+    }
+  ]
+}

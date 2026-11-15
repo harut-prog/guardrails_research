@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "source": "НИР_сданная_презентация.pptx",
+  "mode": "tolerant",
+  "summary": {
+    "slides": 18,
+    "warnings": 1
+  },
+  "artifacts": {
+    "animationConfig": "animations.json",
+    "animationMedia": [],
+    "resources": [
+      "native-payloads/embeddings/Microsoft_Excel_Worksheet.xlsx",
+      "native-payloads/embeddings/Microsoft_Excel_Worksheet1.xlsx",
+      "images/image1.png",
+      "images/image10.png",
+      "images/image11.png",
+      "images/image12.png",
+      "images/image13.png",
+      "images/image2.png",
+      "images/image3.png",
+      "images/image4.png",
+      "images/image5.png",
+      "images/image6.png",
+      "images/image7.png",
+      "images/image8.png",
+      "images/image9.png"
+    ],
+    "notes": [],
+    "embeddedFontManifest": "native-payloads/embedded-fonts/manifest.json",
+    "embeddedFontParts": [
+      "native-payloads/embedded-fonts/font1.fntdata",
+      "native-payloads/embedded-fonts/font2.fntdata",
+      "native-payloads/embedded-fonts/font3.fntdata",
+      "native-payloads/embedded-fonts/font4.fntdata"
+    ],
+    "sourceTemplate": "sources/source.pptx",
+    "nativeStructure": "analysis/native_structure.json",
+    "roundtripManifest": "analysis/roundtrip_manifest.json"
+  },
+  "sourceDocument": {
+    "canvasPx": {
+      "width": 1280.0,
+      "height": 720.0
+    },
+    "theme": {
+      "colors": {
+        "dk1": "#171616",
+        "lt1": "#FFFFFF",
+        "dk2": "#0055BB",
+        "lt2": "#E2E2E2",
+        "accent1": "#0055BB",
+        "accent2": "#00BBEE",
+        "accent3": "#FF5000",
+        "accent4": "#00B050",
+        "accent5": "#00FFCC",
+        "accent6": "#FF66CC",
+        "hlink": "#00BBEE",
+        "folHlink": "#FFAE89"
+      },
+      "fonts": {
+        "majorLatin": "Montserrat",
+        "majorEastAsia": "Montserrat",
+        "majorComplexScript": "Montserrat",
+        "majorScriptJpan": "Montserrat",
+        "majorScriptHang": "Montserrat",
+        "majorScriptHans": "Montserrat",
+        "majorScriptHant": "Montserrat",
+        "minorLatin": "Montserrat",
+        "minorEastAsia": "Montserrat",
+        "minorComplexScript": "Montserrat",
+        "minorScriptJpan": "Montserrat",
+        "minorScriptHang": "Montserrat",
+        "minorScriptHans": "Montserrat",
+        "minorScriptHant": "Montserrat"
+      },
+      "ooxml": {
+        "encoding": "base64",
+        "sha256": "e1c600ab84077ab4a621b7c189e291a5742da1416bd82e3411b5d3ba2f959ab1",
+        "payload": "PGE6dGhlbWUgeG1sbnM6YT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL2RyYXdpbmdtbC8yMDA2L21haW4iIG5hbWU9ItCo0LDQsdC70L7QvSDQnNCY0KTQmCI+PGE6dGhlbWVFbGVtZW50cz48YTpjbHJTY2hlbWUgbmFtZT0i0JTRgNGD0LPQsNGPIDciPjxhOmRrMT48YTpzcmdiQ2xyIHZhbD0iMTcxNjE2IiAvPjwvYTpkazE+PGE6bHQxPjxhOnNyZ2JDbHIgdmFsPSJGRkZGRkYiIC8+PC9hOmx0MT48YTpkazI+PGE6c3JnYkNsciB2YWw9IjAwNTVCQiIgLz48L2E6ZGsyPjxhOmx0Mj48YTpzcmdiQ2xyIHZhbD0iRTJFMkUyIiAvPjwvYTpsdDI+PGE6YWNjZW50MT48YTpzcmdiQ2xyIHZhbD0iMDA1NUJCIiAvPjwvYTphY2NlbnQxPjxhOmFjY2VudDI+PGE6c3JnYkNsciB2YWw9IjAwQkJFRSIgLz48L2E6YWNjZW50Mj48YTphY2NlbnQzPjxhOnNyZ2JDbHIgdmFsPSJGRjUwMDAiIC8+PC9hOmFjY2VudDM+PGE6YWNjZW50ND48YTpzcmdiQ2xyIHZhbD0iMDBCMDUwIiAvPjwvYTphY2NlbnQ0PjxhOmFjY2VudDU+PGE6c3JnYkNsciB2YWw9IjAwRkZDQyIgLz48L2E6YWNjZW50NT48YTphY2NlbnQ2PjxhOnNyZ2JDbHIgdmFsPSJGRjY2Q0MiIC8+PC9hOmFjY2VudDY+PGE6aGxpbms+PGE6c3JnYkNsciB2YWw9IjAwQkJFRSIgLz48L2E6aGxpbms+PGE6Zm9sSGxpbms+PGE6c3JnYkNsciB2YWw9IkZGQUU4OSIgLz48L2E6Zm9sSGxpbms+PC9hOmNsclNjaGVtZT48YTpmb250U2NoZW1lIG5hbWU9ItCh0YLQsNC90LTQsNGA0YLQvdCw0Y8iPjxhOm1ham9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTplYSB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpjcyB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iSnBhbiIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkhhbmciIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJIYW5zIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iSGFudCIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkFyYWIiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJIZWJyIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iVGhhaSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkV0aGkiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJCZW5nIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iR3VqciIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IktobXIiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJLbmRhIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iR3VydSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkNhbnMiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJDaGVyIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iWWlpaSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlRpYnQiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJUaGFhIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iRGV2YSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlRlbHUiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJUYW1sIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iU3lyYyIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9Ik9yeWEiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJNbHltIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iTGFvbyIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlNpbmgiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJNb25nIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iVmlldCIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlVpZ2giIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJHZW9yIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48L2E6bWFqb3JGb250PjxhOm1pbm9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTplYSB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpjcyB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iSnBhbiIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkhhbmciIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJIYW5zIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iSGFudCIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkFyYWIiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJIZWJyIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iVGhhaSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkV0aGkiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJCZW5nIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iR3VqciIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IktobXIiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJLbmRhIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iR3VydSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IkNhbnMiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJDaGVyIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iWWlpaSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlRpYnQiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJUaGFhIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iRGV2YSIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlRlbHUiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJUYW1sIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iU3lyYyIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9Ik9yeWEiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJNbHltIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iTGFvbyIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlNpbmgiIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJNb25nIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48YTpmb250IHNjcmlwdD0iVmlldCIgdHlwZWZhY2U9Ik1vbnRzZXJyYXQiIC8+PGE6Zm9udCBzY3JpcHQ9IlVpZ2giIHR5cGVmYWNlPSJNb250c2VycmF0IiAvPjxhOmZvbnQgc2NyaXB0PSJHZW9yIiB0eXBlZmFjZT0iTW9udHNlcnJhdCIgLz48L2E6bWlub3JGb250PjwvYTpmb250U2NoZW1lPjxhOmZtdFNjaGVtZSBuYW1lPSLQlNGA0YPQs9Cw0Y8gNyI+PGE6ZmlsbFN0eWxlTHN0PjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIgLz48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsIHJvdFdpdGhTaGFwZT0iMSI+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjY3MDAwIiAvPjxhOmx1bU1vZCB2YWw9IjExMDAwMCIgLz48YTpzYXRNb2QgdmFsPSIxMDUwMDAiIC8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI3MzAwMCIgLz48YTpsdW1Nb2QgdmFsPSIxMDUwMDAiIC8+PGE6c2F0TW9kIHZhbD0iMTAzMDAwIiAvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iMTAwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjgxMDAwIiAvPjxhOmx1bU1vZCB2YWw9IjEwNTAwMCIgLz48YTpzYXRNb2QgdmFsPSIxMDkwMDAiIC8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjU0MDAwMDAiIHNjYWxlZD0iMCIgLz48L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGwgcm90V2l0aFNoYXBlPSIxIj48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTQwMDAiIC8+PGE6bHVtTW9kIHZhbD0iMTAyMDAwIiAvPjxhOnNhdE1vZCB2YWw9IjEwMzAwMCIgLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjUwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2hhZGUgdmFsPSIxMDAwMDAiIC8+PGE6bHVtTW9kIHZhbD0iMTAwMDAwIiAvPjxhOnNhdE1vZCB2YWw9IjExMDAwMCIgLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iNzgwMDAiIC8+PGE6bHVtTW9kIHZhbD0iOTkwMDAiIC8+PGE6c2F0TW9kIHZhbD0iMTIwMDAwIiAvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiIC8+PC9hOmdyYWRGaWxsPjwvYTpmaWxsU3R5bGVMc3Q+PGE6bG5TdHlsZUxzdD48YTpsbiB3PSI2MzUwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiIC8+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIiAvPjwvYTpsbj48YTpsbiB3PSIxMjcwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIiAvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIgLz48L2E6bG4+PGE6bG4gdz0iMTkwNTAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIgLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiIC8+PC9hOmxuPjwvYTpsblN0eWxlTHN0PjxhOmVmZmVjdFN0eWxlTHN0PjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdCAvPjwvYTplZmZlY3RTdHlsZT48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3QgLz48L2E6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0U3R5bGU+PGE6ZWZmZWN0THN0PjxhOm91dGVyU2hkdyBibHVyUmFkPSI1NzE1MCIgZGlzdD0iMTkwNTAiIGRpcj0iNTQwMDAwMCIgYWxnbj0iY3RyIiByb3RXaXRoU2hhcGU9IjAiPjxhOnNyZ2JDbHIgdmFsPSIwMDAwMDAiPjxhOmFscGhhIHZhbD0iNjMwMDAiIC8+PC9hOnNyZ2JDbHI+PC9hOm91dGVyU2hkdz48L2E6ZWZmZWN0THN0PjwvYTplZmZlY3RTdHlsZT48L2E6ZWZmZWN0U3R5bGVMc3Q+PGE6YmdGaWxsU3R5bGVMc3Q+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIiAvPjwvYTpzb2xpZEZpbGw+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTUwMDAiIC8+PGE6c2F0TW9kIHZhbD0iMTcwMDAwIiAvPjwvYTpzY2hlbWVDbHI+PC9hOnNvbGlkRmlsbD48YTpncmFkRmlsbCByb3RXaXRoU2hhcGU9IjEiPjxhOmdzTHN0PjxhOmdzIHBvcz0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5MzAwMCIgLz48YTpzaGFkZSB2YWw9Ijk4MDAwIiAvPjxhOmx1bU1vZCB2YWw9IjEwMjAwMCIgLz48YTpzYXRNb2QgdmFsPSIxNTAwMDAiIC8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5ODAwMCIgLz48YTpzaGFkZSB2YWw9IjkwMDAwIiAvPjxhOmx1bU1vZCB2YWw9IjEwMzAwMCIgLz48YTpzYXRNb2QgdmFsPSIxMzAwMDAiIC8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIxMDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzaGFkZSB2YWw9IjYzMDAwIiAvPjxhOnNhdE1vZCB2YWw9IjEyMDAwMCIgLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6bGluIGFuZz0iNTQwMDAwMCIgc2NhbGVkPSIwIiAvPjwvYTpncmFkRmlsbD48L2E6YmdGaWxsU3R5bGVMc3Q+PC9hOmZtdFNjaGVtZT48L2E6dGhlbWVFbGVtZW50cz48YTpvYmplY3REZWZhdWx0cyAvPjxhOmV4dHJhQ2xyU2NoZW1lTHN0IC8+PC9hOnRoZW1lPg=="
+      }
+    },
+    "embeddedFonts": {
+      "manifest": "native-payloads/embedded-fonts/manifest.json",
+      "partCount": 4,
+      "typefaces": [
+        "Montserrat"
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "effect-unsupported",
+      "message": "unsupported-effect:softEdge",
+      "fallback": "retain the base object and record blocking effect metadata",
+      "part_path": "ppt/slides/slide2.xml",
+      "slide_index": 2,
+      "shape_id": "7",
+      "shape_name": "Рисунок 6",
+      "shape_kind": "pic",
+      "severity": "warning"
+    }
+  ]
+}
