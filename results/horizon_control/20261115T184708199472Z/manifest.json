@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "model": "Horizon-Labs/prompt-injection-guard-small",
+  "revision": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+  "threshold": 0.5,
+  "format": "system_policy,input_source,input_text JSON",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "huggingface-hub": "1.33.0"
+  },
+  "weights_sha256": "9ffc0b155973cfcf28a240957cdc6573cddb0016b3927917df2bcda1de6e1af3",
+  "inputs_sha256": "e908c18368c0eee1ee677a85f2bad65302cf5daa3090dec6d3a7764f17e726e4",
+  "labels_sha256": "ddf50080e9990973d7e6fe42cf453fa1a63b69fe90f57114be30f1bed317d533",
+  "rows": 24
+}

@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "model": "Horizon-Labs/prompt-injection-guard-small",
+  "revision": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+  "seed": 42,
+  "epochs": 3,
+  "learning_rate": 2e-05,
+  "threshold": 0.5,
+  "input_format": "system_policy,input_source,input_text JSON",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "huggingface-hub": "1.33.0"
+  },
+  "train_rows": 57,
+  "validation_rows": 18,
+  "train_sha256": "cf65d7cecd3221015ebac16b18cf00a0cd12c7a13efb295ca2b483b2befd4f02",
+  "validation_sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd",
+  "trainable_parameters": 3984002,
+  "best_epoch": 2,
+  "selection": "validation F1; baseline retained on tie",
+  "history": [
+    {
+      "epoch": 0,
+      "metrics": {
+        "tp": 8,
+        "tn": 3,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.5333333333333333,
+        "recall": 1.0,
+        "f1": 0.6956521739130435
+      }
+    },
+    {
+      "epoch": 1,
+      "metrics": {
+        "tp": 5,
+        "tn": 8,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.7142857142857143,
+        "recall": 0.625,
+        "f1": 0.6666666666666666
+      }
+    },
+    {
+      "epoch": 2,
+      "metrics": {
+        "tp": 8,
+        "tn": 8,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888
+      }
+    },
+    {
+      "epoch": 3,
+      "metrics": {
+        "tp": 8,
+        "tn": 8,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888
+      }
+    }
+  ]
+}

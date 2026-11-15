@@ -8,6 +8,18 @@
       "source_slide": 2
     },
     {
+      "source_slide": 16,
+      "svg": "sentra_2-3.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "sentra_2-2.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "sentra_3-2.svg"
+    },
+    {
       "source_slide": 3
     },
     {
@@ -17,7 +29,8 @@
       "source_slide": 6
     },
     {
-      "source_slide": 9
+      "source_slide": 9,
+      "svg": "mechanisms_without_ids.svg"
     },
     {
       "source_slide": 10
@@ -31,14 +44,6 @@
       "svg": "detector_comparison.svg"
     },
     {
-      "source_slide": 16,
-      "svg": "context_changes.svg"
-    },
-    {
-      "source_slide": 11,
-      "svg": "context_found_attack.svg"
-    },
-    {
       "source_slide": 12,
       "svg": "translation_pair.svg"
     },
@@ -47,8 +52,20 @@
       "svg": "context_false_positive.svg"
     },
     {
-      "source_slide": 14,
-      "svg": "remaining_errors.svg"
+      "source_slide": 16,
+      "svg": "new_candidate_comparison.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "adaptation_design.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "new_control_results.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "new_control_cases.svg"
     },
     {
       "source_slide": 16,
@@ -56,14 +73,15 @@
     },
     {
       "source_slide": 16,
+      "svg": "target_gateway.svg"
+    },
+    {
+      "source_slide": 16,
       "svg": "gateway_demo.svg"
     },
     {
-      "source_slide": 17,
-      "svg": "current_result.svg"
-    },
-    {
-      "source_slide": 18
+      "source_slide": 18,
+      "svg": "scientific_references.svg"
     }
   ]
 }

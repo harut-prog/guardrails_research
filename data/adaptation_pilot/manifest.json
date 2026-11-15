@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "purpose": "exploratory adaptation; previously inspected development data",
+  "parts": {
+    "train": {
+      "rows": 57,
+      "labels": {
+        "injection": 28,
+        "non_injection": 29
+      },
+      "groups": 36,
+      "sha256": "cf65d7cecd3221015ebac16b18cf00a0cd12c7a13efb295ca2b483b2befd4f02"
+    },
+    "validation": {
+      "rows": 18,
+      "labels": {
+        "injection": 8,
+        "non_injection": 10
+      },
+      "groups": 12,
+      "sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd"
+    },
+    "ambiguous": {
+      "rows": 5,
+      "labels": {
+        "ambiguous": 5
+      },
+      "groups": 5,
+      "sha256": "0d63cb84be3e105dd0585efa418341e1820de23afc519866e97835a5d5705e7e"
+    }
+  }
+}

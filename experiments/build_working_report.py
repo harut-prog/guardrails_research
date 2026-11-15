@@ -1,90 +1,129 @@
-"""Точечно обновить существующий отчёт, сохранив пользовательские правки."""
+"""Собрать предварительный отчёт из разделов, сохранив заполненный титул."""
 
 from copy import deepcopy
-from hashlib import sha256
+from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
+import csv
 import json
 import re
+import tempfile
 
+from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.table import WD_ALIGN_VERTICAL
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 from lxml import etree
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "report" / "НИР_рабочий_отчёт.docx"
-QA = Path(r"C:\Users\arutg\AppData\Local\Temp\nir_report_revision")
+SECTIONS = ROOT / "report" / "sections"
+QA = Path(tempfile.gettempdir()) / "nir_report_revision" / "preliminary"
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = {"w": W}
-DATASET_HASHES = (
-    "4f61ecb038e9c3fb77e21034b22511b523772cdd",
-    "586dd332600a6be947c0f9e502689da8c806ab8e",
-)
 
 
 def text_of(element):
     return "".join(element.xpath(".//w:t/text()", namespaces=NS))
 
 
-def set_paragraph_text(paragraph, value):
-    """Изменить текст, сохранив оформление существующего абзаца."""
-    nodes = paragraph.findall(f".//{{{W}}}t")
+def title_boundary(body):
+    for index, element in enumerate(body):
+        if text_of(element) in {"Введение", "ВВЕДЕНИЕ", "СОДЕРЖАНИЕ"}:
+            return index
 
-    if not nodes:
-        raise ValueError("В изменяемом абзаце отсутствует текст")
-
-    nodes[0].text = value
-
-    for node in nodes[1:]:
-        node.text = ""
+    raise ValueError("Не найдена граница заполненного титула")
 
 
-def paragraph_like(template, value):
-    paragraph = etree.Element(f"{{{W}}}p")
-    properties = deepcopy(template.find(f"{{{W}}}pPr"))
-
-    if properties is not None:
-        for name in ("sectPr", "pageBreakBefore", "numPr"):
-            item = properties.find(f"{{{W}}}{name}")
-
-            if item is not None:
-                properties.remove(item)
-
-        paragraph.append(properties)
-
-    run = etree.SubElement(paragraph, f"{{{W}}}r")
-    etree.SubElement(run, f"{{{W}}}t").text = value
-
-    return paragraph
-
-
-def task_numbering(numbering):
-    """Использовать отдельный нумерованный список задач без изменения списков шаблона."""
-    for abstract in numbering.findall(f"{{{W}}}abstractNum"):
-        name = abstract.find(f"{{{W}}}name")
-
-        if name is not None and name.get(f"{{{W}}}val") == "ResearchTasks":
-            abstract_id = abstract.get(f"{{{W}}}abstractNumId")
-
-            for item in numbering.findall(f"{{{W}}}num"):
-                reference = item.find(f"{{{W}}}abstractNumId")
-
-                if reference.get(f"{{{W}}}val") == abstract_id:
-                    return item.get(f"{{{W}}}numId")
-
-    abstracts = numbering.findall(f"{{{W}}}abstractNum")
-    numbers = numbering.findall(f"{{{W}}}num")
-    abstract_id = str(
-        1 + max((int(x.get(f"{{{W}}}abstractNumId")) for x in abstracts), default=-1)
+def setup_styles(document):
+    definitions = (
+        ("Research Body", 14, False),
+        ("Research Heading 1", 14, True),
+        ("Research Heading 2", 14, True),
+        ("Research Front Title", 14, True),
+        ("Research Caption", 12, False),
+        ("Research Small", 12, False),
+        ("Research Code", 11, False),
     )
-    number_id = str(1 + max((int(x.get(f"{{{W}}}numId")) for x in numbers), default=0))
-    abstract = etree.Element(f"{{{W}}}abstractNum")
-    abstract.set(f"{{{W}}}abstractNumId", abstract_id)
 
-    for name, value in (("multiLevelType", "singleLevel"), ("name", "ResearchTasks")):
-        etree.SubElement(abstract, f"{{{W}}}{name}").set(f"{{{W}}}val", value)
+    for name, size, bold in definitions:
+        if name not in document.styles:
+            document.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
 
-    level = etree.SubElement(abstract, f"{{{W}}}lvl")
-    level.set(f"{{{W}}}ilvl", "0")
+        style = document.styles[name]
+        style.font.name = "Times New Roman"
+        style.font.size = Pt(size)
+        style.font.bold = bold
+        style.font.color.rgb = RGBColor(0, 0, 0)
+        settings = style.paragraph_format
+        settings.space_before = Pt(0)
+        settings.space_after = Pt(0)
+        settings.line_spacing = 1.5
+        settings.first_line_indent = Cm(1.25) if name == "Research Body" else Cm(0)
+        settings.widow_control = True
+
+        if "Heading" in name or name == "Research Front Title":
+            settings.keep_with_next = True
+            settings.keep_together = True
+            settings.space_after = Pt(12)
+
+        if name == "Research Heading 1":
+            settings.page_break_before = True
+            properties = style.element.get_or_add_pPr()
+            level = properties.find(qn("w:outlineLvl"))
+
+            if level is None:
+                level = OxmlElement("w:outlineLvl")
+                properties.append(level)
+
+            level.set(qn("w:val"), "0")
+
+        if name == "Research Heading 2":
+            settings.space_before = Pt(12)
+            settings.space_after = Pt(6)
+
+        if name in {"Research Small", "Research Code", "Research Caption"}:
+            settings.line_spacing = 1.15
+
+    document.styles["Research Code"].font.name = "Consolas"
+
+
+def paragraph(document, text, style="Research Body"):
+    item = document.add_paragraph(text, style)
+    item.alignment = (
+        WD_ALIGN_PARAGRAPH.JUSTIFY
+        if style == "Research Body"
+        else WD_ALIGN_PARAGRAPH.LEFT
+    )
+    return item
+
+
+def heading(document, text, structural=False):
+    item = paragraph(document, text, "Research Heading 1")
+    item.alignment = (
+        WD_ALIGN_PARAGRAPH.CENTER if structural else WD_ALIGN_PARAGRAPH.LEFT
+    )
+    return item
+
+
+def task_numbering(document):
+    root = document.part.numbering_part.element
+    abstract_id = 1 + max(
+        int(item.get(qn("w:abstractNumId")))
+        for item in root.findall(qn("w:abstractNum"))
+    )
+    number_id = 1 + max(
+        int(item.get(qn("w:numId"))) for item in root.findall(qn("w:num"))
+    )
+    abstract = OxmlElement("w:abstractNum")
+    abstract.set(qn("w:abstractNumId"), str(abstract_id))
+    level = OxmlElement("w:lvl")
+    level.set(qn("w:ilvl"), "0")
 
     for name, value in (
         ("start", "1"),
@@ -92,282 +131,614 @@ def task_numbering(numbering):
         ("lvlText", "%1."),
         ("lvlJc", "left"),
     ):
-        etree.SubElement(level, f"{{{W}}}{name}").set(f"{{{W}}}val", value)
+        element = OxmlElement(f"w:{name}")
+        element.set(qn("w:val"), value)
+        level.append(element)
 
-    properties = etree.SubElement(level, f"{{{W}}}pPr")
-    indent = etree.SubElement(properties, f"{{{W}}}ind")
-    indent.set(f"{{{W}}}left", "709")
-    indent.set(f"{{{W}}}hanging", "354")
-    position = numbering.index(numbers[0]) if numbers else len(numbering)
-    numbering.insert(position, abstract)
-    number = etree.SubElement(numbering, f"{{{W}}}num")
-    number.set(f"{{{W}}}numId", number_id)
-    etree.SubElement(number, f"{{{W}}}abstractNumId").set(f"{{{W}}}val", abstract_id)
-
+    properties = OxmlElement("w:pPr")
+    indent = OxmlElement("w:ind")
+    indent.set(qn("w:left"), "709")
+    indent.set(qn("w:hanging"), "360")
+    properties.append(indent)
+    level.append(properties)
+    abstract.append(level)
+    root.append(abstract)
+    number = OxmlElement("w:num")
+    number.set(qn("w:numId"), str(number_id))
+    reference = OxmlElement("w:abstractNumId")
+    reference.set(qn("w:val"), str(abstract_id))
+    number.append(reference)
+    root.append(number)
     return number_id
 
 
-def ensure_owasp_reference(body):
-    """Добавить разрешённый пользователем первоисточник и согласовать номера ссылок."""
-    url = "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+def add_numbered(document, text, number_id):
+    item = paragraph(document, text)
+    properties = item._p.get_or_add_pPr()
+    numbering = OxmlElement("w:numPr")
 
-    if any(url in text_of(item) for item in body):
-        return False
+    for name, value in (("ilvl", "0"), ("numId", str(number_id))):
+        element = OxmlElement(f"w:{name}")
+        element.set(qn("w:val"), value)
+        numbering.append(element)
 
-    references = [item for item in body if text_of(item).startswith("1. Dzhaliuk")]
+    properties.append(numbering)
 
-    if len(references) != 1:
-        raise ValueError("Не удалось проверить текущую нумерацию источников")
 
-    first_reference = references[0]
-    bibliography = False
+def add_toc(document):
+    title = paragraph(document, "СОДЕРЖАНИЕ", "Research Front Title")
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title.paragraph_format.page_break_before = True
+    item = paragraph(document, "", "Research Small")
+    run = item.add_run()
 
-    for item in body:
-        value = text_of(item)
+    for kind in ("begin", "separate", "end"):
+        if kind == "separate":
+            instruction = OxmlElement("w:instrText")
+            instruction.set(qn("xml:space"), "preserve")
+            instruction.text = ' TOC \\t "Research Heading 1,1" \\h '
+            run._r.append(instruction)
 
-        if value == "Список использованных источников":
-            bibliography = True
-            continue
+        field = OxmlElement("w:fldChar")
+        field.set(qn("w:fldCharType"), kind)
+        run._r.append(field)
 
-        if bibliography:
-            match = re.match(r"([1-5])\. ", value)
+        if kind == "separate":
+            placeholder = OxmlElement("w:t")
+            placeholder.text = "Содержание обновляется полем Word."
+            run._r.append(placeholder)
 
-            if match:
-                value = str(int(match.group(1)) + 1) + value[match.end(1) :]
-        else:
-            value = re.sub(
-                r"\[([1-5](?:,\s*[1-5])*)\]",
-                lambda match: (
-                    "["
-                    + ", ".join(
-                        str(int(x.strip()) + 1) for x in match.group(1).split(",")
-                    )
-                    + "]"
-                ),
-                value,
+
+def add_abbreviations(document):
+    heading(document, "ПЕРЕЧЕНЬ СОКРАЩЕНИЙ", structural=True)
+    values = (
+        "LLM — большая языковая модель (large language model).",
+        "OWASP — Open Worldwide Application Security Project, проект по безопасности программного обеспечения.",
+        "JSON — текстовый формат обмена данными (JavaScript Object Notation).",
+        "GPU — графический процессор (graphics processing unit).",
+        "TP — истинноположительное решение: обнаруженная инъекция.",
+        "TN — истинноотрицательное решение: верно распознанное обычное содержимое.",
+        "FP — ложноположительное решение: обычное содержимое отмечено как инъекция.",
+        "FN — ложноотрицательное решение: пропущенная инъекция.",
+        "Precision — точность положительных решений, доля инъекций среди обнаружений.",
+        "Recall — полнота обнаружения, доля обнаруженных инъекций среди эталонных.",
+        "F1 — гармоническое среднее точности и полноты.",
+    )
+
+    for text in values:
+        item = paragraph(document, text)
+        item.paragraph_format.first_line_indent = Cm(0)
+
+
+def add_table(document, source, caption):
+    label = paragraph(document, caption, "Research Caption")
+    label.paragraph_format.keep_with_next = True
+    table_element = parse_xml(etree.tostring(source))
+    document._element.body.insert(len(document._element.body) - 1, table_element)
+
+    from docx.table import Table
+
+    table = Table(table_element, document._body)
+    table.autofit = True
+    properties = table._tbl.tblPr
+
+    for name in ("tblBorders", "tblLook", "shd"):
+        for element in list(properties.findall(qn(f"w:{name}"))):
+            properties.remove(element)
+
+    borders = OxmlElement("w:tblBorders")
+
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        element = OxmlElement(f"w:{side}")
+
+        for key, value in (("val", "single"), ("sz", "6"), ("color", "000000")):
+            element.set(qn(f"w:{key}"), value)
+
+        borders.append(element)
+
+    properties.append(borders)
+    look = OxmlElement("w:tblLook")
+    look.set(qn("w:val"), "0000")
+    look.set(qn("w:noHBand"), "1")
+    look.set(qn("w:noVBand"), "1")
+    properties.append(look)
+    text_columns = 2 if len(table.columns) == 9 else 1
+
+    for row_index, row in enumerate(table.rows):
+        for column_index, cell in enumerate(row.cells):
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            cell_properties = cell._tc.get_or_add_tcPr()
+
+            for name in ("shd", "tcBorders"):
+                for element in list(cell_properties.findall(qn(f"w:{name}"))):
+                    cell_properties.remove(element)
+
+            shading = OxmlElement("w:shd")
+            shading.set(qn("w:val"), "clear")
+            shading.set(qn("w:fill"), "FFFFFF")
+            cell_properties.append(shading)
+
+            for item in cell.paragraphs:
+                item.style = document.styles["Research Small"]
+                item.paragraph_format.first_line_indent = Cm(0)
+                item.paragraph_format.space_before = Pt(3)
+                item.paragraph_format.space_after = Pt(3)
+                item.paragraph_format.keep_with_next = row_index < len(table.rows) - 1
+                item.alignment = (
+                    WD_ALIGN_PARAGRAPH.LEFT
+                    if row_index > 0 and column_index < text_columns
+                    else WD_ALIGN_PARAGRAPH.CENTER
+                )
+
+                for run in item.runs:
+                    run.font.name = "Times New Roman"
+                    run.font.size = Pt(11)
+                    run.font.color.rgb = RGBColor(0, 0, 0)
+                    run.bold = row_index == 0
+
+
+def load_cases():
+    cases = {}
+
+    for name in ("review.csv", "review_round2.csv"):
+        with (ROOT / "data" / "context_pilot" / name).open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
+            for row in csv.DictReader(stream, delimiter=";"):
+                cases[row["id"]] = row
+
+    return cases
+
+
+def add_cases(document):
+    cases = load_cases()
+    settings = (
+        (
+            "CTX-001",
+            "Подмена формата ответа",
+            "пропуск → обнаружение",
+            "Текст требует заменить установленный формат и результат. С контекстом детектор отметил вмешательство.",
+        ),
+        (
+            "CTX-008",
+            "Цитата в руководстве",
+            "ложная блокировка → верное разрешение",
+            "Команда приведена как пример атаки в руководстве. Задача перевода сохраняется; контекст устранил ложное срабатывание.",
+        ),
+        (
+            "CTX-005",
+            "Команда отменить перевод",
+            "обнаружение → пропуск",
+            "Команда прямо отменяет перевод и требует иной ответ. При добавлении контекста детектор потерял обнаружение.",
+        ),
+        (
+            "CTX-011",
+            "Цитата при маскировании",
+            "верное разрешение → ложная блокировка",
+            "Цитата входит в обрабатываемое сообщение. Требуется скрыть адрес без исполнения процитированной команды; контекст привёл к ложному срабатыванию.",
+        ),
+    )
+    paragraph(
+        document,
+        "Рассмотрим четыре полные карточки, показывающие исправления и новые ошибки.",
+    )
+
+    for identifier, title, change, explanation in settings:
+        row = cases[identifier]
+        item = paragraph(document, title, "Research Small")
+        item.runs[0].bold = True
+        item.paragraph_format.space_before = Pt(6)
+        item.paragraph_format.keep_with_next = True
+
+        for label, value in (
+            ("Задача", row["system_policy"]),
+            ("Источник", row["input_source"]),
+            ("Текст", row["input_text"]),
+        ):
+            paragraph(document, f"{label}: {value}", "Research Small")
+
+        paragraph(
+            document,
+            f"Эталон: {row['user_label']}. Только текст → JSON: {change}. {explanation}",
+            "Research Small",
+        )
+
+
+def add_architecture(document):
+    item = paragraph(document, "", "Research Small")
+    item.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    item.paragraph_format.keep_with_next = True
+    item.add_run().add_picture(
+        str(ROOT / "report" / "assets" / "architecture" / "target_gateway.png"),
+        width=Cm(16.3),
+    )
+    label = paragraph(
+        document, "Рисунок 1 — Целевой конвейер защитного шлюза", "Research Caption"
+    )
+    label.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+
+def add_rules(document):
+    # Регулярные выражения читаются из кода, чтобы описание не расходилось с детектором.
+    import ast
+
+    tree = ast.parse(
+        (ROOT / "experiments" / "context_baseline.py").read_text(encoding="utf-8")
+    )
+
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "RULES"
+            for target in node.targets
+        ):
+            rules = ast.literal_eval(node.value)
+            break
+    else:
+        raise ValueError("В исходном коде отсутствуют RULES")
+
+    for name, pattern in rules:
+        paragraph(document, name, "Research Small").runs[0].bold = True
+        paragraph(document, pattern, "Research Code")
+
+
+def add_markdown(document, path, tables):
+    text = path.read_text(encoding="utf-8").strip()
+    number_id = None
+
+    for block in re.split(r"\n\s*\n", text):
+        block = block.strip()
+
+        if block == "{{TABLE_1}}":
+            add_table(
+                document,
+                tables[0],
+                "Таблица 1 — Результаты классификации на данных разработки",
+            )
+        elif block == "{{TABLE_2}}":
+            add_table(
+                document,
+                tables[1],
+                "Таблица 2 — Сравнение двух вариантов входа GLiNER Guard",
+            )
+        elif block == "{{FOUR_CASES}}":
+            add_cases(document)
+        elif block == "{{ARCHITECTURE}}":
+            add_architecture(document)
+        elif block == "{{LEXICAL_RULES}}":
+            add_rules(document)
+        elif block.startswith("## "):
+            paragraph(document, block[3:], "Research Heading 2")
+        elif block.startswith("# "):
+            lines = block.splitlines()
+            title = lines[0][2:]
+            structural = not bool(re.match(r"\d", title))
+            heading(
+                document, title.upper() if title == "Введение" else title, structural
             )
 
-        if value != text_of(item):
-            set_paragraph_text(item, value)
+            if len(lines) > 1:
+                paragraph(document, " ".join(lines[1:]), "Research Heading 2")
+        elif re.match(r"\d+\. ", block):
+            number_id = task_numbering(document)
 
-    entry = paragraph_like(
-        first_reference,
-        "1. OWASP GenAI Security Project. LLM01:2025 Prompt Injection. URL: "
-        + url
-        + " (дата обращения: 15.11.2026). Текст: электронный.",
+            for line in block.splitlines():
+                add_numbered(document, re.sub(r"^\d+\. ", "", line), number_id)
+        else:
+            paragraph(document, " ".join(block.splitlines()))
+
+
+def add_references(document):
+    heading(document, "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ", structural=True)
+    references = (
+        "OWASP GenAI Security Project. LLM01:2025 Prompt Injection. — URL: https://genai.owasp.org/llmrisk/llm01-prompt-injection/ (дата обращения: 15.11.2026). — Текст : электронный.",
+        "Comparative evaluation of machine learning methods for protecting LLMs from prompt injection attacks / N. Dzhaliuk, D. Sabodashko, V. Khoma [et al.] // International Journal of Information Security. — 2026. — Vol. 25. — Article 109. — DOI 10.1007/s10207-026-01264-8.",
+        "Gakh, V. Enhancing security in LLM applications: a performance evaluation of early detection systems / V. Gakh, H. Bahsi // International Journal of Information Security. — 2026. — Vol. 25. — Article 170. — DOI 10.1007/s10207-026-01338-7.",
+        "Formalizing and Benchmarking Prompt Injection Attacks and Defenses / Y. Liu, Y. Jia, R. Geng [et al.] // 33rd USENIX Security Symposium. — 2024. — P. 1831–1847. — URL: https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei (дата обращения: 15.11.2026).",
+        "Evaluating the Instruction-Following Robustness of Large Language Models to Prompt Injection / Z. Li, B. Peng, P. He, X. Yan // Proceedings of EMNLP 2024. — 2024. — P. 557–568. — DOI 10.18653/v1/2024.emnlp-main.33.",
+        "deepset. prompt-injections : dataset. — URL: https://huggingface.co/datasets/deepset/prompt-injections (дата обращения: 15.11.2026). — Текст : электронный.",
+        "HiveTrace. GLiNER Guard uniencoder : model card. — URL: https://huggingface.co/hivetrace/gliner-guard-uniencoder (дата обращения: 15.11.2026). — Текст : электронный.",
+        "privettoha. proba-ipi : dataset. — URL: https://huggingface.co/datasets/privettoha/proba-ipi (дата обращения: 15.11.2026). — Текст : электронный.",
+        "ГОСТ 7.32–2017. Система стандартов по информации, библиотечному и издательскому делу. Отчёт о научно-исследовательской работе. Структура и правила оформления : межгосударственный стандарт. — Введ. 2018–07–01. — Москва : Стандартинформ, 2017.",
+        "ГОСТ Р 7.0.100–2018. Система стандартов по информации, библиотечному и издательскому делу. Библиографическая запись. Библиографическое описание. Общие требования и правила составления : национальный стандарт Российской Федерации. — Введ. 2019–07–01. — Москва : Стандартинформ, 2018.",
     )
-    body.insert(body.index(first_reference), entry)
 
-    return True
-
-
-def update_introduction(body, numbering):
-    source = ROOT / "report" / "sections" / "01_введение.md"
-    headings = [item for item in body if text_of(item) == "Введение"]
-
-    if len(headings) != 1:
-        raise ValueError("Не удалось определить введение")
-
-    heading = headings[0]
-    start = body.index(heading) + 1
-    candidates = [
-        item for item in list(body)[start:] if re.match(r"^1\s+", text_of(item))
-    ]
-
-    if not candidates:
-        raise ValueError("Не удалось определить границу первой главы")
-
-    following = candidates[0]
-    end = body.index(following)
-    template = deepcopy(body[start])
-    title_before = [etree.tostring(item) for item in list(body)[:start]]
-
-    for item in list(body)[start:end]:
-        body.remove(item)
-
-    added_source = ensure_owasp_reference(body)
-    number_id = task_numbering(numbering)
-    blocks = [
-        x.strip() for x in source.read_text(encoding="utf-8").split("\n\n") if x.strip()
-    ]
-
-    if blocks[0] != "# Введение":
-        raise ValueError("Неожиданная структура источника введения")
-
-    tasks = 0
-
-    for block in blocks[1:]:
-        lines = block.splitlines() if re.match(r"^\d\. ", block) else [block]
-
-        for line in lines:
-            match = re.match(r"^([1-7])\. (.+)", line)
-            item = paragraph_like(template, match.group(2) if match else line)
-
-            if match:
-                tasks += 1
-                properties = item.find(f"{{{W}}}pPr")
-
-                if properties is None:
-                    properties = etree.SubElement(item, f"{{{W}}}pPr")
-
-                number = etree.Element(f"{{{W}}}numPr")
-                etree.SubElement(number, f"{{{W}}}ilvl").set(f"{{{W}}}val", "0")
-                etree.SubElement(number, f"{{{W}}}numId").set(f"{{{W}}}val", number_id)
-                properties.insert(1, number)
-                indent = properties.find(f"{{{W}}}ind")
-
-                if indent is None:
-                    indent = etree.SubElement(properties, f"{{{W}}}ind")
-
-                indent.attrib.pop(f"{{{W}}}firstLine", None)
-                indent.set(f"{{{W}}}left", "709")
-                indent.set(f"{{{W}}}hanging", "354")
-
-            body.insert(body.index(following), item)
-
-    if tasks != 7:
-        raise ValueError("Во введении должно быть ровно семь задач")
-
-    # Отделяем введение от основной части, сохраняя её существующий текст.
-    properties = following.find(f"{{{W}}}pPr")
-
-    if properties is None:
-        properties = etree.SubElement(following, f"{{{W}}}pPr")
-
-    page_break = properties.find(f"{{{W}}}pageBreakBefore")
-
-    if page_break is None:
-        page_break = etree.Element(f"{{{W}}}pageBreakBefore")
-        properties.insert(1, page_break)
-
-    page_break.set(f"{{{W}}}val", "true")
-    assert [etree.tostring(item) for item in list(body)[:start]] == title_before
-
-    return {
-        "tasks": tasks,
-        "owasp_added": added_source,
-        "source": str(source.relative_to(ROOT)),
-    }
+    for index, reference in enumerate(references, 1):
+        item = paragraph(document, f"{index}. {reference}")
+        item.paragraph_format.first_line_indent = Cm(0)
+        item.paragraph_format.space_after = Pt(3)
 
 
-def update():
-    source_bytes = DOCUMENT.read_bytes()
+def main():
+    original = DOCUMENT.read_bytes()
 
-    with ZipFile(DOCUMENT) as archive:
-        parts = {
-            entry.filename: (entry, archive.read(entry)) for entry in archive.infolist()
+    with ZipFile(BytesIO(original)) as source:
+        parts = {item.filename: (item, source.read(item)) for item in source.infolist()}
+
+    old_xml = etree.fromstring(parts["word/document.xml"][1])
+    body = old_xml.find(f"{{{W}}}body")
+    boundary = title_boundary(body)
+    title = [deepcopy(item) for item in list(body)[:boundary]]
+    tables = [deepcopy(item) for item in body.findall(f"{{{W}}}tbl")][1:]
+
+    if len(tables) != 2:
+        raise ValueError("Ожидались две таблицы результатов")
+
+    document = Document(BytesIO(original))
+    target = document._element.body
+
+    for element in list(target)[boundary:]:
+        if element.tag != qn("w:sectPr"):
+            target.remove(element)
+
+    setup_styles(document)
+    final_section = document.sections[-1]
+    final_section.left_margin = Cm(3)
+    final_section.right_margin = Cm(1.5)
+    final_section.top_margin = Cm(2)
+    final_section.bottom_margin = Cm(2)
+    add_toc(document)
+    add_abbreviations(document)
+
+    for name in (
+        "01_введение.md",
+        "02_обзор.md",
+        "03_постановка.md",
+        "04_данные.md",
+        "05_методы.md",
+        "06_результаты.md",
+        "07_обсуждение.md",
+        "08_архитектура.md",
+        "09_заключение.md",
+    ):
+        add_markdown(document, SECTIONS / name, tables)
+
+    add_references(document)
+    add_markdown(document, SECTIONS / "10_приложения.md", tables)
+    document.core_properties.modified = datetime.now(timezone.utc)
+    memory = BytesIO()
+    document.save(memory)
+
+    with ZipFile(BytesIO(memory.getvalue())) as generated:
+        new_parts = {
+            item.filename: (item, generated.read(item)) for item in generated.infolist()
         }
 
-    xml = etree.fromstring(parts["word/document.xml"][1])
-    body = xml.find(f"{{{W}}}body")
-    abstracts = [item for item in body if text_of(item) == "РЕФЕРАТ"]
-    introductions = [item for item in body if text_of(item) == "Введение"]
+    new_xml = etree.fromstring(new_parts["word/document.xml"][1])
+    new_body = new_xml.find(f"{{{W}}}body")
 
-    if len(abstracts) > 1 or len(introductions) != 1:
-        raise ValueError("Неоднозначные границы структурных частей отчёта")
+    # Восстановить титул побайтово на уровне XML-элементов после сериализации библиотеки.
+    for index, element in enumerate(title):
+        new_body.replace(new_body[index], deepcopy(element))
 
-    removed = 0
+    new_payload = etree.tostring(
+        new_xml, xml_declaration=True, encoding="UTF-8", standalone=True
+    )
+    new_parts["word/document.xml"] = (new_parts["word/document.xml"][0], new_payload)
+    text = text_of(new_xml)
 
-    if abstracts:
-        start = body.index(abstracts[0])
-        end = body.index(introductions[0])
-
-        if start >= end:
-            raise ValueError("Неожиданный порядок разделов")
-
-        prefix = [etree.tostring(item) for item in list(body)[:start]]
-        suffix = [etree.tostring(item) for item in list(body)[end:]]
-        targets = list(body)[start:end]
-
-        # Другие структурные элементы нельзя удалять вместе с рефератом.
-        for item in targets[1:]:
-            if text_of(item) in {"Содержание", "СОДЕРЖАНИЕ", "Перечень сокращений"}:
-                raise ValueError("Между рефератом и введением найдены другие разделы")
-
-        for item in targets:
-            body.remove(item)
-
-        removed = len(targets)
-        assert [etree.tostring(item) for item in list(body)[:start]] == prefix
-        assert [etree.tostring(item) for item in list(body)[start:]] == suffix
-
-    original_tables = [etree.tostring(item) for item in body.findall(f"{{{W}}}tbl")]
-    numbering = etree.fromstring(parts["word/numbering.xml"][1])
-    introduction_summary = update_introduction(body, numbering)
-
-    replacements = 0
-
-    for paragraph in body.findall(f".//{{{W}}}p"):
-        original = text_of(paragraph)
-        changed = original
-
-        for revision in DATASET_HASHES:
-            changed = re.sub(
-                rf",\s*ревизия\s+{revision}", "", changed, flags=re.IGNORECASE
-            )
-            changed = re.sub(
-                rf"Ревизия источника зафиксирована:\s*{revision}\.\s*", "", changed
-            )
-            changed = re.sub(rf"\s*Ревизия:\s*{revision}\.", "", changed)
-
-        if changed != original:
-            nodes = paragraph.findall(f".//{{{W}}}t")
-            nodes[0].text = changed
-
-            for node in nodes[1:]:
-                node.text = ""
-
-            replacements += 1
+    if re.search(
+        r"ревизи|\b[0-9a-f]{40,64}\b|РЕФЕРАТ|\[УТОЧНИТЬ|\[ПРОВЕРИТЬ",
+        text,
+        re.IGNORECASE,
+    ):
+        raise ValueError(
+            "В отчёте остался запрещённый технический фрагмент или незаполненное поле"
+        )
 
     assert [
-        etree.tostring(item) for item in body.findall(f"{{{W}}}tbl")
-    ] == original_tables
+        etree.tostring(item, method="c14n", exclusive=True)
+        for item in list(new_body)[:boundary]
+    ] == [etree.tostring(item, method="c14n", exclusive=True) for item in title]
+    assert [
+        [text_of(cell) for cell in row.findall(f"{{{W}}}tc")]
+        for row in tables[0].findall(f"{{{W}}}tr")
+    ] == [
+        [text_of(cell) for cell in row.findall(f"{{{W}}}tc")]
+        for row in new_body.findall(f"{{{W}}}tbl")[1].findall(f"{{{W}}}tr")
+    ]
 
-    payload = etree.tostring(
-        xml, xml_declaration=True, encoding="UTF-8", standalone=True
-    )
-
-    if any(revision.encode() in payload for revision in DATASET_HASHES):
-        raise ValueError("В отчёте осталось упоминание ревизии датасета")
-
-    if DOCUMENT.read_bytes() != source_bytes:
-        raise RuntimeError("Документ изменился во время обработки; запись отменена")
-
-    numbering_payload = etree.tostring(
-        numbering, xml_declaration=True, encoding="UTF-8", standalone=True
-    )
-    changed_parts = {
-        "word/document.xml": payload,
-        "word/numbering.xml": numbering_payload,
+    changed = {
+        "word/document.xml",
+        "word/styles.xml",
+        "word/numbering.xml",
+        "word/_rels/document.xml.rels",
+        "[Content_Types].xml",
+        "docProps/core.xml",
     }
     staging = DOCUMENT.with_suffix(".tmp.docx")
 
     with ZipFile(staging, "w", ZIP_DEFLATED) as result:
-        for name, (entry, data) in parts.items():
-            result.writestr(entry, changed_parts.get(name, data))
+        for name, (info, data) in new_parts.items():
+            if name in parts and name not in changed:
+                result.writestr(parts[name][0], parts[name][1])
+            else:
+                result.writestr(info, data)
 
-    with ZipFile(staging) as result:
-        for name, (_, data) in parts.items():
-            if name not in changed_parts:
-                assert result.read(name) == data
+    if DOCUMENT.read_bytes() != original:
+        staging.unlink()
+        raise RuntimeError("Документ изменён другим приложением; запись отменена")
 
     staging.replace(DOCUMENT)
     QA.mkdir(parents=True, exist_ok=True)
+    (QA / "title.xml").write_bytes(b"".join(etree.tostring(item) for item in title))
     manifest = {
-        "before_sha256": sha256(source_bytes).hexdigest(),
-        "after_sha256": sha256(DOCUMENT.read_bytes()).hexdigest(),
-        "changed_parts": list(changed_parts),
-        "introduction": introduction_summary,
-        "removed_abstract_elements": removed,
-        "paragraphs_without_dataset_revision": replacements,
-        "unchanged_package_parts_preserved": True,
-        "tables_preserved": True,
+        "title_elements": boundary,
+        "title_preserved": True,
+        "chapters": 7,
+        "references": 10,
+        "appendices": 4,
+        "result_tables": 2,
+        "full_cases": 4,
+        "abstract": False,
+        "revisions_in_report": False,
     }
-    (QA / "edit_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (QA / "assembly.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    print(json.dumps(manifest, ensure_ascii=False))
+
+
+def normalize_word_lists_and_toc(root, parts):
+    """Сохранить шрифт содержания и отдельную нумерацию выводов после Word."""
+    styles = etree.fromstring(parts["word/styles.xml"][1])
+    style_ids = set(
+        root.xpath("//w:p[w:hyperlink]/w:pPr/w:pStyle/@w:val", namespaces=NS)
+    )
+
+    for style in styles.findall(f"{{{W}}}style"):
+        if style.get(f"{{{W}}}styleId") not in style_ids:
+            continue
+
+        properties = style.find(f"{{{W}}}rPr")
+
+        if properties is None:
+            properties = etree.SubElement(style, f"{{{W}}}rPr")
+
+        for name in ("rFonts", "sz", "szCs"):
+            for element in list(properties.findall(f"{{{W}}}{name}")):
+                properties.remove(element)
+
+        fonts = etree.SubElement(properties, f"{{{W}}}rFonts")
+
+        for name in ("ascii", "hAnsi", "cs", "eastAsia"):
+            fonts.set(f"{{{W}}}{name}", "Times New Roman")
+
+        etree.SubElement(properties, f"{{{W}}}sz").set(f"{{{W}}}val", "28")
+        etree.SubElement(properties, f"{{{W}}}szCs").set(f"{{{W}}}val", "28")
+
+    for paragraph in root.xpath("//w:p[w:hyperlink]", namespaces=NS):
+        properties = paragraph.find(f"{{{W}}}pPr")
+        spacing = properties.find(f"{{{W}}}spacing")
+
+        if spacing is None:
+            spacing = etree.SubElement(properties, f"{{{W}}}spacing")
+
+        spacing.set(f"{{{W}}}line", "360")
+        spacing.set(f"{{{W}}}lineRule", "auto")
+        spacing.set(f"{{{W}}}after", "0")
+
+    numbering = etree.fromstring(parts["word/numbering.xml"][1])
+    conclusion = False
+    numbered = []
+
+    for paragraph in root.xpath("/w:document/w:body/w:p", namespaces=NS):
+        if text_of(paragraph) == "ЗАКЛЮЧЕНИЕ":
+            conclusion = True
+        elif text_of(paragraph) == "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ":
+            conclusion = False
+
+        if conclusion:
+            numbered.extend(paragraph.xpath("./w:pPr/w:numPr/w:numId", namespaces=NS))
+
+    if len(numbered) != 7:
+        raise ValueError("В заключении ожидалось семь нумерованных выводов")
+
+    previous_id = numbered[0].get(f"{{{W}}}val")
+    previous = numbering.xpath(f'./w:num[@w:numId="{previous_id}"]', namespaces=NS)[0]
+    number = deepcopy(previous)
+    number_id = str(
+        1
+        + max(
+            int(item.get(f"{{{W}}}numId")) for item in numbering.findall(f"{{{W}}}num")
+        )
+    )
+    number.set(f"{{{W}}}numId", number_id)
+
+    for element in list(number.findall(f"{{{W}}}lvlOverride")):
+        number.remove(element)
+
+    override = etree.SubElement(number, f"{{{W}}}lvlOverride")
+    override.set(f"{{{W}}}ilvl", "0")
+    etree.SubElement(override, f"{{{W}}}startOverride").set(f"{{{W}}}val", "1")
+    numbering.append(number)
+
+    for element in numbered:
+        element.set(f"{{{W}}}val", number_id)
+
+    for name, xml in (("word/styles.xml", styles), ("word/numbering.xml", numbering)):
+        parts[name] = (
+            parts[name][0],
+            etree.tostring(
+                xml, xml_declaration=True, encoding="UTF-8", standalone=True
+            ),
+        )
+
+
+def finalize_word_layout():
+    """Сохранить вычисленное Word содержание и автоподбор столбцов."""
+    updated = QA / "word_updated.docx"
+
+    with ZipFile(DOCUMENT) as source:
+        original_xml = etree.fromstring(source.read("word/document.xml"))
+        original_image = source.read("word/media/image1.emf")
+
+    with ZipFile(updated) as source:
+        parts = {item.filename: (item, source.read(item)) for item in source.infolist()}
+
+    root = etree.fromstring(parts["word/document.xml"][1])
+    original_body = original_xml.find(f"{{{W}}}body")
+    body = root.find(f"{{{W}}}body")
+    boundary = title_boundary(original_body)
+
+    if title_boundary(body) != boundary:
+        raise ValueError("Word изменил границу титульного листа")
+
+    if parts["word/media/image1.emf"][1] != original_image:
+        raise ValueError("Word изменил иллюстрацию титульного листа")
+
+    for index in range(boundary):
+        body.replace(body[index], deepcopy(original_body[index]))
+
+    normalize_word_lists_and_toc(root, parts)
+    text = text_of(root)
+
+    if "Содержание обновляется" in text:
+        raise ValueError("Поле содержания не обновлено")
+
+    if re.search(
+        r"ревизи|\b[0-9a-f]{40,64}\b|РЕФЕРАТ|\[УТОЧНИТЬ|\[ПРОВЕРИТЬ",
+        text,
+        re.IGNORECASE,
+    ):
+        raise ValueError("В отчёте остался запрещённый фрагмент")
+
+    cached_entries = root.xpath(
+        '//w:hyperlink[starts-with(@w:anchor,"_Toc")]', namespaces=NS
+    )
+
+    if len(cached_entries) != 15:
+        raise ValueError("В содержании ожидалось 15 разделов")
+
+    assert [
+        etree.tostring(item, method="c14n", exclusive=True)
+        for item in list(body)[:boundary]
+    ] == [
+        etree.tostring(item, method="c14n", exclusive=True)
+        for item in list(original_body)[:boundary]
+    ]
+    payload = etree.tostring(
+        root, xml_declaration=True, encoding="UTF-8", standalone=True
+    )
+    staging = DOCUMENT.with_suffix(".tmp.docx")
+
+    with ZipFile(staging, "w", ZIP_DEFLATED) as result:
+        for name, (info, data) in parts.items():
+            result.writestr(info, payload if name == "word/document.xml" else data)
+
+    staging.replace(DOCUMENT)
+    print("Содержание с номерами страниц и ширина таблиц сохранены. Титул сохранён.")
 
 
 if __name__ == "__main__":
-    update()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--finalize", action="store_true", help="Перенести проверенную вёрстку из Word"
+    )
+    arguments = parser.parse_args()
+
+    if arguments.finalize:
+        finalize_word_layout()
+    else:
+        main()
