@@ -8,8 +8,13 @@ import json
 import platform
 import time
 
-from context_experiment import context_text, evaluate, validate
-from model_batch import read_jsonl
+# Пакетный импорт для проекта и плоский импорт для отдельного запуска Colab.
+if __package__:
+    from .context_experiment import context_text, evaluate, validate
+    from .model_batch import read_jsonl
+else:
+    from context_experiment import context_text, evaluate, validate
+    from model_batch import read_jsonl
 
 
 MODEL = "Horizon-Labs/prompt-injection-guard-small"

@@ -3,7 +3,7 @@
   "status": "passed-with-advisories",
   "file": {
     "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\НИР_текущий_доклад.pptx",
-    "bytes": 4354255
+    "bytes": 3956663
   },
   "package": {
     "zip_integrity": "passed",
@@ -11,20 +11,20 @@
     "duplicate_parts": [],
     "canonical_part_collisions": [],
     "parts": {
-      "entries": 96,
-      "unique": 96,
-      "slides": 22,
+      "entries": 103,
+      "unique": 103,
+      "slides": 26,
       "notes": 0,
       "masters": 1,
       "layouts": 8,
-      "media": 17
+      "media": 16
     },
     "relationships": {
       "problems": []
     }
   },
   "slides": {
-    "count": 22,
+    "count": 26,
     "hidden_count": 0,
     "hidden": []
   },
@@ -57,19 +57,19 @@
       "latin": [
         {
           "value": "Montserrat",
-          "count": 1283
+          "count": 1736
         }
       ],
       "ea": [
         {
           "value": "Montserrat",
-          "count": 1274
+          "count": 1729
         }
       ],
       "cs": [
         {
           "value": "Montserrat",
-          "count": 1274
+          "count": 1729
         }
       ]
     },
@@ -78,28 +78,28 @@
         "part": "ppt/fonts/font1.fntdata",
         "content_type": "application/x-fontdata",
         "bytes": 62016,
-        "compressed_bytes": 61959,
+        "compressed_bytes": 62016,
         "reference_count": 1
       },
       {
         "part": "ppt/fonts/font2.fntdata",
         "content_type": "application/x-fontdata",
         "bytes": 62104,
-        "compressed_bytes": 62040,
+        "compressed_bytes": 62104,
         "reference_count": 1
       },
       {
         "part": "ppt/fonts/font3.fntdata",
         "content_type": "application/x-fontdata",
         "bytes": 107636,
-        "compressed_bytes": 107602,
+        "compressed_bytes": 107636,
         "reference_count": 1
       },
       {
         "part": "ppt/fonts/font4.fntdata",
         "content_type": "application/x-fontdata",
         "bytes": 108436,
-        "compressed_bytes": 108409,
+        "compressed_bytes": 108436,
         "reference_count": 1
       }
     ],
@@ -108,26 +108,15 @@
     ]
   },
   "media": {
-    "embedded_count": 17,
+    "embedded_count": 16,
     "external_count": 0,
     "embedded": [
-      {
-        "part": "ppt/media/image13.png",
-        "kind": "image",
-        "content_type": "image/png",
-        "bytes": 1387098,
-        "compressed_bytes": 1387098,
-        "reference_count": 1,
-        "relationship_types": [
-          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
-        ]
-      },
       {
         "part": "ppt/media/image11.png",
         "kind": "image",
         "content_type": "image/png",
         "bytes": 1316067,
-        "compressed_bytes": 1090945,
+        "compressed_bytes": 1316067,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -138,7 +127,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 326441,
-        "compressed_bytes": 311115,
+        "compressed_bytes": 326441,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -149,7 +138,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 281544,
-        "compressed_bytes": 264913,
+        "compressed_bytes": 281544,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -160,7 +149,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 195658,
-        "compressed_bytes": 181972,
+        "compressed_bytes": 195658,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -171,7 +160,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 173766,
-        "compressed_bytes": 148947,
+        "compressed_bytes": 173766,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -182,7 +171,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 135098,
-        "compressed_bytes": 115056,
+        "compressed_bytes": 135098,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -193,7 +182,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 88050,
-        "compressed_bytes": 81711,
+        "compressed_bytes": 88050,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -204,7 +193,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 85872,
-        "compressed_bytes": 80493,
+        "compressed_bytes": 85872,
         "reference_count": 5,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -215,7 +204,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 85338,
-        "compressed_bytes": 79967,
+        "compressed_bytes": 85338,
         "reference_count": 5,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -226,7 +215,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 58017,
-        "compressed_bytes": 53641,
+        "compressed_bytes": 58017,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -237,7 +226,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 51532,
-        "compressed_bytes": 46670,
+        "compressed_bytes": 51532,
         "reference_count": 2,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -248,7 +237,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 29247,
-        "compressed_bytes": 28309,
+        "compressed_bytes": 29247,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -259,7 +248,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 17234,
-        "compressed_bytes": 16429,
+        "compressed_bytes": 17234,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -270,7 +259,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 16604,
-        "compressed_bytes": 15968,
+        "compressed_bytes": 16604,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -281,7 +270,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 14348,
-        "compressed_bytes": 14100,
+        "compressed_bytes": 14348,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -292,7 +281,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 9912,
-        "compressed_bytes": 9295,
+        "compressed_bytes": 9912,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -300,28 +289,17 @@
       }
     ],
     "external": [],
-    "uncompressed_bytes": 4271826,
-    "archive_compressed_bytes": 3926629,
-    "share_of_archive": 0.901791,
-    "share_of_uncompressed_parts": 0.823971,
+    "uncompressed_bytes": 2884728,
+    "archive_compressed_bytes": 2884728,
+    "share_of_archive": 0.729081,
+    "share_of_uncompressed_parts": 0.731604,
     "top_contributors": [
-      {
-        "part": "ppt/media/image13.png",
-        "kind": "image",
-        "content_type": "image/png",
-        "bytes": 1387098,
-        "compressed_bytes": 1387098,
-        "reference_count": 1,
-        "relationship_types": [
-          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
-        ]
-      },
       {
         "part": "ppt/media/image11.png",
         "kind": "image",
         "content_type": "image/png",
         "bytes": 1316067,
-        "compressed_bytes": 1090945,
+        "compressed_bytes": 1316067,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -332,7 +310,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 326441,
-        "compressed_bytes": 311115,
+        "compressed_bytes": 326441,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -343,7 +321,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 281544,
-        "compressed_bytes": 264913,
+        "compressed_bytes": 281544,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -354,7 +332,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 195658,
-        "compressed_bytes": 181972,
+        "compressed_bytes": 195658,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -365,7 +343,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 173766,
-        "compressed_bytes": 148947,
+        "compressed_bytes": 173766,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -376,7 +354,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 135098,
-        "compressed_bytes": 115056,
+        "compressed_bytes": 135098,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -387,7 +365,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 88050,
-        "compressed_bytes": 81711,
+        "compressed_bytes": 88050,
         "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -398,7 +376,7 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 85872,
-        "compressed_bytes": 80493,
+        "compressed_bytes": 85872,
         "reference_count": 5,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -409,8 +387,19 @@
         "kind": "image",
         "content_type": "image/png",
         "bytes": 85338,
-        "compressed_bytes": 79967,
+        "compressed_bytes": 85338,
         "reference_count": 5,
+        "relationship_types": [
+          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        ]
+      },
+      {
+        "part": "ppt/media/image2.png",
+        "kind": "image",
+        "content_type": "image/png",
+        "bytes": 58017,
+        "compressed_bytes": 58017,
+        "reference_count": 1,
         "relationship_types": [
           "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
         ]

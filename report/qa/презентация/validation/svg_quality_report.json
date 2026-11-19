@@ -4,24 +4,44 @@
   "target": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация",
   "source_fingerprint": {
     "algorithm": "sha256",
-    "digest": "8d8a208f91ed67501034920ad036cccd895acdabb0828fdd6f64c465ee9d2269",
-    "file_count": 35,
+    "digest": "9245b6d0bf641f4fc1dce76e83bf6650981fe06e409c67bc4660eca0c5ef6925",
+    "file_count": 40,
     "files": [
       {
         "file": "authoring-svg-flat/adaptation_design.svg",
         "sha256": "1ff7a9ad5ed94599d7acb5ad9909c7d18315dcc65f3c15643ca028485a025e8f"
       },
       {
+        "file": "authoring-svg-flat/code_gliner.svg",
+        "sha256": "a0d5724d5044991b6deac4df5279e2f85386d930f0fbb1d958f3b74e5409d510"
+      },
+      {
+        "file": "authoring-svg-flat/code_input.svg",
+        "sha256": "85630be2ace0e6280fe444249eb7885b573795c2404be6ea34c17dff5a624672"
+      },
+      {
+        "file": "authoring-svg-flat/code_lexical.svg",
+        "sha256": "87d8aa0b8dd83d6e86df2a8c5557b360f085a90f1057bda2135731153543dd40"
+      },
+      {
+        "file": "authoring-svg-flat/code_predict.svg",
+        "sha256": "ec5497d41b30fae36ca0227f69f4e3a6334b77ce91d59b888d7648ccbbe68a98"
+      },
+      {
+        "file": "authoring-svg-flat/code_split.svg",
+        "sha256": "a27307427f9949bb75beab32ec5cb1d0ac762364dc2779f36c87562f0b7872ec"
+      },
+      {
+        "file": "authoring-svg-flat/code_train.svg",
+        "sha256": "0aec47bce5efe599d48ba1c2c83ef504e7559888c5c14c23209e250e7e14c8e5"
+      },
+      {
         "file": "authoring-svg-flat/context_false_positive.svg",
-        "sha256": "5ccd391d6960cbf78c5eceece37e04fcfaf02a930d137c54ea78d8a8d137cee6"
+        "sha256": "adf2143f4b4b468794048aae32dd0babb96e9ec59c9eeb27badaa00856d9a232"
       },
       {
         "file": "authoring-svg-flat/detector_comparison.svg",
         "sha256": "ca012915b01b2c8f327596ecf1383f721f30afc0747fdaeb7684bc2400d13718"
-      },
-      {
-        "file": "authoring-svg-flat/experiment_setup.svg",
-        "sha256": "2a8e65e816a4a8544e50f93cd491ab1cd23da0ca0805d78f74059ebc0d12a4cb"
       },
       {
         "file": "authoring-svg-flat/gateway_architecture.svg",
@@ -37,11 +57,11 @@
       },
       {
         "file": "authoring-svg-flat/new_candidate_comparison.svg",
-        "sha256": "617e873cd092c95cc19b085019162feff4316440ad894054d3d5b374a02dc118"
+        "sha256": "a059d0d83b459d4dfc61559683c48ffc1b437ecf13300f7184459b3700c37eb5"
       },
       {
         "file": "authoring-svg-flat/new_control_cases.svg",
-        "sha256": "0f7f34cb6190da0df9b274550e1f3cce9342606f503edcfa97e2fdc51162eceb"
+        "sha256": "492de66a316e01382f86bea58a85c9b76eb0d19a647fbd18bd32c821e4b665a3"
       },
       {
         "file": "authoring-svg-flat/new_control_results.svg",
@@ -49,7 +69,7 @@
       },
       {
         "file": "authoring-svg-flat/scientific_references.svg",
-        "sha256": "148659fdd150f07a5943b043c42dbdaba9b378dd9a3b093b7a08f3f38b2a3f89"
+        "sha256": "72db118d0aad84107818d91d47e34100ee9f1f28b5ec5ffdaec5fea19141cf95"
       },
       {
         "file": "authoring-svg-flat/sentra_2-2.svg",
@@ -145,14 +165,14 @@
       },
       {
         "file": "page_plan.json",
-        "sha256": "a27fc5e01feb79bdb31e209fdd59f97ba305763983f820240c225652d492ea59"
+        "sha256": "6dee2758573f8bde2449fb33bedf1aaf6a031f9c117433ccbec60f5af0335bdc"
       }
     ]
   },
   "summary": {
-    "total": 22,
-    "passed": 22,
-    "warnings": 0,
+    "total": 26,
+    "passed": 25,
+    "warnings": 1,
     "errors": 0
   },
   "issue_types": {},
@@ -162,8 +182,13 @@
       "issues": []
     },
     "introduced": {
-      "count": 0,
-      "issues": []
+      "count": 1,
+      "issues": [
+        {
+          "file": "scientific_references.svg",
+          "message": "<text> (x=68, y=585; text='Данные: huggingface.…') exceeds <g id=\"references\"> data-pptx-bounds on the vertical axis: content (68.0, 567.1)-(801.2, 647.8), container (68.0, 145.0)-(1212.0, 635.0), overflow horizontal 0.0%, vertical 2.6% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text"
+        }
+      ]
     },
     "inherited": {
       "count": 0,
@@ -405,36 +430,16 @@
       "source_sha256": "981e67c58e15983078218209679085ae9d2b8f651b80c92b174bc65462229673"
     },
     {
-      "file": "slide_10.svg",
-      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\slide_10.svg",
+      "file": "code_lexical.svg",
+      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\code_lexical.svg",
       "exists": true,
       "errors": [],
       "warnings": [],
       "info": {
         "output_page": 10,
-        "source_slide": 10,
-        "viewbox": "0 0 1280 720",
-        "edited_text_elements": 0,
-        "roundtrip_text_calibration": {
-          "factor": 0.0,
-          "measured_unchanged": 3,
-          "positive_unchanged": 0
-        }
-      },
-      "passed": true,
-      "source_sha256": "83c93ba08076e1ab58570953a4a4a7702262f72281156a870d11adf966b249b8"
-    },
-    {
-      "file": "experiment_setup.svg",
-      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\experiment_setup.svg",
-      "exists": true,
-      "errors": [],
-      "warnings": [],
-      "info": {
-        "output_page": 11,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
-        "edited_text_elements": 8,
+        "edited_text_elements": 16,
         "roundtrip_text_calibration": {
           "factor": 0.0,
           "measured_unchanged": 1,
@@ -442,7 +447,27 @@
         }
       },
       "passed": true,
-      "source_sha256": "2a8e65e816a4a8544e50f93cd491ab1cd23da0ca0805d78f74059ebc0d12a4cb"
+      "source_sha256": "87d8aa0b8dd83d6e86df2a8c5557b360f085a90f1057bda2135731153543dd40"
+    },
+    {
+      "file": "code_gliner.svg",
+      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\code_gliner.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 11,
+        "source_slide": 16,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 17,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 1,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "a0d5724d5044991b6deac4df5279e2f85386d930f0fbb1d958f3b74e5409d510"
     },
     {
       "file": "detector_comparison.svg",
@@ -502,7 +527,7 @@
         }
       },
       "passed": true,
-      "source_sha256": "5ccd391d6960cbf78c5eceece37e04fcfaf02a930d137c54ea78d8a8d137cee6"
+      "source_sha256": "adf2143f4b4b468794048aae32dd0babb96e9ec59c9eeb27badaa00856d9a232"
     },
     {
       "file": "new_candidate_comparison.svg",
@@ -514,7 +539,7 @@
         "output_page": 15,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
-        "edited_text_elements": 8,
+        "edited_text_elements": 9,
         "roundtrip_text_calibration": {
           "factor": 0.0,
           "measured_unchanged": 1,
@@ -522,7 +547,27 @@
         }
       },
       "passed": true,
-      "source_sha256": "617e873cd092c95cc19b085019162feff4316440ad894054d3d5b374a02dc118"
+      "source_sha256": "a059d0d83b459d4dfc61559683c48ffc1b437ecf13300f7184459b3700c37eb5"
+    },
+    {
+      "file": "code_input.svg",
+      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\code_input.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 16,
+        "source_slide": 16,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 11,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 1,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "85630be2ace0e6280fe444249eb7885b573795c2404be6ea34c17dff5a624672"
     },
     {
       "file": "adaptation_design.svg",
@@ -531,7 +576,7 @@
       "errors": [],
       "warnings": [],
       "info": {
-        "output_page": 16,
+        "output_page": 17,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 8,
@@ -545,13 +590,53 @@
       "source_sha256": "1ff7a9ad5ed94599d7acb5ad9909c7d18315dcc65f3c15643ca028485a025e8f"
     },
     {
+      "file": "code_split.svg",
+      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\code_split.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 18,
+        "source_slide": 16,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 11,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 1,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "a27307427f9949bb75beab32ec5cb1d0ac762364dc2779f36c87562f0b7872ec"
+    },
+    {
+      "file": "code_train.svg",
+      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\code_train.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 19,
+        "source_slide": 16,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 15,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 1,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "0aec47bce5efe599d48ba1c2c83ef504e7559888c5c14c23209e250e7e14c8e5"
+    },
+    {
       "file": "new_control_results.svg",
       "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\new_control_results.svg",
       "exists": true,
       "errors": [],
       "warnings": [],
       "info": {
-        "output_page": 17,
+        "output_page": 20,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 3,
@@ -565,13 +650,33 @@
       "source_sha256": "1dc4faa3607be7da9180761d7813bcef3bcd2827dd4d5a367e66378f43c55b3d"
     },
     {
+      "file": "code_predict.svg",
+      "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\code_predict.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 21,
+        "source_slide": 16,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 11,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 1,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "ec5497d41b30fae36ca0227f69f4e3a6334b77ce91d59b888d7648ccbbe68a98"
+    },
+    {
       "file": "new_control_cases.svg",
       "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\new_control_cases.svg",
       "exists": true,
       "errors": [],
       "warnings": [],
       "info": {
-        "output_page": 18,
+        "output_page": 22,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 7,
@@ -582,7 +687,7 @@
         }
       },
       "passed": true,
-      "source_sha256": "0f7f34cb6190da0df9b274550e1f3cce9342606f503edcfa97e2fdc51162eceb"
+      "source_sha256": "492de66a316e01382f86bea58a85c9b76eb0d19a647fbd18bd32c821e4b665a3"
     },
     {
       "file": "gateway_architecture.svg",
@@ -591,7 +696,7 @@
       "errors": [],
       "warnings": [],
       "info": {
-        "output_page": 19,
+        "output_page": 23,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 16,
@@ -611,7 +716,7 @@
       "errors": [],
       "warnings": [],
       "info": {
-        "output_page": 20,
+        "output_page": 24,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 12,
@@ -631,7 +736,7 @@
       "errors": [],
       "warnings": [],
       "info": {
-        "output_page": 21,
+        "output_page": 25,
         "source_slide": 16,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 9,
@@ -649,9 +754,11 @@
       "path": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\report\\qa\\презентация\\authoring-svg-flat\\scientific_references.svg",
       "exists": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "<text> (x=68, y=585; text='Данные: huggingface.…') exceeds <g id=\"references\"> data-pptx-bounds on the vertical axis: content (68.0, 567.1)-(801.2, 647.8), container (68.0, 145.0)-(1212.0, 635.0), overflow horizontal 0.0%, vertical 2.6% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text"
+      ],
       "info": {
-        "output_page": 22,
+        "output_page": 26,
         "source_slide": 18,
         "viewbox": "0 0 1280 720",
         "edited_text_elements": 10,
@@ -662,7 +769,7 @@
         }
       },
       "passed": true,
-      "source_sha256": "148659fdd150f07a5943b043c42dbdaba9b378dd9a3b093b7a08f3f38b2a3f89"
+      "source_sha256": "72db118d0aad84107818d91d47e34100ee9f1f28b5ec5ffdaec5fea19141cf95"
     }
   ]
 }

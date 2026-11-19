@@ -8,8 +8,13 @@ import json
 import platform
 import time
 
-from model_smoke import ADVERSARIAL, INJECTION, MODEL_ID, REVISION
-from model_batch import install_length_guard
+# Пакетный импорт для проекта и плоский импорт для отдельного запуска Colab.
+if __package__:
+    from .model_smoke import ADVERSARIAL, INJECTION, MODEL_ID, REVISION
+    from .model_batch import install_length_guard
+else:
+    from model_smoke import ADVERSARIAL, INJECTION, MODEL_ID, REVISION
+    from model_batch import install_length_guard
 
 
 def main():

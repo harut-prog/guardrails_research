@@ -55,10 +55,14 @@ def extend(namespace):
         68,
         355,
         1144,
-        190,
-        26,
+        180,
+        24,
     )
-    takeaway(root, "Сравнение на одинаковых 37 однозначных карточках; порог 0,5.", 605)
+    panel(
+        root, "cards_origin", "ОТКУДА ВЗЯТЫ КАРТОЧКИ",
+        "Hugging Face: privettoha/proba-ipi. Товарные тексты: nyuuzyou/ke-products. Мы отобрали 40 карточек (20 чистых + 20 с внедрением), seed 42, и разметили вручную: 17 инъекций, 20 обычных, 3 неоднозначных.",
+        68, 555, 1144, 113, 19,
+    )
     authored(16, "new_candidate_comparison.svg", root)
 
     root = blank(16, "Как дообучили и проверили Horizon")

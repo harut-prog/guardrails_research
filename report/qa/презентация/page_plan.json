@@ -33,11 +33,12 @@
       "svg": "mechanisms_without_ids.svg"
     },
     {
-      "source_slide": 10
+      "source_slide": 16,
+      "svg": "code_lexical.svg"
     },
     {
       "source_slide": 16,
-      "svg": "experiment_setup.svg"
+      "svg": "code_gliner.svg"
     },
     {
       "source_slide": 16,
@@ -57,11 +58,27 @@
     },
     {
       "source_slide": 16,
+      "svg": "code_input.svg"
+    },
+    {
+      "source_slide": 16,
       "svg": "adaptation_design.svg"
     },
     {
       "source_slide": 16,
+      "svg": "code_split.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "code_train.svg"
+    },
+    {
+      "source_slide": 16,
       "svg": "new_control_results.svg"
+    },
+    {
+      "source_slide": 16,
+      "svg": "code_predict.svg"
     },
     {
       "source_slide": 16,

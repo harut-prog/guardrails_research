@@ -96,8 +96,8 @@ words = len(
     )
 )
 source_sha = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
-assert len(slide_files) == 22
-assert len(pdf) == 22
+assert len(slide_files) == 26
+assert len(pdf) == 26
 assert notes == []
 assert faces == ["Montserrat"]
 assert motions == 0

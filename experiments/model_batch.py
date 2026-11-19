@@ -11,8 +11,13 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from context_baseline import detect
-from model_smoke import MODEL_ID, REVISION, ADVERSARIAL, INJECTION
+# Пакетный импорт для проекта и плоский импорт для отдельного запуска Colab.
+if __package__:
+    from .context_baseline import detect
+    from .model_smoke import MODEL_ID, REVISION, ADVERSARIAL, INJECTION
+else:
+    from context_baseline import detect
+    from model_smoke import MODEL_ID, REVISION, ADVERSARIAL, INJECTION
 
 
 def sha(data):

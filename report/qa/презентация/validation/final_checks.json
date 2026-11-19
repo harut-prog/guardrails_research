@@ -1,6 +1,6 @@
 {
-  "slides": 22,
-  "pdf_pages": 22,
+  "slides": 26,
+  "pdf_pages": 26,
   "notes": 0,
   "fonts": [
     "Montserrat"
@@ -8,7 +8,7 @@
   "motion_elements": 0,
   "local_external_links": [],
   "source_sha256": "6493a8565ccbd80beda5e32221b2e8f905544f06febb263125182300be5a1302",
-  "speech_words_including_headings": 1039,
-  "pptx_sha256": "e298b70c43ed3dff5092d6e34e7e7b842a235a19a032e37a66ffbd23128b19a9",
-  "pdf_sha256": "a249528e3457d5d6f56e86aea4b76c7e850b4bfbe2c427dae22e169b20b77406"
+  "speech_words_including_headings": 1570,
+  "pptx_sha256": "edb4d2aea63061acc6003a61df9451de1f37e900991074ab86ed243217487c89",
+  "pdf_sha256": "b41f32e442145023e218368fb04fadcdbb51e5471234d3102675e04fdae408ff"
 }

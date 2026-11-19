@@ -11,4 +11,4 @@
 
 Локальная карточка указывает одновременно `dataset_info.license: cc-by-4.0` и верхнеуровневое `license: apache-2.0`. Лицензию нужно уточнить до публикации адаптации.
 
-Повторить из корня проекта: `.venv/Scripts/python.exe -B experiments/audit_candidate_test.py`. Результаты и SHA исходных файлов записываются в `summary.json`; оригинальные parquet и разметка не меняются.
+Повторить из корня проекта: `.venv/Scripts/python.exe -B -m experiments.analysis.audit_candidate_test`. Результаты и SHA исходных файлов записываются в `summary.json`; оригинальные parquet и разметка не меняются.

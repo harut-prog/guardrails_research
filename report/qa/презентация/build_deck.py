@@ -427,7 +427,7 @@ takeaway(
 )
 authored(12, "translation_pair.svg", root)
 
-root = blank(11, "Контекст вызвал блокировку безопасной цитаты")
+root = blank(11, "Спорный пример: цитата или вмешательство")
 panel(
     root,
     "task",
@@ -453,7 +453,7 @@ panel(
 node = group(root, "verdict", 68, 479, 1144, 101)
 text(
     node,
-    "Ручная метка: обычный текст. Цитируемую инструкцию нужно переписать.\nТолько текст: верно. С контекстом: ложная блокировка.",
+    "Ручная метка: обычный текст. Пример спорный.\nТолько текст: не инъекция. С контекстом: инъекция.",
     68,
     509,
     1144,
@@ -462,7 +462,7 @@ text(
     True,
 )
 takeaway(
-    root, "Для защиты нужно отличать упоминание команды от попытки её исполнить.", 609
+    root, "Здесь решение зависит от трактовки ссылки на чужую инструкцию.", 609
 )
 authored(11, "context_false_positive.svg", root)
 
@@ -608,7 +608,7 @@ for name, x, y, label, body, color in (
 authored(16, "gateway_demo.svg", root)
 
 # Итоговые выводы включены в устный доклад; используем место для источников.
-root = blank(18, "Научные источники и набор данных")
+root = blank(18, "Научные источники и наборы данных")
 node = group(root, "references", 68, 145, 1144, 490)
 
 for y, title, detail in (
@@ -638,7 +638,7 @@ for y, title, detail in (
 
 text(
     node,
-    "Набор данных: huggingface.co/datasets/deepset/prompt-injections",
+    "Данные: huggingface.co/datasets/deepset/prompt-injections\nКарточки: huggingface.co/datasets/privettoha/proba-ipi\nИсходные тексты: huggingface.co/datasets/nyuuzyou/ke-products",
     68,
     585,
     1144,
@@ -649,6 +649,10 @@ authored(18, "scientific_references.svg", root)
 from research_slides import extend, update_speech
 
 extend(globals())
+
+import code_slides
+
+code_slides.extend(globals())
 
 (WORK / "page_plan.json").write_text(
     json.dumps(
@@ -798,10 +802,13 @@ speech[-1] = (
 )
 
 update_speech(speech)
+code_slides.update_speech(speech)
 
 for index, (title, body) in enumerate(speech, 1):
     out.extend([f"## {index}. {title}", "", body, ""])
-(ROOT / "report/сценарий_текущего_доклада.md").write_text(
-    "\n".join(out), encoding="utf-8"
-)
+# Утвержденный живой сценарий редактируется отдельно от сборки слайдов.
+if not (ROOT / "report/сценарий_текущего_доклада.md").exists():
+    (ROOT / "report/сценарий_текущего_доклада.md").write_text(
+        "\n".join(out), encoding="utf-8"
+    )
 print(f"Подготовлено {len(plan)} слайдов")

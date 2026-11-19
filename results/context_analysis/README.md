@@ -89,5 +89,5 @@
 
 ## Воспроизведение
 
-Из корня проекта: `uv run --offline python -B experiments/summarize_context_results.py`.
+Из корня проекта: `uv run --offline python -B -m experiments.analysis.summarize_context_results`.
 Команда читает сохранённые ответы и текущую разметку, проверяет тексты и хеши, обновляет только results/context_analysis.

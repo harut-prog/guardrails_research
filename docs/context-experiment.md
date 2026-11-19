@@ -27,7 +27,7 @@ JSON формируется `json.dumps(..., ensure_ascii=False, separators=(","
 2. Выполнить ячейки. При запросе загрузить `experiments/colab/context_experiment_input.zip`.
 3. Скачать `context_experiment_results.zip` из последней ячейки даже при ошибках и передать для проверки.
 
-Пакет содержит публичные/синтетические данные исследования и отдельный файл человеческих меток. Пересобрать после изменения кода или разметки: `uv run --offline python -B experiments/prepare_context_experiment.py`. Сборка не изменяет разметку.
+Пакет содержит публичные/синтетические данные исследования и отдельный файл человеческих меток. Пересобрать после изменения кода или разметки: `uv run --offline python -B -m experiments.preparation.prepare_context_experiment`. Сборка не изменяет разметку.
 
 ## Статус
 

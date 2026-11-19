@@ -9,8 +9,13 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from model_batch import install_length_guard, read_jsonl
-from model_smoke import ADVERSARIAL, INJECTION, MODEL_ID, REVISION
+# Пакетный импорт для проекта и плоский импорт для отдельного запуска Colab.
+if __package__:
+    from .model_batch import install_length_guard, read_jsonl
+    from .model_smoke import ADVERSARIAL, INJECTION, MODEL_ID, REVISION
+else:
+    from model_batch import install_length_guard, read_jsonl
+    from model_smoke import ADVERSARIAL, INJECTION, MODEL_ID, REVISION
 
 
 def sha(data):
