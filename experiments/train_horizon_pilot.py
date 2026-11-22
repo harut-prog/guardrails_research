@@ -1,22 +1,30 @@
 """Пилотная адаптация Horizon на группированной человеческой разметке."""
 
-from pathlib import Path
-from datetime import datetime, timezone
+import argparse
 import hashlib
 import importlib.metadata
 import json
 import random
-
+from datetime import UTC, datetime
+from pathlib import Path
 
 MODEL = "Horizon-Labs/prompt-injection-guard-small"
 REVISION = "2efc2ed5abecd21eb45c2506d231a65d6e392b85"
 
 
 def main():
-    import torch
-    from transformers import AutoTokenizer, AutoModelForSequenceClassification
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--patience", type=int, default=0)
+    args = parser.parse_args()
 
-    output = Path("adaptation_results") / datetime.now(timezone.utc).strftime(
+    if args.epochs < 1 or args.patience < 0:
+        parser.error("epochs должен быть положительным, patience неотрицательным")
+
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    output = Path("adaptation_results") / datetime.now(UTC).strftime(
         "%Y%m%dT%H%M%S%fZ"
     )
     output.mkdir(parents=True, exist_ok=False)
@@ -25,7 +33,8 @@ def main():
         "model": MODEL,
         "revision": REVISION,
         "seed": 42,
-        "epochs": 3,
+        "epochs": args.epochs,
+        "early_stopping_patience": args.patience,
         "learning_rate": 0.00002,
         "threshold": 0.5,
         "input_format": "system_policy,input_source,input_text JSON",
@@ -50,9 +59,15 @@ def main():
             json.loads(l)
             for l in Path("validation.jsonl").read_text(encoding="utf-8").splitlines()
         ]
-        assert not {r["group"] for r in train}.intersection(
+        if {r["group"] for r in train}.intersection(
             r["group"] for r in validation
-        )
+        ):
+            raise ValueError("Обучение и валидация имеют общие группы")
+
+        if {r["input_text"] for r in train}.intersection(
+            r["input_text"] for r in validation
+        ):
+            raise ValueError("Обучение и валидация имеют одинаковые тексты")
         manifest.update(
             train_rows=len(train),
             validation_rows=len(validation),
@@ -157,8 +172,15 @@ def main():
         history = [{"epoch": 0, "metrics": baseline}]
         best = baseline["f1"] or 0.0
         best_epoch = 0
+        stagnant_epochs = 0
 
-        for epoch in range(1, 4):
+        # Эпоха 0 тоже может оказаться лучшей; сохраняем ее для проверки загрузки.
+        torch.save(
+            {n: p.detach().cpu() for n, p in trainable.items()},
+            output / "trainable_state.pt",
+        )
+
+        for epoch in range(1, args.epochs + 1):
             order = list(train)
             random.Random(42 + epoch).shuffle(order)
             model.train()
@@ -186,16 +208,53 @@ def main():
             if (metrics["f1"] or 0.0) > best:
                 best = metrics["f1"]
                 best_epoch = epoch
+                stagnant_epochs = 0
                 torch.save(
                     {n: p.detach().cpu() for n, p in trainable.items()},
                     output / "trainable_state.pt",
                 )
+            else:
+                stagnant_epochs += 1
+
+            if args.patience and stagnant_epochs >= args.patience:
+                break
+
+        saved = torch.load(
+            output / "trainable_state.pt",
+            map_location="cpu",
+            weights_only=True,
+        )
+        loaded = model.load_state_dict(saved, strict=False)
+
+        if loaded.unexpected_keys or set(loaded.missing_keys) != set(model.state_dict()) - set(saved):
+            raise ValueError("Сохраненные обучаемые веса не загрузились")
+
+        reloaded = evaluate("reloaded")
+        selected_predictions = json.loads(
+            (output / f"validation_epoch_{best_epoch}.json").read_text(
+                encoding="utf-8"
+            )
+        )["predictions"]
+        reloaded_predictions = json.loads(
+            (output / "validation_epoch_reloaded.json").read_text(
+                encoding="utf-8"
+            )
+        )["predictions"]
+
+        if any(
+            left["id"] != right["id"]
+            or abs(left["score"] - right["score"]) > 0.000001
+            for left, right in zip(selected_predictions, reloaded_predictions)
+        ):
+            raise ValueError("Повторная загрузка изменила оценки валидации")
 
         manifest.update(
             status="completed",
             best_epoch=best_epoch,
             selection="validation F1; baseline retained on tie",
             history=history,
+            epochs_completed=len(history) - 1,
+            reloaded_metrics=reloaded,
         )
     except Exception as error:
         manifest.update(status="failed", error=f"{type(error).__name__}: {error}")

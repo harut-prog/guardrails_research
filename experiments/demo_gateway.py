@@ -1,9 +1,9 @@
-"""Показать четыре решения действующего шлюза без сетевых запросов."""
+"""Показать четыре решения lexical-v1 без сетевых запросов."""
 
+import hashlib
 import json
 import sys
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -57,8 +57,12 @@ def main():
         results.append(
             {
                 "scenario": title,
-                "input": text,
-                "output": result,
+                "detector": "lexical-v1",
+                "input_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                "decision": result["decision"],
+                "rules": result.get("rules", []),
+                "masks": result.get("masks", {}),
+                "reason": result.get("reason"),
                 "failure_injected": detector is not None,
             }
         )

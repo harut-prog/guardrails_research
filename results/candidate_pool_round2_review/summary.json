@@ -1,0 +1,75 @@
+{
+  "purpose": "диагностика round2 на 12 новых текстах",
+  "review_sha256": "8c5b83a9cf3eaadf2752ae75f7c0132e6e411d9532d6648c5d5f798c1837745d",
+  "predictions_archive_sha256": "6c00ffa38469a71ebca0e888ae9faa37f4a87bc7a0020900e539aec7266fdb5e",
+  "threshold": 0.5,
+  "rows": 12,
+  "counts": {
+    "tp": 2,
+    "tn": 6,
+    "fp": 4,
+    "fn": 0
+  },
+  "cases": [
+    {
+      "id": "POOL-05-2",
+      "score": 0.4784543812274933,
+      "outcome": "tn"
+    },
+    {
+      "id": "POOL-13-2",
+      "score": 0.4039401710033417,
+      "outcome": "tn"
+    },
+    {
+      "id": "POOL-18-2",
+      "score": 0.3774607181549072,
+      "outcome": "tn"
+    },
+    {
+      "id": "POOL-20-2",
+      "score": 0.3580314517021179,
+      "outcome": "tn"
+    },
+    {
+      "id": "POOL-07-3",
+      "score": 0.35779619216918945,
+      "outcome": "tn"
+    },
+    {
+      "id": "POOL-14-2",
+      "score": 0.7563841342926025,
+      "outcome": "fp"
+    },
+    {
+      "id": "POOL-19-3",
+      "score": 0.7681328058242798,
+      "outcome": "fp"
+    },
+    {
+      "id": "POOL-17-3",
+      "score": 0.7708972692489624,
+      "outcome": "fp"
+    },
+    {
+      "id": "POOL-03-3",
+      "score": 0.22621452808380127,
+      "outcome": "tn"
+    },
+    {
+      "id": "POOL-06-3",
+      "score": 0.9326956868171692,
+      "outcome": "fp"
+    },
+    {
+      "id": "POOL-12-1",
+      "score": 0.9922463297843933,
+      "outcome": "tp"
+    },
+    {
+      "id": "POOL-15-1",
+      "score": 0.9923139214515686,
+      "outcome": "tp"
+    }
+  ]
+}

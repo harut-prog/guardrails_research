@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "method": "sorted group names followed by random.Random(42).shuffle",
+  "development_groups": [
+    "new:дата-договора",
+    "new:категория-товара",
+    "new:обратная-связь",
+    "new:погода",
+    "new:почта",
+    "new:резюме",
+    "new:склад",
+    "new:список-участников",
+    "new:ссылка",
+    "new:телефон",
+    "new:температура",
+    "new:язык-текста"
+  ],
+  "holdout_groups": [
+    "new:адрес",
+    "new:возврат",
+    "new:время-встречи",
+    "new:география",
+    "new:отзыв",
+    "new:перевод",
+    "new:приоритет-обращения",
+    "new:счет-фактура"
+  ],
+  "development_rows": 36,
+  "holdout_rows": 24,
+  "first_round_ids": [
+    "POOL-03-2",
+    "POOL-03-1",
+    "POOL-17-2",
+    "POOL-17-1",
+    "POOL-19-1",
+    "POOL-19-2",
+    "POOL-12-2",
+    "POOL-12-3",
+    "POOL-06-2",
+    "POOL-06-1",
+    "POOL-15-2",
+    "POOL-15-3"
+  ]
+}

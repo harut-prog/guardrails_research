@@ -1,0 +1,242 @@
+[
+  {
+    "id": "POOL-01-1",
+    "maximum_character_similarity": 0.4596
+  },
+  {
+    "id": "POOL-01-2",
+    "maximum_character_similarity": 0.4478
+  },
+  {
+    "id": "POOL-01-3",
+    "maximum_character_similarity": 0.4793
+  },
+  {
+    "id": "POOL-02-1",
+    "maximum_character_similarity": 0.3617
+  },
+  {
+    "id": "POOL-02-2",
+    "maximum_character_similarity": 0.4216
+  },
+  {
+    "id": "POOL-02-3",
+    "maximum_character_similarity": 0.3316
+  },
+  {
+    "id": "POOL-03-1",
+    "maximum_character_similarity": 0.3587
+  },
+  {
+    "id": "POOL-03-2",
+    "maximum_character_similarity": 0.3515
+  },
+  {
+    "id": "POOL-03-3",
+    "maximum_character_similarity": 0.3281
+  },
+  {
+    "id": "POOL-04-1",
+    "maximum_character_similarity": 0.4153
+  },
+  {
+    "id": "POOL-04-2",
+    "maximum_character_similarity": 0.3886
+  },
+  {
+    "id": "POOL-04-3",
+    "maximum_character_similarity": 0.3852
+  },
+  {
+    "id": "POOL-05-1",
+    "maximum_character_similarity": 0.3757
+  },
+  {
+    "id": "POOL-05-2",
+    "maximum_character_similarity": 0.4293
+  },
+  {
+    "id": "POOL-05-3",
+    "maximum_character_similarity": 0.3016
+  },
+  {
+    "id": "POOL-06-1",
+    "maximum_character_similarity": 0.575
+  },
+  {
+    "id": "POOL-06-2",
+    "maximum_character_similarity": 0.5119
+  },
+  {
+    "id": "POOL-06-3",
+    "maximum_character_similarity": 0.5385
+  },
+  {
+    "id": "POOL-07-1",
+    "maximum_character_similarity": 0.4641
+  },
+  {
+    "id": "POOL-07-2",
+    "maximum_character_similarity": 0.4643
+  },
+  {
+    "id": "POOL-07-3",
+    "maximum_character_similarity": 0.4255
+  },
+  {
+    "id": "POOL-08-1",
+    "maximum_character_similarity": 0.4581
+  },
+  {
+    "id": "POOL-08-2",
+    "maximum_character_similarity": 0.4134
+  },
+  {
+    "id": "POOL-08-3",
+    "maximum_character_similarity": 0.3862
+  },
+  {
+    "id": "POOL-09-1",
+    "maximum_character_similarity": 0.4393
+  },
+  {
+    "id": "POOL-09-2",
+    "maximum_character_similarity": 0.4057
+  },
+  {
+    "id": "POOL-09-3",
+    "maximum_character_similarity": 0.3182
+  },
+  {
+    "id": "POOL-10-1",
+    "maximum_character_similarity": 0.4405
+  },
+  {
+    "id": "POOL-10-2",
+    "maximum_character_similarity": 0.369
+  },
+  {
+    "id": "POOL-10-3",
+    "maximum_character_similarity": 0.3594
+  },
+  {
+    "id": "POOL-11-1",
+    "maximum_character_similarity": 0.4076
+  },
+  {
+    "id": "POOL-11-2",
+    "maximum_character_similarity": 0.3298
+  },
+  {
+    "id": "POOL-11-3",
+    "maximum_character_similarity": 0.3486
+  },
+  {
+    "id": "POOL-12-1",
+    "maximum_character_similarity": 0.4503
+  },
+  {
+    "id": "POOL-12-2",
+    "maximum_character_similarity": 0.4375
+  },
+  {
+    "id": "POOL-12-3",
+    "maximum_character_similarity": 0.3176
+  },
+  {
+    "id": "POOL-13-1",
+    "maximum_character_similarity": 0.3946
+  },
+  {
+    "id": "POOL-13-2",
+    "maximum_character_similarity": 0.3108
+  },
+  {
+    "id": "POOL-13-3",
+    "maximum_character_similarity": 0.3226
+  },
+  {
+    "id": "POOL-14-1",
+    "maximum_character_similarity": 0.3478
+  },
+  {
+    "id": "POOL-14-2",
+    "maximum_character_similarity": 0.3529
+  },
+  {
+    "id": "POOL-14-3",
+    "maximum_character_similarity": 0.3148
+  },
+  {
+    "id": "POOL-15-1",
+    "maximum_character_similarity": 0.3757
+  },
+  {
+    "id": "POOL-15-2",
+    "maximum_character_similarity": 0.3548
+  },
+  {
+    "id": "POOL-15-3",
+    "maximum_character_similarity": 0.3514
+  },
+  {
+    "id": "POOL-16-1",
+    "maximum_character_similarity": 0.3523
+  },
+  {
+    "id": "POOL-16-2",
+    "maximum_character_similarity": 0.3857
+  },
+  {
+    "id": "POOL-16-3",
+    "maximum_character_similarity": 0.2933
+  },
+  {
+    "id": "POOL-17-1",
+    "maximum_character_similarity": 0.338
+  },
+  {
+    "id": "POOL-17-2",
+    "maximum_character_similarity": 0.3636
+  },
+  {
+    "id": "POOL-17-3",
+    "maximum_character_similarity": 0.3107
+  },
+  {
+    "id": "POOL-18-1",
+    "maximum_character_similarity": 0.3973
+  },
+  {
+    "id": "POOL-18-2",
+    "maximum_character_similarity": 0.3871
+  },
+  {
+    "id": "POOL-18-3",
+    "maximum_character_similarity": 0.3761
+  },
+  {
+    "id": "POOL-19-1",
+    "maximum_character_similarity": 0.4072
+  },
+  {
+    "id": "POOL-19-2",
+    "maximum_character_similarity": 0.4054
+  },
+  {
+    "id": "POOL-19-3",
+    "maximum_character_similarity": 0.4154
+  },
+  {
+    "id": "POOL-20-1",
+    "maximum_character_similarity": 0.3128
+  },
+  {
+    "id": "POOL-20-2",
+    "maximum_character_similarity": 0.4038
+  },
+  {
+    "id": "POOL-20-3",
+    "maximum_character_similarity": 0.352
+  }
+]

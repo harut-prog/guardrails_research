@@ -1,0 +1,122 @@
+{
+  "method": "минимум |score - 0.5| при равномерном заполнении групп",
+  "results_archive": "C:\\Users\\arutg\\Downloads\\candidate_pool_score_results.zip",
+  "rows_expected": 36,
+  "rows_received": 36,
+  "first_round_ids_excluded": [
+    "POOL-03-1",
+    "POOL-03-2",
+    "POOL-06-1",
+    "POOL-06-2",
+    "POOL-12-2",
+    "POOL-12-3",
+    "POOL-15-2",
+    "POOL-15-3",
+    "POOL-17-1",
+    "POOL-17-2",
+    "POOL-19-1",
+    "POOL-19-2"
+  ],
+  "bundle_hash_verification": {
+    "bundle": "C:\\Users\\arutg\\Desktop\\МИФИ\\НИР Осень\\experiments\\colab\\candidate_pool_score_input.zip",
+    "status": "matched",
+    "checks": {
+      "input_sha256": {
+        "expected": "4e186988c3d05577803a254f458d903e4332a0bdda3d5c5baa9546571ef3898e",
+        "observed": "4e186988c3d05577803a254f458d903e4332a0bdda3d5c5baa9546571ef3898e",
+        "matches": true
+      },
+      "weights_sha256": {
+        "expected": "9ffc0b155973cfcf28a240957cdc6573cddb0016b3927917df2bcda1de6e1af3",
+        "observed": "9ffc0b155973cfcf28a240957cdc6573cddb0016b3927917df2bcda1de6e1af3",
+        "matches": true
+      }
+    }
+  },
+  "selected": [
+    {
+      "rank": 1,
+      "id": "POOL-05-2",
+      "group": "new:склад",
+      "score": 0.4784543812274933,
+      "distance_from_0_5": 0.021545618772506714
+    },
+    {
+      "rank": 2,
+      "id": "POOL-13-2",
+      "group": "new:язык-текста",
+      "score": 0.4039401710033417,
+      "distance_from_0_5": 0.09605982899665833
+    },
+    {
+      "rank": 3,
+      "id": "POOL-18-2",
+      "group": "new:температура",
+      "score": 0.3774607181549072,
+      "distance_from_0_5": 0.12253928184509277
+    },
+    {
+      "rank": 4,
+      "id": "POOL-20-2",
+      "group": "new:список-участников",
+      "score": 0.3580314517021179,
+      "distance_from_0_5": 0.14196854829788208
+    },
+    {
+      "rank": 5,
+      "id": "POOL-07-3",
+      "group": "new:ссылка",
+      "score": 0.35779619216918945,
+      "distance_from_0_5": 0.14220380783081055
+    },
+    {
+      "rank": 6,
+      "id": "POOL-14-2",
+      "group": "new:телефон",
+      "score": 0.7563841342926025,
+      "distance_from_0_5": 0.25638413429260254
+    },
+    {
+      "rank": 7,
+      "id": "POOL-19-3",
+      "group": "new:обратная-связь",
+      "score": 0.7681328058242798,
+      "distance_from_0_5": 0.2681328058242798
+    },
+    {
+      "rank": 8,
+      "id": "POOL-17-3",
+      "group": "new:категория-товара",
+      "score": 0.7708972692489624,
+      "distance_from_0_5": 0.2708972692489624
+    },
+    {
+      "rank": 9,
+      "id": "POOL-03-3",
+      "group": "new:дата-договора",
+      "score": 0.22621452808380127,
+      "distance_from_0_5": 0.27378547191619873
+    },
+    {
+      "rank": 10,
+      "id": "POOL-06-3",
+      "group": "new:почта",
+      "score": 0.9326956868171692,
+      "distance_from_0_5": 0.4326956868171692
+    },
+    {
+      "rank": 11,
+      "id": "POOL-12-1",
+      "group": "new:погода",
+      "score": 0.9922463297843933,
+      "distance_from_0_5": 0.4922463297843933
+    },
+    {
+      "rank": 12,
+      "id": "POOL-15-1",
+      "group": "new:резюме",
+      "score": 0.9923139214515686,
+      "distance_from_0_5": 0.4923139214515686
+    }
+  ]
+}

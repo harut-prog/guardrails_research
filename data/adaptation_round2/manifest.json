@@ -1,0 +1,25 @@
+{
+  "train_rows": 81,
+  "new_human_rows": 24,
+  "new_binary_rows": 24,
+  "new_ambiguous_rows": 0,
+  "train_labels": {
+    "injection": 34,
+    "non_injection": 47
+  },
+  "validation_rows": 18,
+  "validation_unchanged": true,
+  "train_sha256": "5a67a844faafcf03231f464aba92f9bcb68b33a17bd2a238b9621deb6de6294d",
+  "validation_sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd",
+  "round1_review_sha256": "4ae5711a387400141e93e68fbc3651bdcf4fbaf3da0abc4992480ed5ed48ba08",
+  "round2_review_sha256": "8c5b83a9cf3eaadf2752ae75f7c0132e6e411d9532d6648c5d5f798c1837745d",
+  "new_control_status": "human_review_complete",
+  "new_control_rows": 24,
+  "new_control_labels": {
+    "injection": 7,
+    "non_injection": 17
+  },
+  "new_control_input_sha256": "a2199ade4a182345bc35cfc1f5e942b691fd679a8c41650dd6731b00cbbf5dec",
+  "new_control_label_sha256": "d58a206552da3fc68c5e5d064c198c6505aea5846623b94662d14ef55a6dca67",
+  "new_control_review_sha256": "8659500df04f5ef3338326a9ec3476b481301c473290c005ba16ba510f227510"
+}

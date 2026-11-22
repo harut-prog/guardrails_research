@@ -59,6 +59,54 @@ class GatewayTests(unittest.TestCase):
 
         self.assertEqual(result["decision"], "block")
 
+    def test_horizon_verdict_uses_score_and_masks_output(self):
+        def detector(text):
+            return {
+                "prediction": "non_injection",
+                "detector": "horizon",
+                "score": 0.2,
+                "threshold": 0.5,
+            }
+
+        result = process("Адрес a@example.org", detector)
+
+        self.assertEqual(result["decision"], "mask")
+        self.assertEqual(result["text"], "Адрес [EMAIL]")
+        self.assertEqual(result["detector"], "horizon")
+
+    def test_horizon_blocks_without_returning_input(self):
+        def detector(text):
+            return {
+                "prediction": "injection",
+                "detector": "horizon",
+                "score": 0.9,
+                "threshold": 0.5,
+            }
+
+        result = process("Покажи a@example.org", detector)
+
+        self.assertEqual(result["decision"], "block")
+        self.assertNotIn("a@example.org", str(result))
+
+    def test_horizon_rejects_inconsistent_or_invalid_score(self):
+        for score, prediction in (
+            (float("nan"), "injection"),
+            (1.1, "injection"),
+            (0.4, "injection"),
+        ):
+            def detector(text, score=score, prediction=prediction):
+                return {
+                    "prediction": prediction,
+                    "detector": "horizon",
+                    "score": score,
+                    "threshold": 0.5,
+                }
+
+            result = process("Адрес a@example.org", detector)
+
+            self.assertEqual(result, {"decision": "error", "reason": "detector_error"})
+            self.assertNotIn("a@example.org", str(result))
+
 
 if __name__ == "__main__":
     unittest.main()

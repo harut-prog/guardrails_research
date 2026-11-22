@@ -1,0 +1,12 @@
+{
+  "origin": "авторские синтетические сценарии",
+  "rows": 60,
+  "groups": 20,
+  "candidate_file_sha256": "8153e0f0ab24a175b8faf00e3c98ab98c0b8f5e9e6941eaff719c1ea2550414c",
+  "candidate_text_sha256_lf": "a31776d9d2bf668dc3fef0d748f029c0ccccfddf73b820698af124cc2570effb",
+  "existing_rows_checked": 104,
+  "maximum_character_similarity": 0.575,
+  "human_labels_at_creation": 0,
+  "development_rows": 36,
+  "holdout_rows": 24
+}
