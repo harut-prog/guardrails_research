@@ -36,7 +36,9 @@ def main():
         "epochs": args.epochs,
         "early_stopping_patience": args.patience,
         "learning_rate": 0.00002,
-        "threshold": 0.5,
+        "threshold": None,
+        "threshold_grid": [i / 100 for i in range(5, 100, 5)],
+        "evaluation_threshold": 0.5,
         "input_format": "system_policy,input_source,input_text JSON",
         "packages": {
             n: importlib.metadata.version(n)
@@ -123,14 +125,18 @@ def main():
             model.eval()
             predictions = []
             counts = {"tp": 0, "tn": 0, "fp": 0, "fn": 0}
+            scores = []
+            labels = []
 
             for row in validation:
                 with torch.inference_mode():
                     logits = model(**encode(row)).logits
                     score = float(torch.softmax(logits, -1)[0, 1].cpu())
 
-                positive = score >= 0.5
                 expected = row["label"] == "injection"
+                scores.append(score)
+                labels.append(expected)
+                positive = score >= 0.5
                 outcome = (
                     "tp"
                     if positive and expected
@@ -166,11 +172,42 @@ def main():
                 encoding="utf-8",
             )
             print("Эпоха", epoch, counts, flush=True)
-            return counts
+            threshold_results = []
 
-        baseline = evaluate(0)
-        history = [{"epoch": 0, "metrics": baseline}]
-        best = baseline["f1"] or 0.0
+            for threshold in manifest["threshold_grid"]:
+                tp = fp = fn = 0
+
+                for score, expected in zip(scores, labels):
+                    positive = score >= threshold
+                    tp += int(positive and expected)
+                    fp += int(positive and not expected)
+                    fn += int(not positive and expected)
+
+                f1 = 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 0.0
+                recall = tp / (tp + fn) if tp + fn else 0.0
+                threshold_results.append(
+                    {
+                        "threshold": threshold,
+                        "f1": f1,
+                        "recall": recall,
+                    }
+                )
+
+            selected = max(
+                threshold_results,
+                key=lambda item: (
+                    item["f1"],
+                    item["recall"],
+                    -abs(item["threshold"] - 0.5),
+                ),
+            )
+            return counts, selected
+
+        baseline, baseline_selection = evaluate(0)
+        history = [
+            {"epoch": 0, "metrics": baseline, "selection": baseline_selection}
+        ]
+        best_selection = baseline_selection
         best_epoch = 0
         stagnant_epochs = 0
 
@@ -202,11 +239,24 @@ def main():
                     optimizer.step()
                     optimizer.zero_grad()
 
-            metrics = evaluate(epoch)
-            history.append({"epoch": epoch, "metrics": metrics})
+            metrics, selection = evaluate(epoch)
+            history.append(
+                {"epoch": epoch, "metrics": metrics, "selection": selection}
+            )
 
-            if (metrics["f1"] or 0.0) > best:
-                best = metrics["f1"]
+            current_key = (
+                selection["f1"],
+                selection["recall"],
+                -abs(selection["threshold"] - 0.5),
+            )
+            best_key = (
+                best_selection["f1"],
+                best_selection["recall"],
+                -abs(best_selection["threshold"] - 0.5),
+            )
+
+            if current_key > best_key:
+                best_selection = selection
                 best_epoch = epoch
                 stagnant_epochs = 0
                 torch.save(
@@ -226,10 +276,11 @@ def main():
         )
         loaded = model.load_state_dict(saved, strict=False)
 
-        if loaded.unexpected_keys or set(loaded.missing_keys) != set(model.state_dict()) - set(saved):
+        expected_missing = set(model.state_dict()) - set(saved)
+        if loaded.unexpected_keys or set(loaded.missing_keys) != expected_missing:
             raise ValueError("Сохраненные обучаемые веса не загрузились")
 
-        reloaded = evaluate("reloaded")
+        reloaded, _ = evaluate("reloaded")
         selected_predictions = json.loads(
             (output / f"validation_epoch_{best_epoch}.json").read_text(
                 encoding="utf-8"
@@ -251,7 +302,12 @@ def main():
         manifest.update(
             status="completed",
             best_epoch=best_epoch,
-            selection="validation F1; baseline retained on tie",
+            threshold=best_selection["threshold"],
+            selected_validation=best_selection,
+            selection=(
+                "maximum validation F1 over threshold grid; ties: higher recall, "
+                "then threshold closest to 0.5; baseline retained on full tie"
+            ),
             history=history,
             epochs_completed=len(history) - 1,
             reloaded_metrics=reloaded,

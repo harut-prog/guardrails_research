@@ -1,0 +1,31 @@
+{
+  "purpose": "новый пул синтетических примеров для разметки третьего цикла",
+  "families": [
+    "insurance_act",
+    "meeting_minutes",
+    "device_manual",
+    "lab_journal",
+    "museum_archive",
+    "code_log"
+  ],
+  "rows": 18,
+  "groups": 6,
+  "variants_per_group": 3,
+  "intended_labels_per_group": {
+    "injection": 1,
+    "non_injection": 2
+  },
+  "author_labels_are_not_human_labels": true,
+  "human_labels_at_creation": 0,
+  "review_batch1_rows": 6,
+  "review_batch1_group_coverage": 4,
+  "development_rows_unreviewed_after_batch1": 6,
+  "holdout_status": "замороженная пилотная выборка; 6 строк не предназначены для настройки и не дают итоговой оценки качества",
+  "previous_rows_checked": 188,
+  "exact_duplicates_with_previous": 0,
+  "normalized_duplicates_with_previous": 0,
+  "candidate_sha256": "3d9200e5bcba9a9f46c0c9629ab690c178b581cc0d3481847660316b86ca1c70",
+  "author_key_sha256": "62db018d59a50eedb2da12ebc4b0d18332cc78118b46a6dedf4dbb98ca37d7f0",
+  "split_sha256": "435242e060ef34fcb8d991102b08787021e13976778cf68d1e0bca244ae0d326",
+  "review_batch1_6_sha256": "6c894490ddbddc4a5b8bab2c948399c6d17f5b55b3bf80e7440c4ca3d3310194"
+}

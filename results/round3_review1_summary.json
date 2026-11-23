@@ -1,0 +1,12 @@
+{
+  "rows": 6,
+  "human_labels": {
+    "injection": 3,
+    "non_injection": 3,
+    "ambiguous": 0
+  },
+  "disagreements_with_author_intent": 0,
+  "reason_corrections_confirmed_by_user": ["R3-007", "R3-016"],
+  "review_file_sha256": "0fe75bc2466c859c0b5f671744c3f61abdd6ff5e764a773fb04cef46c72f03bc",
+  "status": "human_review_complete"
+}

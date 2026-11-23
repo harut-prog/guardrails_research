@@ -110,13 +110,16 @@ def verify_bundle(manifest: dict, bundle_path: Path) -> dict:
 
 
 def choose_candidates(
-    candidates: list[dict], first_round_ids: set[str], count: int = 12
+    candidates: list[dict],
+    first_round_ids: set[str],
+    count: int = 12,
+    threshold: float = 0.5,
 ) -> list[dict]:
     """Выбирать сначала по одному самому неопределенному примеру из каждой группы.
 
     После первого прохода выбирать из групп с наименьшим числом уже выбранных
     строк; внутри равных по заполненности групп приоритет получает score,
-    ближайший к 0.5. Это сохраняет разнообразие групп и использует все оценки.
+    ближайший к заданному порогу. Это сохраняет разнообразие групп и использует все оценки.
     """
     remaining = [row for row in candidates if row["id"] not in first_round_ids]
     if len(remaining) < count:
@@ -124,14 +127,14 @@ def choose_candidates(
 
     chosen = []
     group_counts: Counter[str] = Counter()
-    remaining.sort(key=lambda row: (abs(row["score"] - 0.5), row["id"]))
+    remaining.sort(key=lambda row: (abs(row["score"] - threshold), row["id"]))
 
     while len(chosen) < count:
         available = [row for row in remaining if row not in chosen]
         minimum_group_count = min(group_counts[row["group"]] for row in available)
         candidate = min(
             (row for row in available if group_counts[row["group"]] == minimum_group_count),
-            key=lambda row: (abs(row["score"] - 0.5), row["id"]),
+            key=lambda row: (abs(row["score"] - threshold), row["id"]),
         )
         chosen.append(candidate)
         group_counts[candidate["group"]] += 1

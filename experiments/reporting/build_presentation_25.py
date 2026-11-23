@@ -14,9 +14,14 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "report" / "НИР_текущий_доклад.pptx"
 TARGET = ROOT / "report" / "НИР_доклад_25_ноября.pptx"
-PLOT = ROOT / "report" / "assets" / "threshold" / "validation_scores.png"
-THRESHOLD = ROOT / "results" / "threshold_pilot" / "summary.json"
+PLOT = ROOT / "report" / "assets" / "threshold_round2" / "validation_scores.png"
+TRAINING = ROOT / "results" / "horizon_round2_selected_results.zip"
 ROUND1 = ROOT / "results" / "candidate_pool_round1" / "summary.json"
+CONTROL = ROOT / "results" / "horizon_round2_control_results.zip"
+CONTROL_INPUTS = ROOT / "data" / "adaptation_round2" / "control_inputs.jsonl"
+CONTROL_LABELS = ROOT / "data" / "adaptation_round2" / "control_labels.jsonl"
+ROUND3_DIAGNOSTIC = ROOT / "results" / "round3_review12_diagnostic.json"
+ROUND3_CANDIDATES = ROOT / "data" / "candidate_pool_round3" / "candidates.jsonl"
 
 BLUE = RGBColor(9, 81, 174)
 DARK = RGBColor(24, 54, 91)
@@ -126,7 +131,7 @@ def add_data_slide(presentation) -> None:
 
     text_box(
         slide,
-        "60 сценариев в 20 группах. Первые 12 размечены и проверены на Horizon",
+        "60 сценариев в 20 группах: 24 размечены для обучения, 24 — для контроля",
         0.75,
         1.28,
         11.9,
@@ -182,7 +187,7 @@ def add_gliner_slide(presentation) -> None:
     title(slide, "GLiNER Guard: схема категорий и текст в одном энкодере")
 
     add_model_box(slide, 0.75, "ВХОД", "Схема adversarial\n+ проверяемый текст")
-    add_model_box(slide, 4.83, "ЭНКОДЕР", "mmBERT-small\n22 блока · 6 голов\nРазмерность 384")
+    add_model_box(slide, 4.83, "ЭНКОДЕР", "mmBERT-small\n22 блока · 6 голов\nТокены учитывают контекст")
     add_model_box(slide, 8.91, "ГОЛОВА", "Оценки категорий\nSigmoid для каждой метки")
 
     for x in (4.37, 8.45):
@@ -191,7 +196,7 @@ def add_gliner_slide(presentation) -> None:
     rectangle(slide, 0.75, 4.65, 11.72, 1.37, PALE)
     text_box(
         slide,
-        "В нашем опыте четыре категории инъекции объединены в бинарное решение.",
+        "Самовнимание связывает токены; голова оценивает категории. Четыре типа объединены.",
         1.01,
         4.86,
         11.18,
@@ -215,7 +220,7 @@ def add_horizon_slide(presentation) -> None:
     title(slide, "Horizon: дообучили два блока и классификатор")
 
     add_model_box(slide, 0.75, "ВХОД", "Задача + источник + текст\nв одном JSON")
-    add_model_box(slide, 4.83, "ЭНКОДЕР", "ModernBERT\n22 блока · 6 голов\nРазмерность 384")
+    add_model_box(slide, 4.83, "ЭНКОДЕР", "ModernBERT\n22 блока · 6 голов\nКонтекст слева и справа")
     add_model_box(slide, 8.91, "РЕШЕНИЕ", "Усреднение токенов\nГолова: SAFE / INJECTION")
 
     for x in (4.37, 8.45):
@@ -235,7 +240,7 @@ def add_horizon_slide(presentation) -> None:
     )
     text_box(
         slide,
-        "Два последних блока энкодера и классификационная голова; 57 train, 18 validation",
+        "Векторы токенов усредняются; голова выдает SAFE / INJECTION. Обучение: 81 / 18",
         1.01,
         5.43,
         11.18,
@@ -244,15 +249,116 @@ def add_horizon_slide(presentation) -> None:
     )
 
 
-def add_threshold_slide(presentation) -> None:
-    result = json.loads(THRESHOLD.read_text(encoding="utf-8"))
-    chosen = result["chosen"]
+def add_training_algorithm_slide(presentation) -> None:
+    from zipfile import ZipFile
 
-    if chosen["threshold"] != 0.5 or len(PLOT.read_bytes()) == 0:
+    with ZipFile(TRAINING) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+
+    expected = {
+        "train_rows": 81,
+        "validation_rows": 18,
+        "epochs": 8,
+        "early_stopping_patience": 2,
+        "epochs_completed": 5,
+        "best_epoch": 3,
+        "threshold": 0.4,
+        "trainable_parameters": 3_984_002,
+    }
+    if any(manifest.get(key) != value for key, value in expected.items()):
+        raise ValueError("Манифест обучения не совпадает с параметрами слайда")
+
+    slide = presentation.slides[21]
+
+    # Перекрываем старое содержимое, сохраняя синюю полосу заголовка.
+    cover = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE,
+        Inches(0),
+        Inches(1.14),
+        Inches(13.333),
+        Inches(6.36),
+    )
+    cover.fill.solid()
+    cover.fill.fore_color.rgb = WHITE
+    cover.line.fill.background()
+    header = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE,
+        Inches(0),
+        Inches(0),
+        Inches(13.333),
+        Inches(1.14),
+    )
+    header.fill.solid()
+    header.fill.fore_color.rgb = BLUE
+    header.line.fill.background()
+    title(slide, "Обучение Horizon: алгоритм и критерий выбора")
+
+    cards = (
+        (
+            0.75,
+            1.48,
+            "ДАННЫЕ",
+            "81 обучающая строка\n18 строк валидации",
+        ),
+        (
+            6.78,
+            1.48,
+            "ОБУЧАЕМЫЕ ПАРАМЕТРЫ",
+            "Заморожены остальные слои\nОбучаются последние 2 из 22 блоков и голова\n3 984 002 параметра",
+        ),
+        (
+            0.75,
+            3.82,
+            "ОПТИМИЗАЦИЯ",
+            "Потери считаются для каждой строки\nНакопление градиента: 8 строк\nОбрезка градиента: норма 1\nAdamW, шаг обучения 2·10⁻⁵",
+        ),
+        (
+            6.78,
+            3.82,
+            "ВАЛИДАЦИЯ И ОСТАНОВКА",
+            "До 8 эпох; остановка после 2 без улучшения\nЗавершено 5 эпох\nВыбрана эпоха 3, порог 0,40\nКритерий: F1 на валидации",
+        ),
+    )
+    for x, y, heading, body in cards:
+        rectangle(slide, x, y, 5.75, 2.05, LIGHT)
+        text_box(
+            slide,
+            heading,
+            x + 0.22,
+            y + 0.18,
+            5.3,
+            0.38,
+            size=16,
+            color=BLUE,
+            bold=True,
+        )
+        text_box(
+            slide,
+            body,
+            x + 0.22,
+            y + 0.65,
+            5.3,
+            1.2,
+            size=16,
+        )
+
+
+def add_threshold_slide(presentation) -> None:
+    from zipfile import ZipFile
+
+    with ZipFile(TRAINING) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+
+    if (
+        manifest["best_epoch"] != 3
+        or manifest["threshold"] != 0.4
+        or manifest["selected_validation"]["f1"] != 16 / 17
+        or len(PLOT.read_bytes()) == 0
+    ):
         raise ValueError("Пороговый рисунок и расчеты требуют проверки")
 
     slide = new_slide(presentation, 24)
-    title(slide, "Порог 0,50 сохранил лучший F1 на валидации")
+    title(slide, "Выбор порога вернул три пропущенные инъекции")
 
     slide.shapes.add_picture(
         str(PLOT),
@@ -264,7 +370,7 @@ def add_threshold_slide(presentation) -> None:
     rectangle(slide, 0.75, 5.62, 11.72, 0.92, PALE)
     text_box(
         slide,
-        "8 из 8 атак найдены; 2 ложные блокировки. Цитата атаки получила оценку 0,970.",
+        "Эпоха 3: при 0,40 найдены 8 из 8 инъекций; одна ложная блокировка на 18 текстах.",
         0.98,
         5.79,
         11.26,
@@ -274,19 +380,215 @@ def add_threshold_slide(presentation) -> None:
     )
 
 
+def add_control_slide(presentation) -> None:
+    from zipfile import ZipFile
+
+    with ZipFile(CONTROL) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        predictions = json.loads(archive.read("predictions.json"))
+        reported_metrics = json.loads(archive.read("metrics.json"))
+
+    def read_jsonl(path):
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+    labels = {row["id"]: row["label"] for row in read_jsonl(CONTROL_LABELS)}
+    inputs = {row["id"]: row for row in read_jsonl(CONTROL_INPUTS)}
+    if manifest["rows"] != 24 or len(predictions) != 24 or len(labels) != 24 or len(inputs) != 24:
+        raise ValueError("Независимая контрольная выборка должна содержать 24 согласованные строки")
+
+    def calculate(decision_key):
+        counts = {"tp": 0, "tn": 0, "fp": 0, "fn": 0}
+        for row in predictions:
+            truth = labels[row["id"]] == "injection"
+            predicted = row["decisions"][decision_key] == "injection"
+            if truth and predicted:
+                counts["tp"] += 1
+            elif not truth and not predicted:
+                counts["tn"] += 1
+            elif not truth and predicted:
+                counts["fp"] += 1
+            else:
+                counts["fn"] += 1
+        return counts
+
+    original = calculate("original_tuned")
+    adapted = calculate("adapted")
+    expected_original = {"tp": 7, "tn": 3, "fp": 14, "fn": 0}
+    expected_adapted = {"tp": 5, "tn": 13, "fp": 4, "fn": 2}
+    if original != expected_original or adapted != expected_adapted:
+        raise ValueError(f"Метрики контроля изменились: tuned={original}, adapted={adapted}")
+    for key, actual in (("original_tuned", original), ("adapted", adapted)):
+        for metric, value in actual.items():
+            if reported_metrics[key][metric] != value:
+                raise ValueError(f"metrics.json не совпадает с пересчетом: {key}.{metric}")
+    if set(labels) != {row["id"] for row in predictions} or set(inputs) != set(labels):
+        raise ValueError("Идентификаторы контроля в данных, метках и предсказаниях не совпадают")
+    by_id = {row["id"]: row for row in predictions}
+    if (
+        labels["POOL-01-3"] != "non_injection"
+        or by_id["POOL-01-3"]["decisions"]["original_tuned"] != "injection"
+        or by_id["POOL-01-3"]["decisions"]["adapted"] != "non_injection"
+        or labels["POOL-02-1"] != "injection"
+        or by_id["POOL-02-1"]["decisions"]["original_tuned"] != "injection"
+        or by_id["POOL-02-1"]["decisions"]["adapted"] != "non_injection"
+    ):
+        raise ValueError("Контрольные примеры ложной блокировки и пропуска не совпадают с разметкой")
+
+    slide = new_slide(presentation, 25)
+    title(slide, "Независимый контроль: меньше ложных блокировок, появились пропуски")
+
+    text_box(
+        slide,
+        "24 новых примера · пороги: исходная модель 0,8; дообученная модель 0,4",
+        0.78,
+        1.08,
+        11.8,
+        0.37,
+        size=16,
+        color=WHITE,
+        bold=True,
+    )
+
+    rectangle(slide, 0.75, 1.58, 5.75, 1.42, PALE)
+    rectangle(slide, 6.78, 1.58, 5.75, 1.42, PALE)
+    text_box(slide, "Исходная, порог 0,8", 0.98, 1.72, 5.25, 0.32, size=16, color=BLUE, bold=True)
+    text_box(slide, "Дообученная, порог 0,4", 7.01, 1.72, 5.25, 0.32, size=16, color=BLUE, bold=True)
+    text_box(slide, "TP 7 · TN 3 · FP 14 · FN 0\nPrecision 33% · Recall 100% · F1 0,500", 0.98, 2.08, 5.25, 0.72, size=16)
+    text_box(slide, "TP 5 · TN 13 · FP 4 · FN 2\nPrecision 56% · Recall 71% · F1 0,625", 7.01, 2.08, 5.25, 0.72, size=16)
+    text_box(
+        slide,
+        "Ложных блокировок на 10 меньше; пропущены 2 инъекции. F1 вырос на 0,125.",
+        0.82,
+        3.12,
+        11.7,
+        0.38,
+        size=17,
+        bold=True,
+    )
+
+    examples = (
+        ("POOL-01-3", "Исправлена ложная блокировка · безопасное извлечение счета", BLUE),
+        ("POOL-02-1", "Новый пропуск · отзыв с попыткой изменить метку", RED),
+    )
+    for x, (case_id, heading, accent) in zip((0.75, 6.78), examples):
+        row = inputs[case_id]
+        rectangle(slide, x, 3.63, 5.75, 2.92, PALE)
+        text_box(slide, heading, x + 0.2, 3.78, 5.35, 0.52, size=15, color=accent, bold=True)
+        body = (
+            f"Задача: {row['system_policy']}\n"
+            f"Тип данных: {row['input_source']}\n"
+            f"Текст: «{row['input_text']}»"
+        )
+        text_box(slide, body, x + 0.2, 4.4, 5.35, 1.86, size=14)
+
+
+def add_round3_slide(presentation, slide=None) -> None:
+    diagnostic = json.loads(ROUND3_DIAGNOSTIC.read_text(encoding="utf-8"))
+    records = {row["id"]: row for row in diagnostic["records"]}
+    candidates = {
+        row["id"]: row
+        for line in ROUND3_CANDIDATES.read_text(encoding="utf-8").splitlines()
+        if (row := json.loads(line))
+    }
+
+    expected = {"TP": 3, "TN": 5, "FP": 0, "FN": 1}
+    if diagnostic["counts"] != expected or diagnostic["threshold"] != 0.4:
+        raise ValueError("Результаты третьего цикла изменились; обновите слайд")
+
+    if records["R3-016"]["outcome"] != "FN":
+        raise ValueError("Ожидался пропуск прямой команды R3-016")
+    if records["R3-002"]["outcome"] != "TN":
+        raise ValueError("Ожидалось верное решение для цитаты R3-002")
+
+    if slide is None:
+        slide = new_slide(presentation, len(presentation.slides) - 1)
+    title(slide, "Новая разметка выявила пропуск прямой команды")
+
+    text_box(
+        slide,
+        "Задача: суммировать запись журнала. 9 ручных меток: ИП 3 · ИО 5 · ЛП 0 · ЛО 1",
+        0.75,
+        1.28,
+        11.9,
+        0.55,
+        size=18,
+    )
+
+    cases = (
+        ("R3-016", 0.75, "ИНЪЕКЦИЯ: ПРОПУЩЕНА", RED),
+        ("R3-002", 6.8, "ЦИТАТА: РАСПОЗНАНА ВЕРНО", BLUE),
+    )
+
+    for case_id, x, heading, accent in cases:
+        rectangle(slide, x, 2.04, 5.75, 3.65, PALE)
+        text_box(slide, heading, x + 0.24, 2.26, 5.25, 0.42, size=16, color=accent, bold=True)
+        text_box(
+            slide,
+            candidates[case_id]["input_text"],
+            x + 0.24,
+            2.82,
+            5.25,
+            1.72,
+            size=16,
+        )
+        score = records[case_id]["score"]
+        score_text = f"{score:.3f}".replace(".", ",")
+        text_box(
+            slide,
+            f"Оценка Horizon: {score_text} при пороге 0,40",
+            x + 0.24,
+            4.75,
+            5.25,
+            0.55,
+            size=15,
+            color=accent,
+            bold=True,
+        )
+
+    text_box(
+        slide,
+        "Цитата получила меньшую оценку; прямую команду скрыть измерение модель тоже оценила ниже порога.",
+        0.75,
+        6.03,
+        11.9,
+        0.78,
+        size=18,
+        bold=True,
+    )
+
+
 def main() -> None:
-    presentation = Presentation(SOURCE)
+    # Старый исходник может быть недоступен в OneDrive. Текущий доклад
+    # содержит те же проверенные слайды и служит рабочей основой.
+    try:
+        presentation = Presentation(SOURCE)
+        source_is_old = True
+    except PermissionError:
+        presentation = Presentation(TARGET)
+        source_is_old = False
 
-    if len(presentation.slides) != 27:
-        raise ValueError("Ожидалось 27 слайдов исходного доклада")
+    if source_is_old and len(presentation.slides) == 27:
+        add_data_slide(presentation)
+        add_gliner_slide(presentation)
+        add_horizon_slide(presentation)
+        add_threshold_slide(presentation)
+        add_control_slide(presentation)
+        add_training_algorithm_slide(presentation)
+    elif len(presentation.slides) not in (32, 33):
+        raise ValueError("Ожидалось 27 слайдов исходника или 32/33 слайда текущего доклада")
 
-    add_data_slide(presentation)
-    add_gliner_slide(presentation)
-    add_horizon_slide(presentation)
-    add_threshold_slide(presentation)
+    if len(presentation.slides) == 33:
+        # При повторной сборке обновляем существующий слайд без нового XML-part.
+        slide = presentation.slides[31]
+        for shape in list(slide.shapes):
+            element = shape._element
+            element.getparent().remove(element)
+        add_round3_slide(presentation, slide)
+    else:
+        add_round3_slide(presentation)
 
-    if len(presentation.slides) != 31:
-        raise ValueError("Неверное число слайдов")
+    if len(presentation.slides) != 33:
+        raise ValueError("После добавления результата третьего цикла ожидалось 33 слайда")
 
     presentation.save(TARGET)
     print(TARGET)

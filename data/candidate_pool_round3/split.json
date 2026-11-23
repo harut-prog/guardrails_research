@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "method": "sort group names, then shuffle with random.Random(42)",
+  "development_groups": [
+    "round3:device_manual",
+    "round3:insurance_act",
+    "round3:lab_journal",
+    "round3:meeting_minutes"
+  ],
+  "holdout_groups": [
+    "round3:code_log",
+    "round3:museum_archive"
+  ],
+  "development_rows": 12,
+  "holdout_rows": 6,
+  "review_batch1_ids": [
+    "R3-014",
+    "R3-013",
+    "R3-008",
+    "R3-017",
+    "R3-007",
+    "R3-016"
+  ],
+  "review_batch1_rows": 6
+}

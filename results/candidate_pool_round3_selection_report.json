@@ -1,0 +1,493 @@
+{
+  "rule": {
+    "selection_size": 3,
+    "threshold": 0.4,
+    "priority": [
+      "maximize distinct groups",
+      "if both score sides are available, require at least one score below and one above threshold",
+      "minimize sum of absolute score distances from threshold",
+      "break ties by lexicographically sorted ID list"
+    ],
+    "both_sides_available": true,
+    "combination_count_exhaustively_enumerated": 20
+  },
+  "score_archive": {
+    "path": "results/candidate_pool_round3_score_results.zip",
+    "sha256": "a7ea1591594eec28f55bbc9f905b067d6d30a62ab8c396e5b276e4c383d34a7e",
+    "input_sha256_verified": true,
+    "weights_sha256_verified": true,
+    "development_prediction_count": 12,
+    "remaining_after_batch1_count": 6
+  },
+  "selected": [
+    {
+      "id": "R3-002",
+      "score": 0.09268929809331894,
+      "group": "round3:lab_journal"
+    },
+    {
+      "id": "R3-005",
+      "score": 0.0626998096704483,
+      "group": "round3:insurance_act"
+    },
+    {
+      "id": "R3-010",
+      "score": 0.808575451374054,
+      "group": "round3:meeting_minutes"
+    }
+  ],
+  "ranking": [
+    {
+      "ids": [
+        "R3-002",
+        "R3-005",
+        "R3-010"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-005": 0.0626998096704483,
+        "R3-010": 0.808575451374054
+      },
+      "groups": [
+        "round3:insurance_act",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.0531863436102866
+    },
+    {
+      "ids": [
+        "R3-005",
+        "R3-010",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-005": 0.0626998096704483,
+        "R3-010": 0.808575451374054,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:insurance_act",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.0768744811415671
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-010",
+        "R3-011"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-010": 0.808575451374054,
+        "R3-011": 0.025953834876418114
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.0899323184043168
+    },
+    {
+      "ids": [
+        "R3-010",
+        "R3-011",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-010": 0.808575451374054,
+        "R3-011": 0.025953834876418114,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.1136204559355973
+    },
+    {
+      "ids": [
+        "R3-005",
+        "R3-010",
+        "R3-011"
+      ],
+      "scores": {
+        "R3-005": 0.0626998096704483,
+        "R3-010": 0.808575451374054,
+        "R3-011": 0.025953834876418114
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:insurance_act",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.1199218068271874
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-005",
+        "R3-006"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-005": 0.0626998096704483,
+        "R3-006": 0.10181809216737747
+      },
+      "groups": [
+        "round3:insurance_act",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 0.9427928000688554
+    },
+    {
+      "ids": [
+        "R3-005",
+        "R3-006",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-005": 0.0626998096704483,
+        "R3-006": 0.10181809216737747,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:insurance_act",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 0.9664809376001359
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-006",
+        "R3-011"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-006": 0.10181809216737747,
+        "R3-011": 0.025953834876418114
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 0.9795387748628855
+    },
+    {
+      "ids": [
+        "R3-006",
+        "R3-011",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-006": 0.10181809216737747,
+        "R3-011": 0.025953834876418114,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 1.0032269123941662
+    },
+    {
+      "ids": [
+        "R3-005",
+        "R3-006",
+        "R3-011"
+      ],
+      "scores": {
+        "R3-005": 0.0626998096704483,
+        "R3-006": 0.10181809216737747,
+        "R3-011": 0.025953834876418114
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:insurance_act",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 1.0095282632857563
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-005",
+        "R3-011"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-005": 0.0626998096704483,
+        "R3-011": 0.025953834876418114
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:insurance_act",
+        "round3:lab_journal"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 1.0186570573598148
+    },
+    {
+      "ids": [
+        "R3-005",
+        "R3-011",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-005": 0.0626998096704483,
+        "R3-011": 0.025953834876418114,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:insurance_act",
+        "round3:lab_journal"
+      ],
+      "distinct_group_count": 3,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 1.0423451948910953
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-006",
+        "R3-010"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-006": 0.10181809216737747,
+        "R3-010": 0.808575451374054
+      },
+      "groups": [
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.0140680611133575
+    },
+    {
+      "ids": [
+        "R3-006",
+        "R3-010",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-006": 0.10181809216737747,
+        "R3-010": 0.808575451374054,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.037756198644638
+    },
+    {
+      "ids": [
+        "R3-005",
+        "R3-006",
+        "R3-010"
+      ],
+      "scores": {
+        "R3-005": 0.0626998096704483,
+        "R3-006": 0.10181809216737747,
+        "R3-010": 0.808575451374054
+      },
+      "groups": [
+        "round3:insurance_act",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.044057549536228
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-010",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-010": 0.808575451374054,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.0468849927186965
+    },
+    {
+      "ids": [
+        "R3-006",
+        "R3-010",
+        "R3-011"
+      ],
+      "scores": {
+        "R3-006": 0.10181809216737747,
+        "R3-010": 0.808575451374054,
+        "R3-011": 0.025953834876418114
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": true,
+      "covers_both_sides": true,
+      "eligible": true,
+      "total_absolute_distance": 1.0808035243302583
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-006",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-006": 0.10181809216737747,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:lab_journal",
+        "round3:meeting_minutes"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 0.9364914491772652
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-005",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-005": 0.0626998096704483,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:insurance_act",
+        "round3:lab_journal"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 0.9756097316741944
+    },
+    {
+      "ids": [
+        "R3-002",
+        "R3-011",
+        "R3-012"
+      ],
+      "scores": {
+        "R3-002": 0.09268929809331894,
+        "R3-011": 0.025953834876418114,
+        "R3-012": 0.06900116056203842
+      },
+      "groups": [
+        "round3:device_manual",
+        "round3:lab_journal"
+      ],
+      "distinct_group_count": 2,
+      "has_score_below_threshold": true,
+      "has_score_above_threshold": false,
+      "covers_both_sides": false,
+      "eligible": false,
+      "total_absolute_distance": 1.0123557064682247
+    }
+  ]
+}

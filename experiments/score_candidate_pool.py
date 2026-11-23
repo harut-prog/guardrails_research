@@ -20,8 +20,8 @@ def read_inputs(path: Path) -> list[dict]:
 
     fields = {"id", "group", "system_policy", "input_source", "input_text"}
 
-    if len(rows) != 36 or len({row["id"] for row in rows}) != 36:
-        raise ValueError("Ожидалось 36 уникальных строк разработки")
+    if len(rows) not in {12, 36} or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Ожидалось 12 или 36 уникальных строк разработки")
 
     if any(set(row) != fields for row in rows):
         raise ValueError("Вход должен содержать только поля текста и происхождения")
