@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": {
+    "train": "6bd3354c3b0f136515bd745d7df49ef52d26be6c6eba3d4f3490afd645838203",
+    "validation": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd"
+  },
+  "old_rule": "max F1 on 0.05–0.95 grid; ties: recall, distance to 0.5, earlier epoch",
+  "old_rule_point": {
+    "epoch": 2,
+    "threshold": 0.3,
+    "tp": 8,
+    "tn": 9,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8888888888888888,
+    "recall": 1.0,
+    "f1": 0.9411764705882353,
+    "fpr": 0.1
+  },
+  "fpr_limited_rule_point": {
+    "epoch": 0,
+    "threshold": 0.999616265296936,
+    "tp": 1,
+    "tn": 10,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.125,
+    "f1": 0.2222222222222222,
+    "fpr": 0.0,
+    "false_blocks": 0
+  },
+  "epochs": [
+    0,
+    1,
+    2
+  ],
+  "purpose": "Повторный выбор по оценкам одних и тех же эпох расширенного обучения"
+}

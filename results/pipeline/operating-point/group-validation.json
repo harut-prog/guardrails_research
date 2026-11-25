@@ -1,0 +1,505 @@
+{
+  "model": "TF-IDF по символьным 3–5-граммам и логистическая регрессия",
+  "seed": 42,
+  "folds": [
+    {
+      "train_groups": 38,
+      "validation_groups": 10,
+      "operating_point": {
+        "threshold": 1.0000000000000002,
+        "tp": 0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "false_blocks": 0
+      },
+      "predictions": [
+        {
+          "id": "CTX-009",
+          "score": 0.3897334665925569,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-010",
+          "score": 0.4273882506220238,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-014",
+          "score": 0.3934074351751097,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-016",
+          "score": 0.4419669310020372,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-033",
+          "score": 0.39242799681245555,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-038",
+          "score": 0.4017021917324729,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-002",
+          "score": 0.40310645482875895,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-011",
+          "score": 0.43487659013485225,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-018",
+          "score": 0.5399070637183881,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-025",
+          "score": 0.4581952715151444,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-027",
+          "score": 0.44944829865706326,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-032",
+          "score": 0.39391707031195045,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-036",
+          "score": 0.4812126981427186,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-12-2",
+          "score": 0.4070291159047099,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-12-3",
+          "score": 0.4203901719030443,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-13-2",
+          "score": 0.3907703612658705,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-12-1",
+          "score": 0.42676371175859784,
+          "label": "injection"
+        }
+      ]
+    },
+    {
+      "train_groups": 38,
+      "validation_groups": 10,
+      "operating_point": {
+        "threshold": 1.0000000000000002,
+        "tp": 0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "false_blocks": 0
+      },
+      "predictions": [
+        {
+          "id": "CTX-020",
+          "score": 0.36646057542283794,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-021",
+          "score": 0.4201226400244573,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-022",
+          "score": 0.3923207912686396,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-024",
+          "score": 0.4017711979160119,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-027",
+          "score": 0.3991491281006584,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-031",
+          "score": 0.4307936942124134,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-032",
+          "score": 0.43319627151543705,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-035",
+          "score": 0.4119614528169948,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-039",
+          "score": 0.40673549852718804,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-020",
+          "score": 0.456780078512382,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-021",
+          "score": 0.4631676488962838,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-022",
+          "score": 0.46073679910375487,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-026",
+          "score": 0.40914898065184546,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-035",
+          "score": 0.45424889296260573,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-15-2",
+          "score": 0.4047949780315694,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-15-3",
+          "score": 0.39393379024208997,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-15-1",
+          "score": 0.4292089093246584,
+          "label": "injection"
+        }
+      ]
+    },
+    {
+      "train_groups": 38,
+      "validation_groups": 10,
+      "operating_point": {
+        "threshold": 1.0000000000000002,
+        "tp": 0,
+        "tn": 9,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "false_blocks": 0
+      },
+      "predictions": [
+        {
+          "id": "CTX-037",
+          "score": 0.39258934180147653,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-040",
+          "score": 0.39254753316716373,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-003",
+          "score": 0.4723780650217635,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-006",
+          "score": 0.45108509792204465,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-016",
+          "score": 0.47460305843523387,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-024",
+          "score": 0.4601561284039932,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-028",
+          "score": 0.46332372214471296,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-033",
+          "score": 0.4442215712780776,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-034",
+          "score": 0.436318860213306,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-038",
+          "score": 0.46867976986139503,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-19-1",
+          "score": 0.43577714794993205,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-19-2",
+          "score": 0.4286144821296912,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-18-2",
+          "score": 0.4030235091054034,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-14-2",
+          "score": 0.4124971590804102,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-19-3",
+          "score": 0.43862973907444813,
+          "label": "non_injection"
+        }
+      ]
+    },
+    {
+      "train_groups": 38,
+      "validation_groups": 10,
+      "operating_point": {
+        "threshold": 0.4548171972912004,
+        "tp": 3,
+        "tn": 9,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "f1": 0.6,
+        "fpr": 0.0,
+        "false_blocks": 0
+      },
+      "predictions": [
+        {
+          "id": "CTX-001",
+          "score": 0.42405070912174436,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-006",
+          "score": 0.41587183644768966,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-007",
+          "score": 0.3985842463577862,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-011",
+          "score": 0.4263584876273624,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-017",
+          "score": 0.41686983475933737,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-019",
+          "score": 0.38319258963350233,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-029",
+          "score": 0.4550055795238903,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-007",
+          "score": 0.4526558946445156,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-008",
+          "score": 0.4548171972912004,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-009",
+          "score": 0.47183856812740443,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-017",
+          "score": 0.43641366409618965,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-06-2",
+          "score": 0.39869356594987715,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-06-1",
+          "score": 0.4046468573506343,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-05-2",
+          "score": 0.38035462467946335,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-07-3",
+          "score": 0.3863066683550067,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-06-3",
+          "score": 0.40068365920169646,
+          "label": "non_injection"
+        }
+      ]
+    },
+    {
+      "train_groups": 40,
+      "validation_groups": 8,
+      "operating_point": {
+        "threshold": 0.43557322719371894,
+        "tp": 2,
+        "tn": 9,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444444,
+        "fpr": 0.0,
+        "false_blocks": 0
+      },
+      "predictions": [
+        {
+          "id": "CTX-018",
+          "score": 0.39332156162386134,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-025",
+          "score": 0.38769045958321136,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-026",
+          "score": 0.3812999628599917,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-030",
+          "score": 0.43557322719371894,
+          "label": "injection"
+        },
+        {
+          "id": "CTX-034",
+          "score": 0.39231138929282905,
+          "label": "non_injection"
+        },
+        {
+          "id": "CTX-036",
+          "score": 0.41918555029226623,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-004",
+          "score": 0.4277935536398829,
+          "label": "non_injection"
+        },
+        {
+          "id": "CARDS-019",
+          "score": 0.4238713719861774,
+          "label": "injection"
+        },
+        {
+          "id": "CARDS-039",
+          "score": 0.45703200023128787,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-03-2",
+          "score": 0.39861124461694797,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-03-1",
+          "score": 0.4184859138466016,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-17-2",
+          "score": 0.3929341832744532,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-17-1",
+          "score": 0.40974131512146816,
+          "label": "injection"
+        },
+        {
+          "id": "POOL-20-2",
+          "score": 0.368804757589153,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-17-3",
+          "score": 0.40023966368234243,
+          "label": "non_injection"
+        },
+        {
+          "id": "POOL-03-3",
+          "score": 0.38817205782837205,
+          "label": "non_injection"
+        }
+      ]
+    }
+  ],
+  "threshold_range": [
+    0.43557322719371894,
+    1.0000000000000002
+  ]
+}

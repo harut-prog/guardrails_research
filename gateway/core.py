@@ -68,7 +68,7 @@ def process(text, detector=detect):
                 or not isinstance(threshold, (float, int))
                 or isinstance(threshold, bool)
                 or not math.isfinite(threshold)
-                or not 0 <= threshold <= 1
+                or not 0 <= threshold <= math.nextafter(1.0, math.inf)
             ):
                 raise ValueError("Некорректная оценка модели")
 

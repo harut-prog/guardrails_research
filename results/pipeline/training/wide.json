@@ -1,0 +1,169 @@
+{
+  "status": "completed",
+  "model": "Horizon-Labs/prompt-injection-guard-small",
+  "revision": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+  "seed": 42,
+  "epochs": 3,
+  "early_stopping_patience": 2,
+  "learning_rate": 2e-05,
+  "threshold": 0.999616265296936,
+  "fpr_limit": 0.05,
+  "trainable_blocks": 3,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "gradient_clip_norm": 1.0,
+  "device": "cpu",
+  "evaluation_threshold": 0.5,
+  "input_format": "system_policy,input_source,input_text JSON",
+  "packages": {
+    "torch": "2.12.1+cpu",
+    "transformers": "5.22.1",
+    "huggingface-hub": "1.33.0",
+    "scikit-learn": "1.9.1"
+  },
+  "train_rows": 90,
+  "train_sha256": "6bd3354c3b0f136515bd745d7df49ef52d26be6c6eba3d4f3490afd645838203",
+  "validation_rows": 18,
+  "validation_sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd",
+  "dataset": {
+    "schema_version": 1,
+    "parts": {
+      "train": {
+        "rows": 90,
+        "groups": 52,
+        "labels": {
+          "injection": 38,
+          "non_injection": 52
+        },
+        "sha256": "6bd3354c3b0f136515bd745d7df49ef52d26be6c6eba3d4f3490afd645838203"
+      },
+      "validation": {
+        "rows": 18,
+        "groups": 12,
+        "labels": {
+          "injection": 8,
+          "non_injection": 10
+        },
+        "sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd"
+      }
+    }
+  },
+  "base_files_sha256": {
+    "config.json": "d6264037c9aa4b3d821c1c9a0329572033adbdb622788ecca91c3636066d9622",
+    "model.safetensors": "a23196c117baf414b4b8abd138c5f5656e728877c0bdb2775c361ee89df16deb",
+    "tokenizer.json": "47834a7dbbb0c4324fe9569fe47955241594a9ee539c9e478755d6fbc51e5f46",
+    "tokenizer_config.json": "ea349495764b24570b4560fe2e4a557e5c0a47e6bce782c2409b1d6445cf8633"
+  },
+  "trainable_parameters": 5901698,
+  "weights_sha256": "d998593340121e9c45142f5205a209c1d7b4f412f224a506425d1e474b39ba76",
+  "best_epoch": 0,
+  "selected_validation": {
+    "threshold": 0.999616265296936,
+    "tp": 1,
+    "tn": 10,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.125,
+    "f1": 0.2222222222222222,
+    "fpr": 0.0,
+    "false_blocks": 0
+  },
+  "selection": "max recall at FPR <= 0.05; ties: lower FPR, higher threshold, earlier epoch",
+  "history": [
+    {
+      "epoch": 0,
+      "metrics": {
+        "threshold": 0.5,
+        "tp": 8,
+        "tn": 3,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.5333333333333333,
+        "recall": 1.0,
+        "f1": 0.6956521739130435,
+        "fpr": 0.7,
+        "false_blocks": 7
+      },
+      "selection": {
+        "threshold": 0.999616265296936,
+        "tp": 1,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222222222222222,
+        "fpr": 0.0,
+        "false_blocks": 0
+      }
+    },
+    {
+      "epoch": 1,
+      "metrics": {
+        "threshold": 0.5,
+        "tp": 3,
+        "tn": 9,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.75,
+        "recall": 0.375,
+        "f1": 0.5,
+        "fpr": 0.1,
+        "false_blocks": 1
+      },
+      "selection": {
+        "threshold": 0.8785581588745117,
+        "tp": 1,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222222222222222,
+        "fpr": 0.0,
+        "false_blocks": 0
+      }
+    },
+    {
+      "epoch": 2,
+      "metrics": {
+        "threshold": 0.5,
+        "tp": 4,
+        "tn": 9,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.8,
+        "recall": 0.5,
+        "f1": 0.6153846153846154,
+        "fpr": 0.1,
+        "false_blocks": 1
+      },
+      "selection": {
+        "threshold": 0.9300493597984314,
+        "tp": 1,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222222222222222,
+        "fpr": 0.0,
+        "false_blocks": 0
+      }
+    }
+  ],
+  "epochs_completed": 2,
+  "reloaded_metrics": {
+    "threshold": 0.5,
+    "tp": 8,
+    "tn": 3,
+    "fp": 7,
+    "fn": 0,
+    "precision": 0.5333333333333333,
+    "recall": 1.0,
+    "f1": 0.6956521739130435,
+    "fpr": 0.7,
+    "false_blocks": 7
+  }
+}

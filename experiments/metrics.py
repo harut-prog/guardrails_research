@@ -1,13 +1,17 @@
 """Расчёт бинарных метрик для детектора промпт-инъекций."""
 
-from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
+import math
+from numbers import Real
 
+from sklearn.metrics import confusion_matrix, precision_recall_fscore_support, roc_curve
 
 POSITIVE_LABEL = "injection"
 NEGATIVE_LABEL = "non_injection"
 
 
-def binary_metrics(y_true: list[str], y_pred: list[str]) -> dict[str, int | float | None]:
+def binary_metrics(
+    y_true: list[str], y_pred: list[str]
+) -> dict[str, int | float | None]:
     """Возвращает матрицу ошибок и метрики для положительного класса injection."""
     if len(y_true) != len(y_pred):
         raise ValueError("Число меток и предсказаний должно совпадать")
@@ -49,3 +53,81 @@ def binary_metrics(y_true: list[str], y_pred: list[str]) -> dict[str, int | floa
         "recall": float(recall) if tp + fn else None,
         "f1": float(f1) if 2 * tp + fp + fn else None,
     }
+
+
+FPR_LIMIT = 0.05
+PASS_ALL_THRESHOLD = math.nextafter(1.0, math.inf)
+
+
+def threshold_is_valid(threshold: float) -> bool:
+    return (
+        isinstance(threshold, Real)
+        and not isinstance(threshold, bool)
+        and 0 <= threshold <= PASS_ALL_THRESHOLD
+    )
+
+
+def _check_scores(scores, labels) -> None:
+    if len(scores) != len(labels):
+        raise ValueError("Количество оценок и меток должно совпадать")
+    if any(
+        not isinstance(score, Real) or isinstance(score, bool) or not 0 <= score <= 1
+        for score in scores
+    ):
+        raise ValueError("Оценки должны быть числами из [0, 1]")
+
+
+def operating_metrics(scores, labels, threshold: float) -> dict:
+    """Посчитать метрики по одному закрепленному порогу."""
+    _check_scores(scores, labels)
+    if not threshold_is_valid(threshold):
+        raise ValueError("Недопустимый порог")
+    predicted = [
+        POSITIVE_LABEL if score >= threshold else NEGATIVE_LABEL for score in scores
+    ]
+    metrics = binary_metrics(list(labels), predicted)
+    negatives = metrics["tn"] + metrics["fp"]
+    return {
+        "threshold": threshold,
+        **metrics,
+        "fpr": metrics["fp"] / negatives if negatives else None,
+        "false_blocks": metrics["fp"],
+    }
+
+
+def threshold_curve(scores, labels) -> list[dict]:
+    """Вычислить все точки, в которых меняется хотя бы одно решение."""
+    _check_scores(scores, labels)
+    if set(labels) != {POSITIVE_LABEL, NEGATIVE_LABEL}:
+        raise ValueError("Для кривой нужны обе бинарные метки")
+    fpr, recall, thresholds = roc_curve(
+        labels, scores, pos_label=POSITIVE_LABEL, drop_intermediate=False
+    )
+    return [
+        {
+            "threshold": PASS_ALL_THRESHOLD
+            if math.isinf(threshold)
+            else float(threshold),
+            "recall": float(sensitivity),
+            "fpr": float(false_positive_rate),
+        }
+        for false_positive_rate, sensitivity, threshold in zip(
+            fpr, recall, thresholds, strict=True
+        )
+    ]
+
+
+def operating_key(point: dict) -> tuple:
+    return point["recall"], -point["fpr"], point["threshold"]
+
+
+def select_operating_point(scores, labels) -> dict:
+    selected = max(
+        (
+            point
+            for point in threshold_curve(scores, labels)
+            if point["fpr"] <= FPR_LIMIT
+        ),
+        key=operating_key,
+    )
+    return operating_metrics(scores, labels, selected["threshold"])

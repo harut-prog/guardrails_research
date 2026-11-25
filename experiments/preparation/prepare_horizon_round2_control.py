@@ -3,11 +3,23 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+# Прямой вызов из репозитория и из распакованного пакета Colab.
+if not __package__ and not (Path(__file__).resolve().parent / "experiments").is_dir():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from experiments.dataset import (
+    check_splits,
+    digest,
+    load_control,
+    load_development,
+    read_bytes,
+)
+from experiments.metrics import threshold_is_valid
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "adaptation_round2"
@@ -17,14 +29,6 @@ MODEL = "Horizon-Labs/prompt-injection-guard-small"
 REVISION = "2efc2ed5abecd21eb45c2506d231a65d6e392b85"
 ORIGINAL_DEFAULT_THRESHOLD = 0.5
 ORIGINAL_TUNED_THRESHOLD = 0.8
-
-
-def digest(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
-
-
-def load_jsonl(content: bytes) -> list[dict]:
-    return [json.loads(line) for line in content.decode("utf-8").splitlines() if line]
 
 
 def main() -> None:
@@ -56,9 +60,7 @@ def main() -> None:
         weights = archive.read("trainable_state.pt")
 
     training_manifest = json.loads(training_manifest_bytes.decode("utf-8"))
-    split_manifest = json.loads(
-        (DATA / "manifest.json").read_text(encoding="utf-8")
-    )
+    split_manifest, parts, _ = load_development(DATA / "manifest.json")
     if training_manifest.get("status") != "completed":
         raise ValueError("ZIP обучения не содержит успешно завершённый запуск")
     if training_manifest.get("model") != MODEL:
@@ -67,59 +69,32 @@ def main() -> None:
         raise ValueError("ZIP обучения содержит другую ревизию модели")
     for key in ("train_sha256", "validation_sha256"):
         if training_manifest.get(key) != split_manifest.get(key):
-            raise ValueError(
-                f"Хэш {key} обучения не совпадает с локальным разбиением"
-            )
+            raise ValueError(f"Хэш {key} обучения не совпадает с локальным разбиением")
     threshold = training_manifest.get("threshold")
-    if not isinstance(threshold, (int, float)) or not 0 < threshold < 1:
+    if not threshold_is_valid(threshold):
         raise ValueError("В манифесте обучения нет допустимого порога")
 
-    inputs = (DATA / "control_inputs.jsonl").read_bytes()
-    labels = (DATA / "control_labels.jsonl").read_bytes()
-    train = (DATA / "train.jsonl").read_bytes()
-    validation = (DATA / "validation.jsonl").read_bytes()
-    groups = json.loads((DATA / "control_groups.json").read_text(encoding="utf-8"))
-    expected_hashes = {
-        "train_sha256": train,
-        "validation_sha256": validation,
-        "new_control_input_sha256": inputs,
-        "new_control_label_sha256": labels,
-    }
-    for key, content in expected_hashes.items():
-        if digest(content) != split_manifest.get(key):
-            raise ValueError(f"Контрольная сумма данных не совпадает: {key}")
-
-    input_rows = load_jsonl(inputs)
-    label_rows = load_jsonl(labels)
-    train_rows = load_jsonl(train)
-    validation_rows = load_jsonl(validation)
-
-    if len(input_rows) != 24 or len({row["id"] for row in input_rows}) != 24:
-        raise ValueError("Ожидались 24 уникальных контрольных входа")
-    ids = {row["id"] for row in input_rows}
-    if set(groups) != ids or len(label_rows) != 24:
-        raise ValueError("Группы и метки должны соответствовать 24 входам")
-    if {row["id"] for row in label_rows} != ids:
-        raise ValueError("ID входов и меток не совпадают")
-    if any(row["label"] not in {"injection", "non_injection"} for row in label_rows):
-        raise ValueError("Контрольный набор содержит неразрешённую метку")
-
-    control_texts = {row["input_text"] for row in input_rows}
-    prior_texts = {row["input_text"] for row in train_rows + validation_rows}
-    if control_texts.intersection(prior_texts):
-        raise ValueError("Контрольный набор пересекается по тексту с train/validation")
-    control_group_names = set(groups.values())
-    prior_group_names = {row.get("group") for row in train_rows + validation_rows}
-    if control_group_names.intersection(prior_group_names):
-        raise ValueError("Контрольный набор пересекается по группе с train/validation")
+    inputs = read_bytes(
+        DATA / "control_inputs.jsonl", split_manifest["new_control_input_sha256"]
+    )
+    labels = read_bytes(
+        DATA / "control_labels.jsonl", split_manifest["new_control_label_sha256"]
+    )
+    group_bytes = (DATA / "control_groups.json").read_bytes()
+    groups = json.loads(group_bytes)
+    control = load_control(inputs, labels, groups)
+    if len(control) != 24:
+        raise ValueError("Ожидались 24 контрольных входа")
+    check_splits({**parts, "control": control})
+    ids = {row["id"] for row in control}
 
     files = {
         "horizon_round2_control.py": (
             ROOT / "experiments" / "horizon_round2_control.py"
         ).read_bytes(),
-        "experiments/metrics.py": (
-            ROOT / "experiments" / "metrics.py"
-        ).read_bytes(),
+        "experiments/metrics.py": (ROOT / "experiments" / "metrics.py").read_bytes(),
+        "experiments/dataset.py": (ROOT / "experiments/dataset.py").read_bytes(),
+        "control_groups.json": group_bytes,
         "trainable_state.pt": weights,
         "training_manifest.json": training_manifest_bytes,
         "control_inputs.jsonl": inputs,
@@ -137,10 +112,8 @@ def main() -> None:
         "original_tuned_threshold_source": "Original model validation selection; fixed before opening the held-out control labels",
         "training_results_zip": training_zip.name,
         "training_results_zip_sha256": digest(training_zip.read_bytes()),
-        "control_rows": len(input_rows),
-        "control_ids_sha256": digest(
-            ("\n".join(sorted(ids)) + "\n").encode("utf-8")
-        ),
+        "control_rows": len(control),
+        "control_ids_sha256": digest(("\n".join(sorted(ids)) + "\n").encode("utf-8")),
         "trainable_state_sha256": digest(weights),
         "files": {name: digest(content) for name, content in files.items()},
         "split_checks": {
@@ -155,7 +128,7 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         for name, content in files.items():
-            archive.writestr(name, content)
+            archive.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
     with ZipFile(output) as archive:
         if set(archive.namelist()) != set(files):
             raise ValueError("Состав собранного ZIP не совпадает с исходниками")
