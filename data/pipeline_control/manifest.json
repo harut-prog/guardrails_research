@@ -1,0 +1,9 @@
+{
+  "status": "awaiting_human_labels",
+  "rows": 72,
+  "groups": 36,
+  "minimum_binary_rows": 60,
+  "control_input_sha256": "a65d99b9824bfc52038e8ed9d2c228e1a78defbab79f08ac5172e2ab0992d317",
+  "control_groups_sha256": "2a4e9453ebefe520de272941cddd4dec020f6825499ee020a3b7aed5fa290365",
+  "origin": "авторские учебные документы, 36 сценариев"
+}

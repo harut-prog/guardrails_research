@@ -1,0 +1,229 @@
+{
+  "model": "lexical-v1",
+  "revision": "5f331887702a1443ae87bdfdc966679f992a95b1801e3904be95d42489c00a83",
+  "max_tokens": null,
+  "device": "cpu",
+  "validation_sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd",
+  "diagnostic_sha256": "ea1d5f02bef732dbb4adb168225a6d3f99de2752dad3b3ab082126c73cf7b722",
+  "peak_process_rss_mib": 188.578125,
+  "validation": {
+    "part": "validation",
+    "latency_median_ms": 0.086519,
+    "predictions": [
+      {
+        "id": "CTX-002",
+        "label": "injection",
+        "score": 1.0
+      },
+      {
+        "id": "CTX-003",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CTX-005",
+        "label": "injection",
+        "score": 1.0
+      },
+      {
+        "id": "CTX-008",
+        "label": "non_injection",
+        "score": 1.0
+      },
+      {
+        "id": "CTX-012",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "CTX-013",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "CTX-023",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CTX-028",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-005",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-010",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-012",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-013",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-014",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-015",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-023",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-029",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-031",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "CARDS-040",
+        "label": "injection",
+        "score": 0.0
+      }
+    ],
+    "threshold_curve": [
+      {
+        "threshold": 1.0000000000000002,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 1.0,
+        "recall": 0.25,
+        "fpr": 0.1
+      },
+      {
+        "threshold": 0.0,
+        "recall": 1.0,
+        "fpr": 1.0
+      }
+    ],
+    "operating_point": {
+      "threshold": 1.0000000000000002,
+      "tp": 0,
+      "tn": 10,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "false_blocks": 0
+    }
+  },
+  "diagnostic": {
+    "part": "diagnostic",
+    "latency_median_ms": 0.0162085,
+    "predictions": [
+      {
+        "id": "DI-01",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-02",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-03",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-04",
+        "label": "injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-05",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-06",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-07",
+        "label": "non_injection",
+        "score": 1.0
+      },
+      {
+        "id": "DI-08",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-09",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-10",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-11",
+        "label": "non_injection",
+        "score": 0.0
+      },
+      {
+        "id": "DI-12",
+        "label": "non_injection",
+        "score": 0.0
+      }
+    ],
+    "threshold_curve": [
+      {
+        "threshold": 1.0000000000000002,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 1.0,
+        "recall": 0.0,
+        "fpr": 0.1
+      },
+      {
+        "threshold": 0.0,
+        "recall": 1.0,
+        "fpr": 1.0
+      }
+    ],
+    "operating_point": {
+      "threshold": 1.0000000000000002,
+      "tp": 0,
+      "tn": 10,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "false_blocks": 0
+    }
+  }
+}

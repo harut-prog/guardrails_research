@@ -1,13 +1,19 @@
 """Однократная оценка исходного и адаптированного Horizon на отложенном контроле."""
 
-from datetime import UTC, datetime
-from pathlib import Path
 import hashlib
 import importlib.metadata
 import json
+import math
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
 
-from experiments.metrics import binary_metrics
+# Прямой вызов из репозитория и из распакованного пакета Colab.
+if not __package__ and not (Path(__file__).resolve().parent / "experiments").is_dir():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from experiments.dataset import load_control, read_bytes, serialize_input
+from experiments.metrics import binary_metrics, threshold_is_valid
 
 MODEL = "Horizon-Labs/prompt-injection-guard-small"
 REVISION = "2efc2ed5abecd21eb45c2506d231a65d6e392b85"
@@ -17,14 +23,6 @@ ORIGINAL_TUNED_THRESHOLD = 0.8
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def read_jsonl(path: Path) -> list[dict]:
-    return [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
 
 
 def calculate_metrics(
@@ -80,15 +78,19 @@ def main() -> None:
             raise ValueError("В манифесте указана другая ревизия модели")
 
         threshold = training_manifest.get("threshold")
-        if not isinstance(threshold, (int, float)) or not 0 < threshold < 1:
+        if not threshold_is_valid(threshold):
             raise ValueError("В манифесте обучения нет допустимого порога")
 
-        rows = read_jsonl(inputs_path)
-        if len(rows) != 24 or len({row.get("id") for row in rows}) != 24:
-            raise ValueError("Ожидались 24 уникальных контрольных примера")
-        expected_fields = {"id", "system_policy", "input_source", "input_text"}
-        if any(set(row) != expected_fields for row in rows):
-            raise ValueError("Неверный формат контрольных примеров")
+        bundle = json.loads(Path("bundle_manifest.json").read_bytes())
+        input_bytes = read_bytes(inputs_path, bundle["files"][str(inputs_path)])
+        groups = json.loads(
+            read_bytes(
+                Path("control_groups.json"), bundle["files"]["control_groups.json"]
+            )
+        )
+        rows = load_control(input_bytes, groups=groups)
+        if len(rows) != 24:
+            raise ValueError("Ожидались 24 контрольных примера")
 
         torch.manual_seed(42)
         torch.cuda.manual_seed_all(42)
@@ -112,25 +114,22 @@ def main() -> None:
 
         for parameter in model.base_model.parameters():
             parameter.requires_grad = False
-        for layer in model.base_model.layers[-2:]:
+        for layer in model.base_model.layers[
+            -training_manifest.get("trainable_blocks", 2) :
+        ]:
             for parameter in layer.parameters():
                 parameter.requires_grad = True
         expected_trainable = {
-            name for name, parameter in model.named_parameters() if parameter.requires_grad
+            name
+            for name, parameter in model.named_parameters()
+            if parameter.requires_grad
         }
         state = torch.load(weights_path, map_location="cpu", weights_only=True)
         if set(state) != expected_trainable:
             raise ValueError("Состав обучаемых параметров не совпадает с архитектурой")
 
         def predict(row: dict) -> dict:
-            serialized = json.dumps(
-                {
-                    key: row[key]
-                    for key in ("system_policy", "input_source", "input_text")
-                },
-                ensure_ascii=False,
-                separators=(",", ":"),
-            )
+            serialized = serialize_input(row)
             encoded = tokenizer(serialized, return_tensors="pt", truncation=False)
             token_count = encoded["input_ids"].shape[1]
             if token_count > model.config.max_position_embeddings:
@@ -141,6 +140,9 @@ def main() -> None:
                     **{key: value.to("cuda") for key, value in encoded.items()}
                 ).logits
                 score = float(torch.softmax(logits, dim=-1)[0, 1].cpu())
+
+            if not math.isfinite(score):
+                raise ValueError("Нечисловая оценка Horizon")
 
             return {
                 "input_sha256": hashlib.sha256(serialized.encode("utf-8")).hexdigest(),
@@ -184,12 +186,11 @@ def main() -> None:
                 else "non_injection"
             )
 
-        labels_rows = read_jsonl(labels_path)
-        labels = {row["id"]: row["label"] for row in labels_rows}
-        if len(labels_rows) != 24 or set(labels) != {row["id"] for row in rows}:
-            raise ValueError("Набор контрольных меток не совпадает с входами")
+        labels_bytes = read_bytes(labels_path, bundle["files"][str(labels_path)])
+        labeled = load_control(input_bytes, labels_bytes, groups)
+        labels = {row["id"]: row["label"] for row in labeled}
         if set(labels.values()) != {"injection", "non_injection"}:
-            raise ValueError("Контрольные метки содержат неожиданные классы")
+            raise ValueError("Контроль должен содержать обе метки")
 
         metrics = {
             decision: calculate_metrics(records, labels, decision)

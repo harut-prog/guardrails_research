@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
-import hashlib
+import argparse
 import json
+import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+# Прямой вызов из репозитория и из распакованного пакета Colab.
+if not __package__ and not (Path(__file__).resolve().parent / "experiments").is_dir():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from experiments.dataset import describe, digest, load_development
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "adaptation_round2"
@@ -13,40 +20,34 @@ OUTPUT = ROOT / "experiments" / "colab" / "horizon_round2_input.zip"
 
 
 def main() -> None:
-    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    manifest, parts, contents = load_development(DATA / "manifest.json")
     if (
-        manifest["train_rows"] != 81
-        or manifest["validation_rows"] != 18
+        len(parts["train"]) != 81
+        or len(parts["validation"]) != 18
         or not manifest["validation_unchanged"]
     ):
         raise ValueError("Неверный состав закрепленной учебной части")
-
-    files = {
-        "train.jsonl": (DATA / "train.jsonl").read_bytes(),
-        "validation.jsonl": (DATA / "validation.jsonl").read_bytes(),
-        "train_horizon_pilot.py": (
-            ROOT / "experiments" / "train_horizon_pilot.py"
-        ).read_bytes(),
-        "split_manifest.json": (DATA / "manifest.json").read_bytes(),
-    }
-
-    if (
-        hashlib.sha256(files["train.jsonl"]).hexdigest()
-        != manifest["train_sha256"]
-        or hashlib.sha256(files["validation.jsonl"]).hexdigest()
-        != manifest["validation_sha256"]
+    files = {f"{part}.jsonl": content for part, content in contents.items()}
+    files["split_manifest.json"] = (DATA / "manifest.json").read_bytes()
+    for name in (
+        "train_horizon_pilot.py",
+        "experiments/dataset.py",
+        "experiments/metrics.py",
     ):
-        raise ValueError("Контрольные суммы учебных файлов не совпадают")
+        source = ROOT / name
+        if "/" not in name:
+            source = ROOT / "experiments" / name
+        files[name] = source.read_bytes()
 
     bundle = {
         "purpose": "повторное обучение Horizon, 81 train и 18 validation",
         "epochs_max": 8,
         "patience": 2,
-        "files": {
-            name: hashlib.sha256(content).hexdigest()
-            for name, content in files.items()
-        },
+        "dataset": describe(parts, contents),
+        "files": {name: digest(content) for name, content in files.items()},
     }
     files["bundle_manifest.json"] = json.dumps(
         bundle,
@@ -54,19 +55,19 @@ def main() -> None:
         indent=2,
     ).encode("utf-8")
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
 
-    with ZipFile(OUTPUT, "w", compression=ZIP_DEFLATED) as archive:
+    with ZipFile(args.output, "x", compression=ZIP_DEFLATED) as archive:
         for name, content in files.items():
-            archive.writestr(name, content)
+            archive.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
 
-    with ZipFile(OUTPUT) as archive:
+    with ZipFile(args.output) as archive:
         for name, content in files.items():
             if archive.read(name) != content:
                 raise ValueError(f"Архив поврежден: {name}")
 
-    print(OUTPUT)
-    print(hashlib.sha256(OUTPUT.read_bytes()).hexdigest())
+    print(args.output)
+    print(digest(args.output.read_bytes()))
 
 
 if __name__ == "__main__":

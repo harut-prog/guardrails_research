@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "parts": {
+    "train": {
+      "rows": 81,
+      "groups": 48,
+      "labels": {
+        "injection": 34,
+        "non_injection": 47
+      },
+      "sha256": "5a67a844faafcf03231f464aba92f9bcb68b33a17bd2a238b9621deb6de6294d"
+    },
+    "validation": {
+      "rows": 18,
+      "groups": 12,
+      "labels": {
+        "injection": 8,
+        "non_injection": 10
+      },
+      "sha256": "c9be0b73e55500def0dda3cbf0c822a745ea4c71a818ca09d75709c6b26890fd"
+    }
+  }
+}

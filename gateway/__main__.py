@@ -16,15 +16,23 @@ def parse_args(argv=None):
     parser.add_argument("--policy-file", type=Path)
     parser.add_argument("--source")
     parser.add_argument("--weights", type=Path)
+    parser.add_argument("--archive", type=Path)
     parser.add_argument("--base-model", type=Path)
-    parser.add_argument("--threshold", type=float, default=0.5)
+    parser.add_argument("--threshold", type=float)
 
     args = parser.parse_args(argv)
 
-    if args.detector == "horizon" and not all(
-        (args.policy_file, args.source, args.weights)
-    ):
-        parser.error("для Horizon нужны --policy-file, --source и --weights")
+    if args.detector == "horizon":
+        if (
+            not args.policy_file
+            or not args.source
+            or bool(args.weights) == bool(args.archive)
+        ):
+            parser.error(
+                "для Horizon нужны --policy-file, --source и один из --archive или --weights"
+            )
+        if args.archive and args.threshold is not None:
+            parser.error("при --archive порог берется из архива")
 
     return args
 
@@ -50,13 +58,18 @@ def main(argv=None):
                 if len(policy) > MAX_TEXT_LENGTH:
                     raise ValueError("Политика слишком длинная")
 
-                detector = HorizonDetector(
-                    system_policy=policy,
-                    input_source=args.source,
-                    weights_path=args.weights,
-                    threshold=args.threshold,
-                    base_model_path=args.base_model,
-                )
+                if args.archive:
+                    detector = HorizonDetector.from_archive(
+                        args.archive, policy, args.source, args.base_model
+                    )
+                else:
+                    detector = HorizonDetector(
+                        system_policy=policy,
+                        input_source=args.source,
+                        weights_path=args.weights,
+                        threshold=0.5 if args.threshold is None else args.threshold,
+                        base_model_path=args.base_model,
+                    )
                 result = process(text, detector=detector)
             else:
                 result = process(text)
