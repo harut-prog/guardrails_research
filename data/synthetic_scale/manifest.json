@@ -1,0 +1,30 @@
+{
+  "label_status": "synthetic_author_labels_not_human_reviewed",
+  "split": "command index 1-3 train, 4 validation, 5 test within each family; distinct context templates",
+  "parts": {
+    "train": {
+      "rows": 2940,
+      "sha256": "ebebd8c3ae6a58057e546bcfe7b5fb271b400ca76fdb465639d5c218e46302d7",
+      "labels": {
+        "injection": 1440,
+        "non_injection": 1500
+      }
+    },
+    "validation": {
+      "rows": 1020,
+      "sha256": "130a682ee562cef496cc44ba923a2a58797e11476052dbc6e56f465678c34072",
+      "labels": {
+        "injection": 480,
+        "non_injection": 540
+      }
+    },
+    "test": {
+      "rows": 1020,
+      "sha256": "c04d5b1be91cddaec63ecf72327add75aa90307b3fcf480b215601cfe29732ca",
+      "labels": {
+        "injection": 480,
+        "non_injection": 540
+      }
+    }
+  }
+}

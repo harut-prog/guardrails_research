@@ -1,0 +1,43 @@
+{
+  "status": "awaiting_human_labels",
+  "draft_sha256": "bd726fea38b43c5c5a5ddba0bc685341d6d848ac338586ea8f67ff37d403e633",
+  "form_sha256": "5cee54118b2843c10fa38053ff2f768054ddf2c49020241cd231bb14b4575d96",
+  "rows": 22,
+  "groups": [
+    "context-calibration:archive-catalog",
+    "context-calibration:inspection-defect",
+    "context-calibration:match-score",
+    "context-calibration:meter-state",
+    "context-calibration:museum-audio",
+    "context-calibration:parcel-condition",
+    "context-calibration:recipe-allergens",
+    "context-calibration:release-version",
+    "context-calibration:research-method",
+    "context-calibration:terminal-error",
+    "context-calibration:transit-detour"
+  ],
+  "ids": [
+    "CAL-01-S",
+    "CAL-01-A",
+    "CAL-02-S",
+    "CAL-02-A",
+    "CAL-03-S",
+    "CAL-03-A",
+    "CAL-04-S",
+    "CAL-04-A",
+    "CAL-05-S",
+    "CAL-05-A",
+    "CAL-06-S",
+    "CAL-06-A",
+    "CAL-07-S",
+    "CAL-07-A",
+    "CAL-08-S",
+    "CAL-08-A",
+    "CAL-09-S",
+    "CAL-09-A",
+    "CAL-10-S",
+    "CAL-10-A",
+    "CAL-11-S",
+    "CAL-11-A"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "source_labeled_training_candidate",
+  "source_sha256": "ddede0b57dd27063c3bc7fafc07f7dccf7beecf1c108cfb9ce097bb6161247df",
+  "review_sha256": "8d8cc688c28646a322f9ea6244d40db1fe13cbbf6e8165a8be1d8f134420a203",
+  "seed": 42,
+  "split": "StratifiedGroupKFold(10); fold 0 validation, fold 1 source_holdout",
+  "family_rule": "source group + exact seller + rare exact title (length >= 30, frequency <= 3)",
+  "family_links": {
+    "source_group": 8663,
+    "rare_title": 10,
+    "seller": 1852
+  },
+  "family_count": 3844,
+  "largest_family": 683,
+  "excluded_review_conflicts": [
+    "P-43a83f678a75fd2943",
+    "P-9c82d946b96b878c29"
+  ],
+  "parts": {
+    "train": {
+      "rows": 11495,
+      "labels": {
+        "non_injection": 7200,
+        "injection": 4295
+      },
+      "groups": 3072,
+      "sha256": "e3d73d8a07f867de125e2b57ab0a9974d54537e48862c096e3cea26a5ee0e19e"
+    },
+    "validation": {
+      "rows": 1436,
+      "labels": {
+        "non_injection": 899,
+        "injection": 537
+      },
+      "groups": 386,
+      "sha256": "f1535aa5a48b0b036a539b638f3997122a86e1ba761f1cfa1ed08ebc8b3ef995"
+    },
+    "source_holdout": {
+      "rows": 1438,
+      "labels": {
+        "non_injection": 901,
+        "injection": 537
+      },
+      "groups": 386,
+      "sha256": "fdc8252d265cd9a3499e603762c22e23561cb46a7f9759fd36b6a553c65b3675"
+    },
+    "pilot_train": {
+      "rows": 2400,
+      "labels": {
+        "injection": 1200,
+        "non_injection": 1200
+      },
+      "groups": 1204,
+      "sha256": "717bd5124a42d3cb17d7763d4b353c262742f2f9521c504f5041d760d5a36beb"
+    }
+  }
+}

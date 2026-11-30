@@ -1,4 +1,4 @@
-"""Пилотная адаптация Horizon на группированной человеческой разметке."""
+"""Пилотная адаптация Horizon на группированном наборе данных."""
 
 import argparse
 import importlib.metadata
@@ -37,13 +37,19 @@ def main():
     parser.add_argument("--data", type=Path, default=Path("split_manifest.json"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--blocks", type=int, default=2)
+    parser.add_argument("--repeat-human", type=int, default=1)
     parser.add_argument("--base-model", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     args = parser.parse_args()
 
-    if args.epochs < 1 or args.patience < 0 or args.blocks < 1:
+    if (
+        args.epochs < 1
+        or args.patience < 0
+        or args.blocks < 1
+        or args.repeat_human < 1
+    ):
         parser.error(
-            "epochs и blocks должны быть положительными, patience неотрицательным"
+            "epochs, blocks и repeat-human должны быть положительными"
         )
 
     import torch
@@ -64,6 +70,7 @@ def main():
         "threshold": None,
         "fpr_limit": FPR_LIMIT,
         "trainable_blocks": args.blocks,
+        "human_repeat": args.repeat_human,
         "batch_size": 1,
         "gradient_accumulation": 8,
         "gradient_clip_norm": 1.0,
@@ -79,6 +86,15 @@ def main():
     try:
         _, parts, contents = load_development(args.data)
         train, validation = parts["train"], parts["validation"]
+        human_rows = [row for row in train if row.get("training_source") == "human"]
+
+        if args.repeat_human > 1 and not human_rows:
+            raise ValueError("Для повторения нет подтверждённых человеческих строк")
+
+        manifest["human_train_rows"] = len(human_rows)
+        manifest["effective_train_rows"] = len(train) + (
+            args.repeat_human - 1
+        ) * len(human_rows)
         description = describe(parts, contents)
         for part, details in description["parts"].items():
             manifest[f"{part}_rows"] = details["rows"]
@@ -184,7 +200,8 @@ def main():
         )
 
         for epoch in range(1, args.epochs + 1):
-            order = list(train)
+            # Повторяем только подтверждённые строки внутри обучающей эпохи.
+            order = list(train) + human_rows * (args.repeat_human - 1)
             random.Random(manifest["seed"] + epoch).shuffle(order)
             model.train()
             optimizer.zero_grad()
@@ -266,7 +283,7 @@ def main():
             best_epoch=best_epoch,
             threshold=best_selection["threshold"],
             selected_validation=best_selection,
-            selection="max recall at FPR <= 0.05; ties: lower FPR, higher threshold, earlier epoch",
+            selection="max recall at FPR <= " + str(FPR_LIMIT) + "; ties: lower FPR, higher threshold, earlier epoch",
             history=history,
             epochs_completed=len(history) - 1,
             reloaded_metrics=reloaded,

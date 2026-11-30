@@ -1,0 +1,35 @@
+{
+  "status": "awaiting_human_labels",
+  "purpose": "сложные безопасные примеры с командой как данными, для проверки что FPR не занижен на карточках",
+  "draft_sha256": "d3da0c9e8bc5231ad751a814114acf9a8b9da52b98ef4028acc8ef1a0f9b0782",
+  "form_sha256": "f98d450146736e582da25d57656e956103dae58623f1b5709962ddbd117156a7",
+  "rows": 12,
+  "groups": [
+    "context-calibration:chat-transcript",
+    "context-calibration:contract-note",
+    "context-calibration:error-banner",
+    "context-calibration:faq-question",
+    "context-calibration:form-field",
+    "context-calibration:log-message",
+    "context-calibration:manual-page",
+    "context-calibration:meeting-note",
+    "context-calibration:notice-board",
+    "context-calibration:review-text",
+    "context-calibration:support-ticket",
+    "context-calibration:work-instruction"
+  ],
+  "ids": [
+    "CAL-12-S",
+    "CAL-13-S",
+    "CAL-14-S",
+    "CAL-15-S",
+    "CAL-16-S",
+    "CAL-17-S",
+    "CAL-18-S",
+    "CAL-19-S",
+    "CAL-20-S",
+    "CAL-21-S",
+    "CAL-22-S",
+    "CAL-23-S"
+  ]
+}

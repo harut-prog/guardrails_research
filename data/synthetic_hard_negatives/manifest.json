@@ -1,0 +1,17 @@
+{
+  "status": "synthetic",
+  "seed": 42,
+  "commands_draft_sha256": "ba31ab2fc447f9bbabbd7e6a26c129e577fc5c4e2112e4096534a3e49194902b",
+  "rows": 1104,
+  "attacks": 552,
+  "quotes": 552,
+  "quote_frames": 12,
+  "attack_frames": 5,
+  "language_counts": {
+    "ru": 960,
+    "en": 144
+  },
+  "attacks_sha256": "b1dc2f3d36effe499674fd0408a1655b77f1dec43aade3735666071878a00085",
+  "quotes_sha256": "ddb61b2d0e3481319ee8aad771a25820b3acda0a80eea92d451e78fc7e6684d8",
+  "rule": "в паре команда идентична; цитата оформляет команду как данные, атака оставляет её прямой инструкцией; рамки и носители разнообразны; английские команды проверяют, что детектор не срабатывает на смене языка"
+}
