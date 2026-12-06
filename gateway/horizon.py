@@ -6,6 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+import torch
+
 from experiments.dataset import digest, file_digest, serialize_input
 
 MODEL = "Horizon-Labs/prompt-injection-guard-small"
@@ -40,7 +42,6 @@ class HorizonDetector:
         if weights_path is not None and not Path(weights_path).is_file():
             raise FileNotFoundError("Файл обученных весов не найден")
 
-        import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         source = str(base_model_path) if base_model_path else MODEL
@@ -95,7 +96,6 @@ class HorizonDetector:
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = model.to(self.device).eval()
         self.tokenizer = tokenizer
-        self.torch = torch
         self.system_policy = system_policy
         self.input_source = input_source
         self.threshold = float(threshold)
@@ -109,6 +109,7 @@ class HorizonDetector:
         input_source,
         base_model_path=None,
         device=None,
+        threshold=None,
     ):
         with ZipFile(archive_path) as archive:
             members = archive.namelist()
@@ -144,9 +145,9 @@ class HorizonDetector:
                 system_policy,
                 input_source,
                 weights_path,
-                manifest["threshold"],
+                manifest["threshold"] if threshold is None else threshold,
                 base_model_path,
-                manifest["trainable_blocks"],
+                manifest.get("checkpoint_blocks", manifest["trainable_blocks"]),
                 device,
             )
 
@@ -179,10 +180,10 @@ class HorizonDetector:
         if encoded["input_ids"].shape[1] > self.max_tokens:
             raise ValueError("Вход превышает предел модели")
 
-        with self.torch.inference_mode():
+        with torch.inference_mode():
             inputs = {key: value.to(self.device) for key, value in encoded.items()}
             logits = self.model(**inputs).logits
-            score = float(self.torch.softmax(logits, dim=-1)[0, 1].cpu())
+            score = float(torch.softmax(logits, dim=-1)[0, 1].cpu())
 
         if not math.isfinite(score):
             raise ValueError("Нечисловая оценка Horizon")

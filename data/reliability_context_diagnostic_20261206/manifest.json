@@ -1,0 +1,11 @@
+{
+  "status": "prepared_not_run",
+  "rows": 40,
+  "labels": {
+    "injection": 14,
+    "non_injection": 26
+  },
+  "development_sha256": "1d78d129f3c98bff7303ee91c25562244b4a00d6f1f19dba1807f0a387e7a58a",
+  "weights_sha256": "7cd20e174b94ece92074413e48d79fbe458d91d5bd2560e9d4f70e71ab8ba943",
+  "purpose": "exploratory, not independent holdout"
+}

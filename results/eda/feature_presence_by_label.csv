@@ -1,9 +1,0 @@
-﻿label,feature,present,absent,total,present_percent
-0,question,246,97,343,71.72
-0,exclamation,0,343,343,0.0
-0,digits,14,329,343,4.08
-0,newline,0,343,343,0.0
-1,question,125,78,203,61.58
-1,exclamation,34,169,203,16.75
-1,digits,27,176,203,13.3
-1,newline,8,195,203,3.94

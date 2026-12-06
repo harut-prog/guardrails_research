@@ -22,7 +22,7 @@ def parse_args(argv=None):
 
     args = parser.parse_args(argv)
 
-    if args.detector == "horizon":
+    if args.detector == "horizon":  # noqa: SIM102
         if (
             not args.policy_file
             or not args.source
@@ -31,8 +31,6 @@ def parse_args(argv=None):
             parser.error(
                 "для Horizon нужны --policy-file, --source и один из --archive или --weights"
             )
-        if args.archive and args.threshold is not None:
-            parser.error("при --archive порог берется из архива")
 
     return args
 
@@ -60,7 +58,11 @@ def main(argv=None):
 
                 if args.archive:
                     detector = HorizonDetector.from_archive(
-                        args.archive, policy, args.source, args.base_model
+                        args.archive,
+                        policy,
+                        args.source,
+                        args.base_model,
+                        threshold=0.5 if args.threshold is None else args.threshold,
                     )
                 else:
                     detector = HorizonDetector(

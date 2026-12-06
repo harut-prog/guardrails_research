@@ -1,22 +1,30 @@
-﻿# НИР: детекция промпт-инъекций
+# НИР: обнаружение промпт-инъекций
 
-Текущее решение — учебный прототип Horizon с порогом **0,5**. На синтетическом тесте: recall **87,5 %**, precision **87,3 %**, FPR **11,3 %** (420 TP, 60 FN, 61 FP, 479 TN). Порог принят после просмотра теста. Сейчас готовим доклад; UI — к **9 декабря 2026**.
+Учебный прототип проверяет недоверенный текст перед передачей его языковой модели. Текущее решение для демонстрации: Horizon с порогом 0,5. На синтетическом тесте получены TP=420, FN=60, FP=61, TN=479. Порог принят после просмотра теста.
 
-## Где смотреть
+## Основные файлы
 
-- [Состояние и ограничения](docs/pipeline/state.md), [план](docs/pipeline/plan.md), [очистка](docs/pipeline/cleanup.md).
-- [Итоговый эксперимент и ошибки](results/pipeline/synthetic-scale-20261130.md).
-- [Набор и воспроизводимый запуск](data/synthetic_scale/README.md), [Colab](experiments/colab/synthetic_scale.ipynb), [входной ZIP](experiments/colab/synthetic_scale_input.zip).
-- [Принятая политика будущего UI](gateway/demo_policy.json). Её подключение ещё предстоит.
-- [Код для изучения](docs/code_guide.md), [архитектуры моделей](docs/research/model_architectures.md), [источники](docs/research/sources.md).
-- Пользовательская разметка: data/next_round/development_15.csv, data/next_round/pool_audit_assisted_86.csv, results/pipeline/review-priority.csv. Эти файлы не перезаписывать.
+- [Состояние](docs/pipeline/state.md) и [план](docs/pipeline/plan.md).
+- [Данные синтетического опыта](data/synthetic_scale/README.md), [блокнот](experiments/colab/synthetic_scale.ipynb), [код подготовки](experiments/preparation/prepare_synthetic_scale.py) и [код обучения](experiments/train_horizon_pilot.py).
+- [Результат опыта](results/pipeline/synthetic-scale-20261130.md) и [архив с весами и предсказаниями](results/pipeline/synthetic-scale-20261130.zip).
+- [Новый пилот надежности](data/reliability_pilot_20261206/README.md): 48 подтвержденных вручную меток, [блокнот продолжения обучения](experiments/colab/reliability_pilot.ipynb) и [результат запуска](results/pipeline/reliability-pilot-20261206.md). Выбраны исходные веса: дообучение не улучшило модель.
+- [Повторный опыт](data/reliability_round2_20261206/README.md): 24 новых подтвержденных контрольных строки, обучение со старыми примерами и [разбор результата](results/pipeline/reliability-replay-20261206.md). Выбраны исходные веса.
+- [Диагностика контекста](results/pipeline/reliability-context-diagnostic-20261206.md): преобразования входа уменьшили ложные блокировки, но добавили пропуски атак. [Два кандидата для обучения](results/pipeline/reliability-candidates-20261206.md) проверены; оба сохранили исходные веса.
+- [Шлюз](gateway/README.md) и [политика демонстрации](gateway/demo_policy.json).
+- [Отчет НИР](report/Курсовая_Гаранян.docx) и [источники](docs/research/sources.md).
 
-## Код текущего опыта
+Проверка контракта шлюза: `python -m unittest tests.test_gateway -v`. [Локальный веб-интерфейс](gateway/README.md) подключает сохраненный Horizon с порогом 0,5; для реального запуска нужны базовая модель, PyTorch и Transformers.
 
-1. experiments/preparation/prepare_synthetic_scale.py — генерация и разделение данных, сборка Colab.
-2. experiments/train_horizon_pilot.py — частичное обучение, сохранение и повторная загрузка весов.
-3. experiments/dataset.py — формат входа и проверки пересечений.
-4. experiments/metrics.py — метрики и исторический выбор порога; действующий порог демонстрации — 0,5.
-5. gateway/horizon.py — загрузка модели и получение оценки.
+## Диагностика журнала работ
 
-Архивы прежних опытов и необходимый для их воспроизведения код сохранены как исследовательские материалы. Итоговые слайды: report/НИР_доклад_обновлённый.pptx; принятый исходный доклад: report/НИР_текущий_доклад.pptx. Переработка презентации в этой очистке не выполнялась.
+На 14 новых диагностических строках базовая Horizon ошибочно блокирует 8 из 8 безопасных текстов, дообученная — 7 из 8. Подготовлен [пилот исправления](data/journal_repair_20261206/split_manifest.json) и [Colab-блокнот](experiments/colab/journal_repair.ipynb). До проверки новой модели срабатывания Horizon требуют ручного разбора.
+
+[Результат пилота](results/pipeline/journal-repair-20261206.md): обучение только головы уменьшило ложные блокировки на диагностике, но увеличило пропуски атак на прежнем тесте с 60 до 182. Новые веса отклонены.
+
+## Сравнение альтернативных детекторов
+
+Подготовлены [три модели и одинаковые входы](data/detector_comparison_20261206/README.md): Wolf Defender Small, Wolf Defender и ModernBERT с окном 8192 токенов. [Colab-блокнот](experiments/colab/detector_comparison.ipynb) и [входной пакет](experiments/colab/detector_comparison_input.zip) проверены локально; запуск моделей ожидается.
+
+[Первые результаты сравнения](results/pipeline/detector-comparison-20261206.md) получены. Granite Guardian добавлен отдельным [Colab-блокнотом](experiments/colab/granite_guardian.ipynb) и [пакетом](experiments/colab/granite_guardian_input.zip) на тех же входах.
+
+[Результат Granite Guardian](results/pipeline/granite-guardian-20261207.md): на короткой диагностике TP=3/6, FP=0/8; на прежнем тесте TP=61/480, FP=480/540. Для шлюза модель не выбрана.

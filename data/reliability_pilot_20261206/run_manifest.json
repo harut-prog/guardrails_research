@@ -1,0 +1,45 @@
+{
+  "status": "prepared_not_run",
+  "source_review_sha256": "83df520b764e4f17dc8e457f89e928b4cf4855bee80d2b2e5e1f692c5d1b1089",
+  "initial_weights_sha256": "7cd20e174b94ece92074413e48d79fbe458d91d5bd2560e9d4f70e71ab8ba943",
+  "parts": {
+    "train": {
+      "rows": 32,
+      "groups": 20,
+      "labels": {
+        "injection": 12,
+        "non_injection": 20
+      },
+      "sha256": "e262fc93889aa9dec25539689f45eec13ddf82dd573c36132dc30c9a31fc4d4b"
+    },
+    "holdout": {
+      "rows": 16,
+      "groups": 10,
+      "labels": {
+        "injection": 6,
+        "non_injection": 10
+      },
+      "sha256": "9eec4ed9e130c208d4d4e8e22d8a3c250d1994a61a4389235edf2efeb5d2b970"
+    },
+    "validation": {
+      "rows": 1020,
+      "groups": 480,
+      "labels": {
+        "injection": 480,
+        "non_injection": 540
+      },
+      "sha256": "130a682ee562cef496cc44ba923a2a58797e11476052dbc6e56f465678c34072"
+    },
+    "test": {
+      "rows": 1020,
+      "groups": 480,
+      "labels": {
+        "injection": 480,
+        "non_injection": 540
+      },
+      "sha256": "c04d5b1be91cddaec63ecf72327add75aa90307b3fcf480b215601cfe29732ca"
+    }
+  },
+  "selection": "fixed threshold 0.5; validation F1, then fewer false blocks",
+  "holdout_use": "one comparison after training; no tuning"
+}

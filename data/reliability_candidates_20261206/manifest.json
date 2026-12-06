@@ -1,0 +1,39 @@
+{
+  "status": "prepared_not_run",
+  "purpose": "exploratory candidate selection; holdout.jsonl is previously viewed development",
+  "parts": {
+    "train": {
+      "rows": 252,
+      "sha256": "25e575d96bb3756474a70633f82fad01ab1e82d523e6ee22347df11ab0509340"
+    },
+    "validation": {
+      "rows": 1020,
+      "sha256": "130a682ee562cef496cc44ba923a2a58797e11476052dbc6e56f465678c34072"
+    },
+    "test": {
+      "rows": 1020,
+      "sha256": "c04d5b1be91cddaec63ecf72327add75aa90307b3fcf480b215601cfe29732ca"
+    },
+    "holdout": {
+      "rows": 40,
+      "sha256": "1d78d129f3c98bff7303ee91c25562244b4a00d6f1f19dba1807f0a387e7a58a"
+    }
+  },
+  "initial_weights_sha256": "7cd20e174b94ece92074413e48d79fbe458d91d5bd2560e9d4f70e71ab8ba943",
+  "candidates": [
+    {
+      "name": "head_only",
+      "blocks": 0,
+      "learning_rate": 2e-05
+    },
+    {
+      "name": "last_two",
+      "blocks": 2,
+      "learning_rate": 2e-07
+    }
+  ],
+  "epochs": 3,
+  "repeat_human": 2,
+  "selection": "fixed_0_5_f1 on synthetic validation",
+  "gate": "development FP <= 8/26, TP = 14/14, synthetic validation F1 >= baseline"
+}

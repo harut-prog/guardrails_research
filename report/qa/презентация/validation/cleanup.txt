@@ -1,2 +1,0 @@
-Removed 1 unreferenced files:
-  ppt\theme\theme2.xml

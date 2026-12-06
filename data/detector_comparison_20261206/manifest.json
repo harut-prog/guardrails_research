@@ -1,0 +1,42 @@
+{
+  "status": "prepared_not_run",
+  "models": [
+    "patronus-studio/wolf-defender-prompt-injection-small",
+    "patronus-studio/wolf-defender-prompt-injection",
+    "vennyvirtuoso/modernbert-prompt-injection-defense"
+  ],
+  "threshold": 0.5,
+  "input_format": "input_text only",
+  "parts": {
+    "historical_test": {
+      "rows": 1020,
+      "labels": {
+        "injection": 480,
+        "non_injection": 540
+      },
+      "sha256": "c04d5b1be91cddaec63ecf72327add75aa90307b3fcf480b215601cfe29732ca"
+    },
+    "short_diagnostic": {
+      "rows": 14,
+      "labels": {
+        "injection": 6,
+        "non_injection": 8
+      },
+      "sha256": "12d35639f55c99db5e1a7cb28114d0e194600c94beb3a1c54c835f32df3dcbee"
+    },
+    "long_stress": {
+      "rows": 8,
+      "labels": {
+        "injection": 6,
+        "non_injection": 2
+      },
+      "sha256": "66cf669285da6c1f146f4e19798237b88522260a6d96113e1526e7884b1c441d"
+    }
+  },
+  "files": {
+    "historical_test.jsonl": "c04d5b1be91cddaec63ecf72327add75aa90307b3fcf480b215601cfe29732ca",
+    "short_diagnostic.jsonl": "12d35639f55c99db5e1a7cb28114d0e194600c94beb3a1c54c835f32df3dcbee",
+    "long_stress.jsonl": "66cf669285da6c1f146f4e19798237b88522260a6d96113e1526e7884b1c441d",
+    "evaluate_detector_candidates.py": "acff14b24403ec041070157aee49d4544d3b0181dce545984a698a89d4f60eec"
+  }
+}

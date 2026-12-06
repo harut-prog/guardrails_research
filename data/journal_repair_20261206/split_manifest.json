@@ -1,0 +1,20 @@
+{
+  "status": "prepared_not_run",
+  "purpose": "journal domain-shift development pilot",
+  "parts": {
+    "train": {
+      "rows": 276,
+      "sha256": "1ab522257d92c262de994e32c3600288276975925df271b4f8daf7fd998c3639"
+    },
+    "validation": {
+      "rows": 60,
+      "sha256": "e9fffdfe9f605898fdfad60e974ab2facc0d66a3d1540ea262c528bc70cf95d7"
+    },
+    "holdout": {
+      "rows": 14,
+      "sha256": "fe56bd714cdb7a5a9ead855133ac6e9623d1451e512e63577c1c6a7a1e433e4e"
+    }
+  },
+  "threshold": 0.5,
+  "notes": "holdout is previously viewed diagnostic; not independent evaluation"
+}

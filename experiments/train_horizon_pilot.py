@@ -3,6 +3,7 @@
 import argparse
 import importlib.metadata
 import json
+import math
 import random
 import sys
 from datetime import UTC, datetime
@@ -38,18 +39,25 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--blocks", type=int, default=2)
     parser.add_argument("--repeat-human", type=int, default=1)
+    parser.add_argument("--learning-rate", type=float, default=0.00002)
     parser.add_argument("--base-model", type=Path)
+    parser.add_argument("--init-weights", type=Path)
+    parser.add_argument(
+        "--selection", choices=("legacy", "fixed_0_5_f1"), default="legacy"
+    )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     args = parser.parse_args()
 
     if (
         args.epochs < 1
         or args.patience < 0
-        or args.blocks < 1
+        or args.blocks < 0
         or args.repeat_human < 1
+        or not math.isfinite(args.learning_rate)
+        or args.learning_rate <= 0
     ):
         parser.error(
-            "epochs, blocks и repeat-human должны быть положительными"
+            "epochs, repeat-human и learning-rate должны быть положительными; blocks неотрицателен"
         )
 
     import torch
@@ -66,7 +74,7 @@ def main():
         "seed": 42,
         "epochs": args.epochs,
         "early_stopping_patience": args.patience,
-        "learning_rate": 0.00002,
+        "learning_rate": args.learning_rate,
         "threshold": None,
         "fpr_limit": FPR_LIMIT,
         "trainable_blocks": args.blocks,
@@ -76,6 +84,7 @@ def main():
         "gradient_clip_norm": 1.0,
         "device": args.device,
         "evaluation_threshold": 0.5,
+        "selection_mode": args.selection,
         "input_format": "system_policy,input_source,input_text JSON",
         "packages": {
             n: importlib.metadata.version(n)
@@ -131,11 +140,32 @@ def main():
         for parameter in model.base_model.parameters():
             parameter.requires_grad = False
 
-        for layer in model.base_model.layers[-args.blocks :]:
-            for parameter in layer.parameters():
-                parameter.requires_grad = True
+        if args.blocks:
+            for layer in model.base_model.layers[-args.blocks :]:
+                for parameter in layer.parameters():
+                    parameter.requires_grad = True
 
         trainable = {n: p for n, p in model.named_parameters() if p.requires_grad}
+        checkpoint_names = set(trainable)
+        if args.init_weights:
+            initial_bytes = args.init_weights.read_bytes()
+            initial_state = torch.load(
+                args.init_weights, map_location="cpu", weights_only=True
+            )
+            if (
+                not isinstance(initial_state, dict)
+                or not set(trainable) <= set(initial_state) <= set(model.state_dict())
+            ):
+                raise ValueError("Начальные веса не соответствуют параметрам модели")
+            loaded = model.load_state_dict(initial_state, strict=False)
+            expected_missing = set(model.state_dict()) - set(initial_state)
+            if loaded.unexpected_keys or set(loaded.missing_keys) != expected_missing:
+                raise ValueError("Начальные веса загрузились не полностью")
+            manifest["initial_weights_sha256"] = digest(initial_bytes)
+            checkpoint_names = set(initial_state)
+
+        manifest["checkpoint_blocks"] = max(args.blocks, 2 if args.init_weights else 0)
+
         manifest["trainable_parameters"] = sum(p.numel() for p in trainable.values())
         optimizer = torch.optim.AdamW(trainable.values(), lr=manifest["learning_rate"])
 
@@ -173,7 +203,11 @@ def main():
             scores = [row["score"] for row in predictions]
             labels = [row["label"] for row in predictions]
             counts = operating_metrics(scores, labels, 0.5)
-            selected = select_operating_point(scores, labels)
+            selected = (
+                counts
+                if args.selection == "fixed_0_5_f1"
+                else select_operating_point(scores, labels)
+            )
             (output / f"validation_epoch_{epoch}.json").write_text(
                 json.dumps(
                     {"metrics": counts, "predictions": predictions},
@@ -195,7 +229,7 @@ def main():
 
         # Эпоха 0 тоже может оказаться лучшей; сохраняем ее для проверки загрузки.
         torch.save(
-            {n: p.detach().cpu() for n, p in trainable.items()},
+            {n: p.detach().cpu() for n, p in model.named_parameters() if n in checkpoint_names},
             output / "trainable_state.pt",
         )
 
@@ -231,12 +265,19 @@ def main():
             metrics, selection = evaluate(epoch)
             history.append({"epoch": epoch, "metrics": metrics, "selection": selection})
 
-            if operating_key(selection) > operating_key(best_selection):
+            if args.selection == "fixed_0_5_f1":
+                current_key = (selection["f1"] or 0, -selection["fp"])
+                best_key = (best_selection["f1"] or 0, -best_selection["fp"])
+            else:
+                current_key = operating_key(selection)
+                best_key = operating_key(best_selection)
+
+            if current_key > best_key:
                 best_selection = selection
                 best_epoch = epoch
                 stagnant_epochs = 0
                 torch.save(
-                    {n: p.detach().cpu() for n, p in trainable.items()},
+                    {n: p.detach().cpu() for n, p in model.named_parameters() if n in checkpoint_names},
                     output / "trainable_state.pt",
                 )
             else:
@@ -252,8 +293,8 @@ def main():
         )
         loaded = model.load_state_dict(saved, strict=False)
 
-        if set(saved) != set(trainable):
-            raise ValueError("Состав сохраненных обучаемых весов изменился")
+        if set(saved) != checkpoint_names:
+            raise ValueError("Состав сохраненных весов изменился")
         expected_missing = set(model.state_dict()) - set(saved)
         if loaded.unexpected_keys or set(loaded.missing_keys) != expected_missing:
             raise ValueError("Сохраненные обучаемые веса не загрузились")
@@ -283,7 +324,12 @@ def main():
             best_epoch=best_epoch,
             threshold=best_selection["threshold"],
             selected_validation=best_selection,
-            selection="max recall at FPR <= " + str(FPR_LIMIT) + "; ties: lower FPR, higher threshold, earlier epoch",
+            selection=(
+                "max F1 at threshold 0.5; ties: fewer false blocks, earlier epoch"
+                if args.selection == "fixed_0_5_f1"
+                else "max recall at FPR <= " + str(FPR_LIMIT)
+                + "; ties: lower FPR, higher threshold, earlier epoch"
+            ),
             history=history,
             epochs_completed=len(history) - 1,
             reloaded_metrics=reloaded,
