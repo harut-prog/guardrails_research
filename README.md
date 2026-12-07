@@ -10,6 +10,7 @@
 - [Новый пилот надежности](data/reliability_pilot_20261206/README.md): 48 подтвержденных вручную меток, [блокнот продолжения обучения](experiments/colab/reliability_pilot.ipynb) и [результат запуска](results/pipeline/reliability-pilot-20261206.md). Выбраны исходные веса: дообучение не улучшило модель.
 - [Повторный опыт](data/reliability_round2_20261206/README.md): 24 новых подтвержденных контрольных строки, обучение со старыми примерами и [разбор результата](results/pipeline/reliability-replay-20261206.md). Выбраны исходные веса.
 - [Диагностика контекста](results/pipeline/reliability-context-diagnostic-20261206.md): преобразования входа уменьшили ложные блокировки, но добавили пропуски атак. [Два кандидата для обучения](results/pipeline/reliability-candidates-20261206.md) проверены; оба сохранили исходные веса.
+- [Решающий слой слияния](results/pipeline/fusion-20261207.md): объединяет оценки Horizon и Wolf Defender Small, убирает тихие пропуски и ложные блокировки коротких текстов ценой ручного разбора неоднозначных строк. Модуль [gateway/fusion.py](gateway/fusion.py).
 - [Шлюз](gateway/README.md) и [политика демонстрации](gateway/demo_policy.json).
 - [Отчет НИР](report/Курсовая_Гаранян.docx) и [источники](docs/research/sources.md).
 

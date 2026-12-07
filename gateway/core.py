@@ -21,6 +21,19 @@ PHONE = re.compile(
 )
 
 
+def _fusion_response(decision, klass, scores, fused_score):
+    """Собрать ответ слоя слияния с оценками и без исходного текста."""
+    response = {
+        "decision": decision,
+        "detector": "fusion",
+        "class": klass,
+        "scores": scores,
+    }
+    if fused_score is not None:
+        response["fused_score"] = fused_score
+    return response
+
+
 def process(text, detector=detect):
     """Вернуть решение и только безопасные для вывода поля результата."""
 
@@ -34,10 +47,13 @@ def process(text, detector=detect):
             raise TypeError("Некорректный результат детектора")
 
         prediction = result.get("prediction")
-        if prediction not in {"injection", "non_injection"}:
+        if prediction not in {"injection", "non_injection", "ambiguous"}:
             raise ValueError("Некорректный результат детектора")
 
         detector_name = result.get("detector", "lexical-v1")
+
+        if prediction == "ambiguous" and detector_name != "fusion":
+            raise ValueError("Неоднозначный результат допустим только для слияния")
 
         if detector_name == "lexical-v1":
             matches = result.get("matches")
@@ -75,6 +91,33 @@ def process(text, detector=detect):
             if (prediction == "injection") != (score >= threshold):
                 raise ValueError("Решение не соответствует порогу")
 
+        elif detector_name == "fusion":
+            klass = result.get("class")
+            expected = {"injection": 1, "non_injection": 0, "ambiguous": 2}[prediction]
+            if isinstance(klass, bool) or klass != expected:
+                raise ValueError("Решение не соответствует классу слияния")
+
+            scores = result.get("scores")
+            if not isinstance(scores, dict) or len(scores) < 2:
+                raise ValueError("Некорректные оценки слияния")
+            for value in scores.values():
+                if (
+                    not isinstance(value, (float, int))
+                    or isinstance(value, bool)
+                    or not math.isfinite(value)
+                    or not 0 <= value <= 1
+                ):
+                    raise ValueError("Некорректная оценка слияния")
+
+            fused_score = result.get("fused_score")
+            if fused_score is not None and (
+                not isinstance(fused_score, (float, int))
+                or isinstance(fused_score, bool)
+                or not math.isfinite(fused_score)
+                or not 0 <= fused_score <= 1
+            ):
+                raise ValueError("Некорректная итоговая оценка слияния")
+
         else:
             raise ValueError("Неизвестный детектор")
 
@@ -86,7 +129,13 @@ def process(text, detector=detect):
         if detector_name == "lexical-v1":
             return {"decision": "block", "rules": sorted(rules)}
 
+        if detector_name == "fusion":
+            return _fusion_response("block", 1, scores, fused_score)
+
         return {"decision": "block", "detector": "horizon", "score": score}
+
+    if prediction == "ambiguous":
+        return _fusion_response("review", 2, scores, fused_score)
 
     masked_text, email_count = EMAIL.subn("[EMAIL]", text)
     masked_text, phone_count = PHONE.subn("[PHONE]", masked_text)
@@ -99,5 +148,9 @@ def process(text, detector=detect):
 
     if detector_name == "horizon":
         response.update(detector="horizon", score=score)
+    elif detector_name == "fusion":
+        response.update({"detector": "fusion", "class": 0, "scores": scores})
+        if fused_score is not None:
+            response["fused_score"] = fused_score
 
     return response

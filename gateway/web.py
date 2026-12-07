@@ -9,7 +9,9 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gateway.core import MAX_TEXT_LENGTH, process
+from gateway.fusion import ConsensusDetector
 from gateway.horizon import HorizonDetector
+from gateway.wolf import WolfDetector
 
 STYLE = """<style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172235;font:16px/1.5 system-ui,sans-serif}
@@ -17,7 +19,7 @@ main{max-width:760px;margin:clamp(24px,6vw,72px) auto;padding:0 20px}h1{font-siz
 .card{background:white;border:1px solid #ccd4df;border-radius:16px;padding:24px;box-shadow:0 8px 30px #1722350d}
 label{display:block;font-weight:650;margin-bottom:8px}textarea{display:block;width:100%;min-height:180px;resize:vertical;padding:12px;border:2px solid #66788f;border-radius:8px;font:inherit;color:inherit}
 textarea:focus-visible,button:focus-visible{outline:3px solid #1459b8;outline-offset:3px}button{margin-top:16px;padding:12px 20px;border:0;border-radius:8px;background:#174b91;color:white;font:inherit;font-weight:650;cursor:pointer}
-.result{margin-top:24px;padding:16px;border-radius:8px;border:1px solid #aab8c8;background:#eef3f8}.result.block{background:#fff0ed;border-color:#bd5a4c}.result.allow{background:#ecf7ee;border-color:#578e62}
+.result{margin-top:24px;padding:16px;border-radius:8px;border:1px solid #aab8c8;background:#eef3f8}.result.block{background:#fff0ed;border-color:#bd5a4c}.result.allow{background:#ecf7ee;border-color:#578e62}.result.review{background:#fdf6e3;border-color:#b08a2e}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}small{color:#46566b}
 </style>"""
 
@@ -26,9 +28,24 @@ def render(result=None):
     details = ""
     if result is not None:
         decision = result["decision"]
-        title = {"allow": "Разрешено", "mask": "Контакты скрыты", "block": "Модель пометила текст как подозрительный", "error": "Ошибка проверки"}[decision]
-        score = result.get("score")
-        score_text = f"<p>Оценка модели: {score:.4f}; порог: 0,5. Возможны ложные срабатывания.</p>" if score is not None else ""
+        title = {
+            "allow": "Разрешено",
+            "mask": "Контакты скрыты",
+            "block": "Модель пометила текст как подозрительный",
+            "review": "Неоднозначно, требуется ручной разбор",
+            "error": "Ошибка проверки",
+        }[decision]
+        scores = result.get("scores")
+        if isinstance(scores, dict):
+            score_text = (
+                f"<p>Оценка Horizon: {scores['horizon']:.4f}; "
+                f"оценка Wolf: {scores['wolf_small']:.4f}. "
+                "Возможны ложные срабатывания.</p>"
+            )
+        elif result.get("score") is not None:
+            score_text = f"<p>Оценка модели: {result['score']:.4f}; порог: 0,5. Возможны ложные срабатывания.</p>"
+        else:
+            score_text = ""
         output = f"<pre>{html.escape(result['text'])}</pre>" if "text" in result else ""
         details = f'<section class="result {decision}" aria-live="polite"><h2>{title}</h2>{score_text}{output}</section>'
     return ("<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
@@ -81,12 +98,15 @@ def main():
     parser.add_argument("--source", default="Журнал работ")
     parser.add_argument("--archive", type=Path, default=Path(__file__).resolve().parents[1] / "results/pipeline/synthetic-scale-20261130.zip")
     parser.add_argument("--base-model", type=Path)
+    parser.add_argument("--wolf-base-model", type=Path)
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     policy = args.policy_file.read_text(encoding="utf-8")
-    detector = HorizonDetector.from_archive(
+    horizon = HorizonDetector.from_archive(
         args.archive, policy, args.source, args.base_model, threshold=0.5
     )
+    wolf = WolfDetector(args.wolf_base_model)
+    detector = ConsensusDetector(horizon, wolf, threshold=0.5)
     with HTTPServer(("127.0.0.1", args.port), handler_for(detector)) as server:
         print(f"http://127.0.0.1:{args.port}/", flush=True)
         server.serve_forever()
