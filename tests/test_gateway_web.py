@@ -1,12 +1,17 @@
 """HTTP contract of the local demo with a controlled detector."""
 
 import unittest
+import re
 from http.server import HTTPServer
+from pathlib import Path
 from threading import Thread
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
-from gateway.web import handler_for
+from gateway.web import handler_for, render
+from gateway.review_queue import ReviewQueue
 
 
 def detector(text):
@@ -60,6 +65,59 @@ class WebGatewayTests(unittest.TestCase):
 
     def test_invalid_input_is_error(self):
         self.assertIn("Ошибка проверки", self.submit(" "))
+
+    def test_context_is_visible_and_escaped(self):
+        page = render(policy="Извлеки <время>", source="Журнал & письмо")
+
+        self.assertIn("Извлеки &lt;время&gt;", page)
+        self.assertIn("Журнал &amp; письмо", page)
+        self.assertNotIn("Извлеки <время>", page)
+
+    def test_review_explains_manual_action_without_echoing_text(self):
+        page = render({"decision": "review", "scores": {"horizon": 0.9, "wolf_small": 0.1}})
+
+        self.assertIn("Передача остановлена", page)
+        self.assertIn("примите решение вручную", page)
+        self.assertIn("Оценка Horizon: 0.9000", page)
+
+    def test_review_queue_records_and_resolves_without_forwarding(self):
+        def disagree(_text):
+            return {"prediction": "ambiguous", "detector": "fusion", "class": 2,
+                    "scores": {"horizon": 0.9, "wolf_small": 0.1}}
+
+        db_path = Path(".tmp") / f"reviews-{uuid4().hex}.sqlite3"
+        try:
+            queue = ReviewQueue(db_path)
+            server = HTTPServer(("127.0.0.1", 0), handler_for(disagree, "Извлеки время", "Журнал", queue))
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            url = f"http://127.0.0.1:{server.server_port}"
+            try:
+                form = urlopen(url).read().decode("utf-8")
+                token = re.search(r'name="csrf" value="([^"]+)"', form).group(1)
+                with self.assertRaises(HTTPError) as blocked_host:
+                    urlopen(Request(url + "/reviews", headers={"Host": "untrusted.example"}))
+                self.assertEqual(blocked_host.exception.code, 403)
+                forged = Request(url + "/check", data=urlencode({"text": "REVIEW forged"}).encode())
+                self.assertIn("Ошибка проверки", urlopen(forged).read().decode("utf-8"))
+                self.assertEqual(queue.list_recent(), [])
+                request = Request(url + "/check", data=urlencode({"text": "REVIEW secret@example.org", "csrf": token}).encode())
+                result = urlopen(request).read().decode("utf-8")
+                self.assertIn("Открыть очередь разбора", result)
+                self.assertNotIn("secret@example.org", result)
+                rows = queue.list_recent()
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["input_text"], "REVIEW secret@example.org")
+                page = urlopen(url + "/reviews").read().decode("utf-8")
+                self.assertIn("REVIEW secret@example.org", page)
+                request = Request(url + "/reviews/resolve", data=urlencode({"id": rows[0]["id"], "label": "2", "csrf": token}).encode())
+                urlopen(request).read()
+                self.assertEqual(queue.list_recent()[0]["label"], 2)
+            finally:
+                server.shutdown()
+                server.server_close()
+        finally:
+            db_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

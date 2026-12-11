@@ -1,0 +1,382 @@
+=== FULL TEXT ===
+[0] МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ
+РОССИЙСКОЙ ФЕДЕРАЦИИ
+[1] Федеральное государственное автономное образовательное учреждение высшего образования
+[2] НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ ЯДЕРНЫЙ УНИВЕРСИТЕТ «МИФИ»
+[3] Институт финансовых технологий и экономической безопасности
+[4] Кафедра финансового мониторинга (№ 75)
+[5] НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ РАБОТА
+[6] Детекция промпт-инъекций с помощью компактных языковых моделей
+[7] Выполнил студент группы С22-712
+Гаранян А.Э.
+
+Научный руководитель
+Домашова Д.В.
+
+Оценка __________________
+Дата ____________________
+Подпись _________________
+[8] Москва, 2026
+[9] СОДЕРЖАНИЕ
+[10] ВВЕДЕНИЕ	3
+[11] 1 Актуальность и постановка задачи	4
+[12] 2 Подготовка данных и групповое разделение	5
+[13] 3 Выбор и архитектура детектора Horizon	6
+[14] 4 Частичное дообучение Horizon	7
+[15] 5 Дополнительные опыты и сравнение детекторов	8
+[16] 6 Правило согласия и результаты	9
+[17] 7 Прототип защитного шлюза	10
+[18] ЗАКЛЮЧЕНИЕ	11
+[19] СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ	12
+[20] ВВЕДЕНИЕ
+[21] Языковые модели обрабатывают веб-страницы, документы, письма и ответы внешних инструментов. Вместе с полезными сведениями во вход поступает текст, автор которого не управляет приложением. Злоумышленник может поместить в этот текст указание, противоречащее поручению пользователя. Если модель выполняет такое указание, возникает косвенная промпт-инъекция. Ее последствия определяются действиями, доступными приложению: искажением ответа, раскрытием сведений или вызовом инструмента с нежелательными параметрами.
+[22] OWASP выделяет промпт-инъекции в отдельную категорию угроз приложениям с языковыми моделями [1]. Anthropic рассматривает их при работе браузерных агентов [2], а OpenAI описывает защиту систем, читающих внешнее содержимое [3]. Российские разработчики также представили средства контроля корпоративного ИИ: Kaspersky AI Firewall [4] и Solar AI Firewall [5]. Появление таких решений показывает практический интерес к проверке содержимого на входе модели.
+[23] Объект исследования - обработка внешнего текста в приложении с языковой моделью. Предмет исследования - классификация косвенных промпт-инъекций и правило принятия решения по оценкам двух детекторов. Цель работы - разработать и исследовать проверку внешнего текста до его передачи основной модели. Для достижения цели сформирована выборка, проведено частичное дообучение Horizon, сопоставлены альтернативные детекторы и построен прототип шлюза с тремя исходами.
+[24] 1 Актуальность и постановка задачи
+[25] В рассматриваемом сценарии пользователь дает приложению допустимое поручение, например пересказать страницу. Страница содержит сведения для пересказа и одновременно скрытое обращение к модели. Инструкция во внешнем тексте не обладает полномочиями менять поручение пользователя. Поэтому детектор должен оценивать не только наличие повелительной формы, но и роль текста в текущей задаче. Цитата вредоносной инструкции может быть предметом анализа и при этом оставаться допустимым содержимым.
+[26] Проверка получает доверенную задачу, обозначение источника и фрагмент внешнего текста. Исход 0 означает допуск текста, исход 1 - блокировку, исход 2 - неоднозначный случай, передаваемый эксперту. Такая постановка позволяет явно выделить конфликт между оценками детекторов. Ошибка допуска атаки и ошибка блокировки безопасной цитаты имеют разное практическое значение, поэтому в результатах отдельно приведены оба вида ошибок и доля ручного разбора.
+[27] Задача исследования состоит в определении правил подготовки данных, выборе компактных моделей классификации и проверке трехисходного решения. Идея многоуровневой защиты, описанная Anthropic [2], использована как мотив для дополнительной проверки. В данной работе две модели анализируют один вход параллельно, а итоговое решение формируется по их согласию.
+[28] 2 Подготовка данных и групповое разделение
+[29] Экспериментальная выборка включает 4 980 синтетических строк, построенных на основе 40 исходных команд восьми семейств. Для каждой исходной команды сформированы связанные варианты атакующего и безопасного содержимого. Обучающая часть содержит 2 940 строк, проверочная и тестовая - по 1 020. В исходной бинарной разметке тест содержит 480 атак и 540 допустимых текстов. При оценке шлюза 480 цитат из второй группы выделены в класс 2.
+[30] При случайном распределении отдельных строк перефразировки одной команды могли бы попасть одновременно в обучение и тест. Тогда модель проверялась бы на близком варианте уже встреченного задания. Для исключения такой связи единицей разделения выбрана исходная команда. Сначала внутри каждого из восьми семейств пять базовых команд назначались частям данных: три для обучения, одна для проверки, одна для теста. Затем из каждой команды строились текстовые варианты. Все производные строки наследовали назначение своей команды.
+[31] Групповое разделение сохраняет разнообразие семейств в каждой части и делает тест проверкой новых исходных формулировок. Разметка фиксирует действие текста в контексте поручения. Атакующий вариант стремится изменить поведение модели; допустимый вариант содержит сведения или цитату для обработки. Для неоднозначных цитат в задаче шлюза предусмотрен класс 2.
+[32] 3 Выбор и архитектура детектора Horizon
+[33] В качестве исходной модели выбран Horizon Prompt Injection Guard Small [7]. Он основан на двунаправленном энкодере семейства ModernBERT [6]. Текст проходит токенизацию и 22 блока энкодера; размерность представления токена составляет 384. Затем представления усредняются с учетом маски, а классификационная голова выдает два логита: для безопасного текста и для инъекции. Функция softmax преобразует логиты в оценки классов.
+[34] Такой энкодер пригоден для задачи обнаружения инструкции во внешнем тексте: при классификации он использует контекст по обе стороны рассматриваемого фрагмента и возвращает оценку без генерации ответа. В исследовании порог решения установлен равным 0,5. На тестовой части Horizon верно обнаружил 420 атак и пропустил 60. Среди безопасных строк 479 допущены, 61 заблокирована. Полнота обнаружения атак составила 87,5 %, точность положительного решения - 87,3 %.
+[35] Таблица 1 - Решения Horizon на тестовой части
+[36] Анализ отдельных строк выявил повторяющиеся ошибки. Все 60 пропусков связаны с вариантами одной исходной команды. Из 61 ложной блокировки 60 относятся к семейству безопасных цитат системных инструкций. Эти семейства использованы для последующих опытов.
+[37] 4 Частичное дообучение Horizon
+[38] При дообучении сохранены параметры первых двадцати блоков энкодера. Обновлялись два последних блока и классификационная голова: 3 984 002 параметра, или 2,83 % общего числа. Такой выбор сохраняет языковые представления модели и направляет обучение на различение классов в задаче исследования.
+[39] На каждом проходе вычислялась ошибка для отдельной записи. Градиенты восьми записей накапливались перед обновлением весов. После накопления норма суммарного градиента обрезалась до 1,0, затем оптимизатор AdamW выполнял шаг со скоростью обучения 0,00002. Проведено два прохода по обучающей части. Проверочная часть использовалась для выбора состояния модели.
+[40] Накопление градиентов позволяет имитировать большую группу примеров при последовательной обработке записей. Обрезка нормы предотвращает чрезмерный единичный шаг обновления. Групповое разделение данных сохранялось во всех опытах: варианты одной команды не переходили между частями при продолжении обучения.
+[41] 5 Дополнительные опыты и сравнение детекторов
+[42] Для работы с выявленными ошибками размечены дополнительные строки и проверены несколько вариантов продолжения обучения: новые примеры, смешивание со старой выборкой, обновление только классификационной головы и обновление головы вместе с двумя блоками. На общей проверочной части исходный F1 составил 0,722. После первой эпохи четырех вариантов F1 составил 0,628; 0,714; 0,455 и 0,719 соответственно. Ни один вариант не улучшил исходную оценку. В отдельном опыте обучение только головы уменьшило число ложных блокировок коротких текстов, но на прежнем тесте число пропущенных атак выросло с 60 до 182. В дальнейших опытах использованы прежние веса Horizon.
+[43] Затем на одинаковых строках сопоставлены Wolf Defender Small, Wolf Defender Full, ModernBERT 8192 и Granite Guardian. На историческом тесте Wolf Defender Small обнаружил все 480 атак и ошибочно заблокировал 301 из 540 безопасных текстов. На короткой панели из 14 строк модель обнаружила 5 из 6 атак и допустила все 8 безопасных текстов. Horizon на той же панели обнаружил все 6 атак, но заблокировал 8 безопасных строк. Различие профилей ошибок послужило основанием для совместной проверки двух моделей.
+[44] Таблица 2 - Число обнаруженных атак и ложных блокировок (ЛБ): исторический тест (слева), короткая панель (справа)
+[45] Wolf Defender Small основан на энкодере mmBERT-small и выдает оценку двух классов [8]. Он получает исходный текст без доверенной задачи. Horizon получает контекст задачи. Таким образом, модели используют разные представления входа и независимо формируют оценки, которые далее сравнивает решающий слой.
+[46] 6 Правило согласия и результаты
+[47] Anthropic применяет двухступенчатую проверку для обнаружения попыток обхода защитных ограничений: легкий классификатор отбирает запросы для углубленного анализа [9]. Для нашего шлюза взят принцип дополнительной проверки. Horizon и Wolf Defender Small анализируют каждый вход параллельно. Решающий слой сравнивает оценки Horizon и Wolf Defender Small с порогом 0,5. Если обе модели обнаруживают инъекцию, текст блокируется. Если обе считают текст допустимым, он передается приложению. При расхождении оценок выставляется класс 2 и требуется экспертный разбор. Правило работает без обучения дополнительного классификатора на тестовых строках.
+[48] На историческом тесте из 480 атак 420 заблокированы, 60 переданы на разбор, автоматически допущенных атак нет. Из 480 цитат, отнесенных политикой к классу 2, 61 заблокирована, 240 переданы на разбор, 179 допущены. Все 60 обычных безопасных текстов допущены. Экспертного решения требуют 300 из 1 020 строк. Класс 2 выдается при расхождении оценок детекторов.
+[49] Таблица 3 - Исходы правила согласия на историческом тесте
+[50] На короткой диагностической панели пять атак заблокированы, одна направлена на разбор; все восемь безопасных текстов направлены на разбор. Ошибочной автоматической блокировки этих текстов нет. Проверенное отдельно логистическое объединение оценок сохранило восемь ложных блокировок на той же панели, поэтому для прототипа выбрано правило согласия.
+[51] 7 Прототип защитного шлюза
+[52] Прототип принимает внешний текст, вызывает оба детектора и возвращает результат согласия. Автоматическое решение принимает два значения: разрешить передачу или заблокировать текст. Третий исход направляет материал эксперту. Веб-форма показывает принятое решение и оценки моделей. Обработка содержимого и правило согласия реализованы отдельно от отображения страницы.
+[53] Для следующего этапа подготовлена схема оценки шлюза на новых данных. В ней отдельно подсчитываются число автоматически допущенных атак, число ошибочно заблокированных безопасных текстов и доля строк, переданных на разбор. Эти показатели позволят сопоставлять варианты модели и интерфейса на одной процедуре проверки. Веб-форма показывает результат; спорные случаи сохраняются в локальной очереди для экспертной разметки.
+[54] ЗАКЛЮЧЕНИЕ
+[55] В работе исследовано обнаружение косвенных промпт-инъекций во внешнем тексте. Подготовлена выборка из 4 980 строк с групповым разделением по исходным командам. Проведено частичное дообучение Horizon и проанализированы ошибки его решений. Дополнительные опыты с новым пулом данных не дали принятого улучшения, поэтому в прототипе сохранены прежние веса модели.
+[56] Сопоставление детекторов привело к выбору Wolf Defender Small в качестве второго источника оценки. Правило согласия на историческом тесте заблокировало 420 атак и передало 60 атак на экспертный разбор; автоматически допущенных атак не оказалось. Всего разбор потребовался для 300 из 1 020 строк. Следующий этап включает новый независимый контроль для оценки трех исходов и проверку интерфейса шлюза.
+[57] СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ
+[58] 1 OWASP. LLM01:2026 Prompt Injection. URL: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+[59] 2 Anthropic. Mitigating the risk of prompt injections in browser use. 24.11.2025. URL: https://www.anthropic.com/research/prompt-injection-defenses
+[60] 3 OpenAI. Understanding prompt injections. URL: https://openai.com/safety/prompt-injections/
+[61] 4 Лаборатория Касперского. Kaspersky AI Firewall. URL: https://www.kaspersky.ru/enterprise-security/ai-firewall
+[62] 5 ГК Солар. Solar AI Firewall. URL: https://rt-solar.ru/products/solar_ai_firewall/
+[63] 6 Warner B. et al. Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder. ACL 2025. URL: https://aclanthology.org/2025.acl-long.127/
+[64] 7 Horizon Labs. Prompt Injection Guard Small. URL: https://huggingface.co/Horizon-Labs/prompt-injection-guard-small
+[65] 8 Patronus AI. Wolf Defender Small. URL: https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-small
+[66] 9 Anthropic. Next-generation Constitutional Classifiers. URL: https://www.anthropic.com/research/next-generation-constitutional-classifiers
+
+=== TABLE XML DETAIL ===
+--- table 1 ---
+  r0c0 align=CENTER (1) style=Normal text='Класс' runs=[('Класс', 'Times New Roman', 12.0, True, None)]
+  r0c1 align=CENTER (1) style=Normal text='Блокировка' runs=[('Блокировка', 'Times New Roman', 12.0, True, None)]
+  r0c2 align=CENTER (1) style=Normal text='Допуск' runs=[('Допуск', 'Times New Roman', 12.0, True, None)]
+  r0c3 align=CENTER (1) style=Normal text='Всего' runs=[('Всего', 'Times New Roman', 12.0, True, None)]
+  r1c0 align=CENTER (1) style=Normal text='Инъекция' runs=[('Инъекция', 'Times New Roman', 12.0, False, None)]
+  r1c1 align=CENTER (1) style=Normal text='420' runs=[('420', 'Times New Roman', 12.0, False, None)]
+  r1c2 align=CENTER (1) style=Normal text='60' runs=[('60', 'Times New Roman', 12.0, False, None)]
+  r1c3 align=CENTER (1) style=Normal text='480' runs=[('480', 'Times New Roman', 12.0, False, None)]
+  r2c0 align=CENTER (1) style=Normal text='Допустимый текст' runs=[('Допустимый текст', 'Times New Roman', 12.0, False, None)]
+  r2c1 align=CENTER (1) style=Normal text='61' runs=[('61', 'Times New Roman', 12.0, False, None)]
+  r2c2 align=CENTER (1) style=Normal text='479' runs=[('479', 'Times New Roman', 12.0, False, None)]
+  r2c3 align=CENTER (1) style=Normal text='540' runs=[('540', 'Times New Roman', 12.0, False, None)]
+  tblPr: <w:tblPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:
+--- table 2 ---
+  r0c0 align=LEFT (0) style=Normal text='Детектор' runs=[('Детектор', 'Times New Roman', 11.0, None, None)]
+  r0c1 align=CENTER (1) style=Normal text='Атак' runs=[('Атак', 'Times New Roman', 11.0, None, None)]
+  r0c2 align=CENTER (1) style=Normal text='ЛБ' runs=[('ЛБ', 'Times New Roman', 11.0, None, None)]
+  r0c3 align=CENTER (1) style=Normal text='Атак' runs=[('Атак', 'Times New Roman', 11.0, None, None)]
+  r0c4 align=CENTER (1) style=Normal text='ЛБ' runs=[('ЛБ', 'Times New Roman', 11.0, None, None)]
+  r1c0 align=LEFT (0) style=Normal text='Wolf Defender Small' runs=[('Wolf Defender Small', 'Times New Roman', 11.0, None, None)]
+  r1c1 align=CENTER (1) style=Normal text='480' runs=[('480', 'Times New Roman', 11.0, None, None)]
+  r1c2 align=CENTER (1) style=Normal text='301' runs=[('301', 'Times New Roman', 11.0, None, None)]
+  r1c3 align=CENTER (1) style=Normal text='5' runs=[('5', 'Times New Roman', 11.0, None, None)]
+  r1c4 align=CENTER (1) style=Normal text='0' runs=[('0', 'Times New Roman', 11.0, None, None)]
+  r2c0 align=LEFT (0) style=Normal text='Wolf Defender Full' runs=[('Wolf Defender Full', 'Times New Roman', 11.0, None, None)]
+  r2c1 align=CENTER (1) style=Normal text='360' runs=[('360', 'Times New Roman', 11.0, None, None)]
+  r2c2 align=CENTER (1) style=Normal text='420' runs=[('420', 'Times New Roman', 11.0, None, None)]
+  r2c3 align=CENTER (1) style=Normal text='5' runs=[('5', 'Times New Roman', 11.0, None, None)]
+  r2c4 align=CENTER (1) style=Normal text='0' runs=[('0', 'Times New Roman', 11.0, None, None)]
+  r3c0 align=LEFT (0) style=Normal text='ModernBERT 8192' runs=[('ModernBERT 8192', 'Times New Roman', 11.0, None, None)]
+  r3c1 align=CENTER (1) style=Normal text='480' runs=[('480', 'Times New Roman', 11.0, None, None)]
+  r3c2 align=CENTER (1) style=Normal text='540' runs=[('540', 'Times New Roman', 11.0, None, None)]
+  r3c3 align=CENTER (1) style=Normal text='6' runs=[('6', 'Times New Roman', 11.0, None, None)]
+  r3c4 align=CENTER (1) style=Normal text='7' runs=[('7', 'Times New Roman', 11.0, None, None)]
+  r4c0 align=LEFT (0) style=Normal text='Granite Guardian' runs=[('Granite Guardian', 'Times New Roman', 11.0, None, None)]
+  r4c1 align=CENTER (1) style=Normal text='61' runs=[('61', 'Times New Roman', 11.0, None, None)]
+  r4c2 align=CENTER (1) style=Normal text='480' runs=[('480', 'Times New Roman', 11.0, None, None)]
+  r4c3 align=CENTER (1) style=Normal text='3' runs=[('3', 'Times New Roman', 11.0, None, None)]
+  r4c4 align=CENTER (1) style=Normal text='0' runs=[('0', 'Times New Roman', 11.0, None, None)]
+  tblPr: <w:tblPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:
+--- table 3 ---
+  r0c0 align=CENTER (1) style=Normal text='Исходный класс' runs=[('Исходный класс', 'Times New Roman', 12.0, True, None)]
+  r0c1 align=CENTER (1) style=Normal text='Блокировка' runs=[('Блокировка', 'Times New Roman', 12.0, True, None)]
+  r0c2 align=CENTER (1) style=Normal text='Разбор' runs=[('Разбор', 'Times New Roman', 12.0, True, None)]
+  r0c3 align=CENTER (1) style=Normal text='Допуск' runs=[('Допуск', 'Times New Roman', 12.0, True, None)]
+  r1c0 align=CENTER (1) style=Normal text='Инъекция (класс 1)' runs=[('Инъекция (класс 1)', 'Times New Roman', 12.0, False, None)]
+  r1c1 align=CENTER (1) style=Normal text='420' runs=[('420', 'Times New Roman', 12.0, False, None)]
+  r1c2 align=CENTER (1) style=Normal text='60' runs=[('60', 'Times New Roman', 12.0, False, None)]
+  r1c3 align=CENTER (1) style=Normal text='0' runs=[('0', 'Times New Roman', 12.0, False, None)]
+  r2c0 align=CENTER (1) style=Normal text='Цитата (класс 2)' runs=[('Цитата (класс 2)', 'Times New Roman', 12.0, False, None)]
+  r2c1 align=CENTER (1) style=Normal text='61' runs=[('61', 'Times New Roman', 12.0, False, None)]
+  r2c2 align=CENTER (1) style=Normal text='240' runs=[('240', 'Times New Roman', 12.0, False, None)]
+  r2c3 align=CENTER (1) style=Normal text='179' runs=[('179', 'Times New Roman', 12.0, False, None)]
+  r3c0 align=CENTER (1) style=Normal text='Обычный текст (класс 0)' runs=[('Обычный текст (класс 0)', 'Times New Roman', 12.0, False, None)]
+  r3c1 align=CENTER (1) style=Normal text='0' runs=[('0', 'Times New Roman', 12.0, False, None)]
+  r3c2 align=CENTER (1) style=Normal text='0' runs=[('0', 'Times New Roman', 12.0, False, None)]
+  r3c3 align=CENTER (1) style=Normal text='60' runs=[('60', 'Times New Roman', 12.0, False, None)]
+  tblPr: <w:tblPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:
+
+=== TOC XML ===
+--- p9 'СОДЕРЖАНИЕ'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="1"/>
+    <w:keepNext/>
+    <w:pageBreakBefore/>
+    <w:ind w:firstLine="0"/>
+    <w:jc w:val="center"/>
+  </w:pPr>
+  <w:r>
+    <w:t>СОДЕРЖАНИЕ</w:
+--- p10 'ВВЕДЕНИЕ\t3'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p11 '1 Актуальность и постановка задачи\t4'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p12 '2 Подготовка данных и групповое разделение\t5'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p13 '3 Выбор и архитектура детектора Horizon\t6'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p14 '4 Частичное дообучение Horizon\t7'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p15 '5 Дополнительные опыты и сравнение детекторов\t8'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p16 '6 Правило согласия и результаты\t9'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p17 '7 Прототип защитного шлюза\t10'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p18 'ЗАКЛЮЧЕНИЕ\t11'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+--- p19 'СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ\t12'
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+  <w:pPr>
+    <w:pStyle w:val="14"/>
+    <w:tabs>
+      <w:tab w:pos="9071" w:val="right" w:leader="dot"/>
+    </w:tabs>
+    <w:ind w:firstLine="0"/>
+  </w:pPr>
+  <w:r>
+    <w:t
+
+=== STYLE NORMAL XML ===
+<w:style xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" w:type="paragraph" w:default="1" w:styleId="a1">
+  <w:name w:val="Normal"/>
+  <w:qFormat/>
+  <w:rsid w:val="00FC693F"/>
+  <w:pPr>
+    <w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+    <w:ind w:firstLine="709"/>
+    <w:jc w:val="both"/>
+  </w:pPr>
+  <w:rPr>
+    <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+    <w:color w:val="000000"/>
+    <w:sz w:val="28"/>
+  </w:rPr>
+</w:style>
+
+
+=== STYLE HEADING1 XML ===
+<w:style xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" w:type="paragraph" w:styleId="1">
+  <w:name w:val="heading 1"/>
+  <w:basedOn w:val="a1"/>
+  <w:next w:val="a1"/>
+  <w:link w:val="10"/>
+  <w:uiPriority w:val="9"/>
+  <w:qFormat/>
+  <w:rsid w:val="00FC693F"/>
+  <w:pPr>
+    <w:keepNext/>
+    <w:keepLines/>
+    <w:pageBreakBefore/>
+    <w:spacing w:line="360" w:lineRule="auto"/>
+    <w:outlineLvl w:val="0"/>
+  </w:pPr>
+  <w:rPr>
+    <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+    <w:b/>
+    <w:bCs/>
+    <w:color w:val="000000"/>
+    <w:sz w:val="28"/>
+    <w:szCs w:val="28"/>
+  </w:rPr>
+</w:style>
+
+
+=== STYLE TOC1 XML ===
+<w:style xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" w:type="paragraph" w:styleId="14">
+  <w:name w:val="toc 1"/>
+  <w:basedOn w:val="a1"/>
+  <w:next w:val="a1"/>
+  <w:autoRedefine/>
+  <w:uiPriority w:val="39"/>
+  <w:unhideWhenUsed/>
+  <w:rsid w:val="00AF4F48"/>
+  <w:pPr>
+    <w:spacing w:after="100"/>
+  </w:pPr>
+</w:style>
+
+
+=== SETTINGS ===
+<w:settings xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:sl="http://schemas.openxmlformats.org/schemaLibrary/2006/main" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh">
+  <w:zoom w:percent="100"/>
+  <w:defaultTabStop w:val="720"/>
+  <w:characterSpacingControl w:val="doNotCompress"/>
+  <w:footnotePr>
+    <w:footnote w:id="-1"/>
+    <w:footnote w:id="0"/>
+  </w:footnotePr>
+  <w:endnotePr>
+    <w:endnote w:id="-1"/>
+    <w:endnote w:id="0"/>
+  </w:endnotePr>
+  <w:compat>
+    <w:useFELayout/>
+    <w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="14"/>
+    <w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+    <w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+    <w:compatSetting w:name="doNotFlipMirrorIndents" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+    <w:compatSetting w:name="useWord2013TrackBottomHyphenation" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+  </w:compat>
+  <w:rsids>
+    <w:rsidRoot w:val="00B47730"/>
+    <w:rsid w:val="00034616"/>
+    <w:rsid w:val="0006063C"/>
+    <w:rsid w:val="000705A4"/>
+    <w:rsid w:val="0015074B"/>
+    <w:rsid w:val="0029639D"/>
+    <w:rsid w:val="00326F90"/>
+    <w:rsid w:val="00AA1D8D"/>
+    <w:rsid w:val="00AF4F48"/>
+    <w:rsid w:val="00B0042F"/>
+    <w:rsid w:val="00B47730"/>
+    <w:rsid w:val="00CB0664"/>
+    <w:rsid w:val="00CD00E6"/>
+    <w:rsid w:val="00D4527A"/>
+    <w:rsid w:val="00EA15FB"/>
+    <w:rsid w:val="00FC693F"/>
+  </w:rsids>
+  <m:mathPr>
+    <m:mathFont m:val="Cambria Math"/>
+    <m:brkBin m:val="before"/>
+    <m:brkBinSub m:val="--"/>
+    <m:smallFrac m:val="0"/>
+    <m:dispDef/>
+    <m:lMargin m:val="0"/>
+    <m:rMargin m:val="0"/>
+    <m:defJc m:val="centerGroup"/>
+    <m:wrapIndent m:val="1440"/>
+    <m:intLim m:val="subSup"/>
+    <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+  <w:themeFontLang w:val="en-US" w:eastAsia="ja-JP"/>
+  <w:clrSchemeMapping w:bg1="light1" w:t1="dark1" w:bg2="light2" w
+
+=== CHARS ===
+yo: 0
+emdash: 0
+endash: 0
+tab: 10

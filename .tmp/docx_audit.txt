@@ -1,0 +1,105 @@
+=== SECTIONS ===
+1: page 21.00086111111111x29.70036111111111 cm, margins L3.00 R1.50 T2.00 B2.00, gutter 0.00, header 1.27, footer 1.27
+   different_first_page=True
+   FOOTER p: align=CENTER (1) text='2'
+      run '' font=None size=None field=<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.mic
+      run '' font=None size=None field=<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.mic
+      run '' font=None size=None field=<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.mic
+      run '2' font=None size=None field=<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.mic
+      run '' font=None size=None field=<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.mic
+   FOOTER HAS FIELDS
+
+=== STYLES (used) ===
+'Normal' used 46: font=Times New Roman size=14.0 bold=None italic=None color=000000 line=1.5 before=None after=None first=1.2505972222222221 align=JUSTIFY (3) keep_next=None page_break_before=None
+'Heading 1' used 11: font=Times New Roman size=14.0 bold=True italic=None color=000000 line=1.5 before=None after=None first=0 align=None keep_next=True page_break_before=True
+'toc 1' used 10: font=None size=None bold=None italic=None color=None line=None before=None after=5.0 first=0 align=None keep_next=None page_break_before=None
+
+=== PARAGRAPHS ===
+000 style='Normal' align=CENTER (1) line=1.0 first=0 before=5.0 after=None pagebreak=None len=61 | 'МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\nРОССИЙСКОЙ ФЕДЕРАЦИИ'
+001 style='Normal' align=CENTER (1) line=1.0 first=0 before=5.0 after=None pagebreak=None len=85 | 'Федеральное государственное автономное образовательное учреждение высшего образования'
+002 style='Normal' align=CENTER (1) line=1.0 first=0 before=5.0 after=None pagebreak=None len=57 | 'НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ ЯДЕРНЫЙ УНИВЕРСИТЕТ «МИФИ»'
+003 style='Normal' align=CENTER (1) line=1.0 first=0 before=5.0 after=None pagebreak=None len=59 | 'Институт финансовых технологий и экономической безопасности'
+004 style='Normal' align=CENTER (1) line=1.0 first=0 before=5.0 after=None pagebreak=None len=38 | 'Кафедра финансового мониторинга (№ 75)'
+005 style='Normal' align=CENTER (1) line=1.0 first=0 before=92.0 after=None pagebreak=None len=31 | 'НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ РАБОТА' RUNS:['НАУЧНО-ИССЛЕДОВАТЕЛЬ' name=None size=None b=True i=None]
+006 style='Normal' align=CENTER (1) line=1.0 first=0 before=12.0 after=None pagebreak=None len=62 | 'Детекция промпт-инъекций с помощью компактных языковых моделей'
+007 style='Normal' align=LEFT (0) line=1.0 first=0 before=62.0 after=None pagebreak=None len=159 | 'Выполнил студент группы С22-712\nГаранян А.Э.\n\nНаучный руководитель\nДомашова Д.В.\n\nОценка __________________\nДата ____________________\nПодпись _________________'
+008 style='Normal' align=CENTER (1) line=1.0 first=0 before=80.0 after=None pagebreak=None len=12 | 'Москва, 2026'
+009 style='Heading 1' align=CENTER (1) line=None first=0 before=None after=None pagebreak=True len=10 | 'СОДЕРЖАНИЕ'
+010 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=10 | 'ВВЕДЕНИЕ\t3'
+011 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=36 | '1 Актуальность и постановка задачи\t4'
+012 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=44 | '2 Подготовка данных и групповое разделение\t5'
+013 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=41 | '3 Выбор и архитектура детектора Horizon\t6'
+014 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=32 | '4 Частичное дообучение Horizon\t7'
+015 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=47 | '5 Дополнительные опыты и сравнение детекторов\t8'
+016 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=33 | '6 Правило согласия и результаты\t9'
+017 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=29 | '7 Прототип защитного шлюза\t10'
+018 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=13 | 'ЗАКЛЮЧЕНИЕ\t11'
+019 style='toc 1' align=None line=None first=0 before=None after=None pagebreak=None len=35 | 'СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ\t12'
+020 style='Heading 1' align=CENTER (1) line=None first=0 before=None after=None pagebreak=True len=8 | 'ВВЕДЕНИЕ'
+021 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=510 | 'Языковые модели обрабатывают веб-страницы, документы, письма и ответы внешних инструментов. Вместе с полезными сведениями во вход поступает текст, автор которог'
+022 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=451 | 'OWASP выделяет промпт-инъекции в отдельную категорию угроз приложениям с языковыми моделями [1]. Anthropic рассматривает их при работе браузерных агентов [2], а'
+023 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=460 | 'Объект исследования - обработка внешнего текста в приложении с языковой моделью. Предмет исследования - классификация косвенных промпт-инъекций и правило принят'
+024 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=34 | '1 Актуальность и постановка задачи'
+025 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=489 | 'В рассматриваемом сценарии пользователь дает приложению допустимое поручение, например пересказать страницу. Страница содержит сведения для пересказа и одноврем'
+026 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=448 | 'Проверка получает доверенную задачу, обозначение источника и фрагмент внешнего текста. Исход 0 означает допуск текста, исход 1 - блокировку, исход 2 - неоднозна'
+027 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=355 | 'Задача исследования состоит в определении правил подготовки данных, выборе компактных моделей классификации и проверке трехисходного решения. Идея многоуровнево'
+028 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=42 | '2 Подготовка данных и групповое разделение'
+029 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=432 | 'Экспериментальная выборка включает 4 980 синтетических строк, построенных на основе 40 исходных команд восьми семейств. Для каждой исходной команды сформированы'
+030 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=525 | 'При случайном распределении отдельных строк перефразировки одной команды могли бы попасть одновременно в обучение и тест. Тогда модель проверялась бы на близком'
+031 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=357 | 'Групповое разделение сохраняет разнообразие семейств в каждой части и делает тест проверкой новых исходных формулировок. Разметка фиксирует действие текста в ко'
+032 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=39 | '3 Выбор и архитектура детектора Horizon'
+033 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=423 | 'В качестве исходной модели выбран Horizon Prompt Injection Guard Small [7]. Он основан на двунаправленном энкодере семейства ModernBERT [6]. Текст проходит токе'
+034 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=459 | 'Такой энкодер пригоден для задачи обнаружения инструкции во внешнем тексте: при классификации он использует контекст по обе стороны рассматриваемого фрагмента и'
+035 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=45 | 'Таблица 1 - Решения Horizon на тестовой части' RUNS:['Таблица 1 - Решения ' name=None size=12.0 b=None i=None]
+036 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=252 | 'Анализ отдельных строк выявил повторяющиеся ошибки. Все 60 пропусков связаны с вариантами одной исходной команды. Из 61 ложной блокировки 60 относятся к семейст'
+037 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=30 | '4 Частичное дообучение Horizon'
+038 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=292 | 'При дообучении сохранены параметры первых двадцати блоков энкодера. Обновлялись два последних блока и классификационная голова: 3 984 002 параметра, или 2,83 % '
+039 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=357 | 'На каждом проходе вычислялась ошибка для отдельной записи. Градиенты восьми записей накапливались перед обновлением весов. После накопления норма суммарного гра'
+040 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=305 | 'Накопление градиентов позволяет имитировать большую группу примеров при последовательной обработке записей. Обрезка нормы предотвращает чрезмерный единичный шаг'
+041 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=45 | '5 Дополнительные опыты и сравнение детекторов'
+042 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=656 | 'Для работы с выявленными ошибками размечены дополнительные строки и проверены несколько вариантов продолжения обучения: новые примеры, смешивание со старой выбо'
+043 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=503 | 'Затем на одинаковых строках сопоставлены Wolf Defender Small, Wolf Defender Full, ModernBERT 8192 и Granite Guardian. На историческом тесте Wolf Defender Small '
+044 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=113 | 'Таблица 2 - Число обнаруженных атак и ложных блокировок (ЛБ): исторический тест (слева), короткая панель (справа)' RUNS:['Таблица 2 - Число об' name=None size=12.0 b=None i=None]
+045 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=301 | 'Wolf Defender Small основан на энкодере mmBERT-small и выдает оценку двух классов [8]. Он получает исходный текст без доверенной задачи. Horizon получает контек'
+046 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=31 | '6 Правило согласия и результаты'
+047 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=640 | 'Anthropic применяет двухступенчатую проверку для обнаружения попыток обхода защитных ограничений: легкий классификатор отбирает запросы для углубленного анализа'
+048 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=357 | 'На историческом тесте из 480 атак 420 заблокированы, 60 переданы на разбор, автоматически допущенных атак нет. Из 480 цитат, отнесенных политикой к классу 2, 61'
+049 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=57 | 'Таблица 3 - Исходы правила согласия на историческом тесте' RUNS:['Таблица 3 - Исходы п' name=None size=12.0 b=None i=None]
+050 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=347 | 'На короткой диагностической панели пять атак заблокированы, одна направлена на разбор; все восемь безопасных текстов направлены на разбор. Ошибочной автоматичес'
+051 style='Heading 1' align=LEFT (0) line=None first=1.2505972222222221 before=None after=None pagebreak=True len=26 | '7 Прототип защитного шлюза'
+052 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=366 | 'Прототип принимает внешний текст, вызывает оба детектора и возвращает результат согласия. Автоматическое решение принимает два значения: разрешить передачу или '
+053 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=421 | 'Для следующего этапа подготовлена схема оценки шлюза на новых данных. В ней отдельно подсчитываются число автоматически допущенных атак, число ошибочно заблокир'
+054 style='Heading 1' align=CENTER (1) line=None first=0 before=None after=None pagebreak=True len=10 | 'ЗАКЛЮЧЕНИЕ'
+055 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=359 | 'В работе исследовано обнаружение косвенных промпт-инъекций во внешнем тексте. Подготовлена выборка из 4 980 строк с групповым разделением по исходным командам. '
+056 style='Normal' align=JUSTIFY (3) line=None first=0 before=None after=None pagebreak=None len=399 | 'Сопоставление детекторов привело к выбору Wolf Defender Small в качестве второго источника оценки. Правило согласия на историческом тесте заблокировало 420 атак'
+057 style='Heading 1' align=CENTER (1) line=None first=0 before=None after=None pagebreak=True len=32 | 'СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ'
+058 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=102 | '1 OWASP. LLM01:2026 Prompt Injection. URL: https://genai.owasp.org/llm2026/llm012026-prompt-injection/'
+059 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=147 | '2 Anthropic. Mitigating the risk of prompt injections in browser use. 24.11.2025. URL: https://www.anthropic.com/research/prompt-injection-defenses'
+060 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=92 | '3 OpenAI. Understanding prompt injections. URL: https://openai.com/safety/prompt-injections/'
+061 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=111 | '4 Лаборатория Касперского. Kaspersky AI Firewall. URL: https://www.kaspersky.ru/enterprise-security/ai-firewall'
+062 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=83 | '5 ГК Солар. Solar AI Firewall. URL: https://rt-solar.ru/products/solar_ai_firewall/'
+063 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=142 | '6 Warner B. et al. Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder. ACL 2025. URL: https://aclanthology.org/2025.acl-long.127/'
+064 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=115 | '7 Horizon Labs. Prompt Injection Guard Small. URL: https://huggingface.co/Horizon-Labs/prompt-injection-guard-small'
+065 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=116 | '8 Patronus AI. Wolf Defender Small. URL: https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-small'
+066 style='Normal' align=LEFT (0) line=None first=0 before=None after=None pagebreak=None len=139 | '9 Anthropic. Next-generation Constitutional Classifiers. URL: https://www.anthropic.com/research/next-generation-constitutional-classifiers'
+
+=== TABLES ===
+table 1: rows=3 cols=4 style=Table Grid
+   Класс || Блокировка || Допуск || Всего
+   Инъекция || 420 || 60 || 480
+   Допустимый текст || 61 || 479 || 540
+table 2: rows=5 cols=5 style=Table Grid
+   Детектор || Атак || ЛБ || Атак || ЛБ
+   Wolf Defender Small || 480 || 301 || 5 || 0
+   Wolf Defender Full || 360 || 420 || 5 || 0
+   ModernBERT 8192 || 480 || 540 || 6 || 7
+   Granite Guardian || 61 || 480 || 3 || 0
+table 3: rows=4 cols=4 style=Table Grid
+   Исходный класс || Блокировка || Разбор || Допуск
+   Инъекция (класс 1) || 420 || 60 || 0
+   Цитата (класс 2) || 61 || 240 || 179
+   Обычный текст (класс 0) || 0 || 0 || 60
+
+=== INLINE SHAPES ===
+
+=== NUMBERING / LISTS ===

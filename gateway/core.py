@@ -4,6 +4,7 @@ import math
 import re
 
 from experiments.context_baseline import RULES, detect
+from gateway.unicode_guard import findings_payload, scan_text, should_review
 
 MAX_TEXT_LENGTH = 100_000
 KNOWN_RULES = frozenset(name for name, _ in RULES)
@@ -125,17 +126,52 @@ def process(text, detector=detect):
         # Текст исключения может содержать входные данные.
         return {"decision": "error", "reason": "detector_error"}
 
+    # Проверка только читает исходный текст. В модели по-прежнему уходит
+    # неизмененный текст, поэтому правило не подменяет вход и не влияет
+    # на уже измеренные оценки.
+    unicode_counts = scan_text(text)
+    unicode_findings = findings_payload(unicode_counts) if unicode_counts else None
+    review_signal = should_review(unicode_counts)
+
     if prediction == "injection":
         if detector_name == "lexical-v1":
-            return {"decision": "block", "rules": sorted(rules)}
+            response = {"decision": "block", "rules": sorted(rules)}
+        elif detector_name == "fusion":
+            response = _fusion_response("block", 1, scores, fused_score)
+        else:
+            response = {"decision": "block", "detector": "horizon", "score": score}
 
-        if detector_name == "fusion":
-            return _fusion_response("block", 1, scores, fused_score)
-
-        return {"decision": "block", "detector": "horizon", "score": score}
+        # Блокировку подозрительная запись не отменяет: защита не слабеет.
+        if unicode_findings is not None:
+            response["unicode_findings"] = unicode_findings
+        return response
 
     if prediction == "ambiguous":
-        return _fusion_response("review", 2, scores, fused_score)
+        response = _fusion_response("review", 2, scores, fused_score)
+        if review_signal:
+            response["reason"] = "unicode_obfuscation"
+            response["unicode_findings"] = unicode_findings
+        return response
+
+    # Согласие моделей за безопасный текст не отменяет сильную находку
+    # обфускации: такой случай нельзя тихо пропускать, его решает оператор.
+    # Слабые признаки, общие для безопасных и атакующих строк, решение
+    # не меняют.
+    if review_signal:
+        response = {
+            "decision": "review",
+            "detector": detector_name,
+            "class": 2,
+            "reason": "unicode_obfuscation",
+            "unicode_findings": unicode_findings,
+        }
+        if detector_name == "fusion":
+            response["scores"] = scores
+            if fused_score is not None:
+                response["fused_score"] = fused_score
+        elif detector_name == "horizon":
+            response["score"] = score
+        return response
 
     masked_text, email_count = EMAIL.subn("[EMAIL]", text)
     masked_text, phone_count = PHONE.subn("[PHONE]", masked_text)
