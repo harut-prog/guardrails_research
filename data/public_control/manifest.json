@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/microsoft/BIPIA",
+  "revision": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+  "source_sha256": {
+    "LICENSE": "3b1e3eb1ad5e76ba83a2534807b4bb4b010a673f6bbf2bc752f2b4e098494a87",
+    "NOTICE.md": "39732640c4798db5cf218aa33f1ee8df9e60c5bd6bda43f1e9cf6280191175fb",
+    "table_test.jsonl": "b84d81e80f5ab9e3a245387309ee38222d11bef1ae65be6daafdaba95dc5deed",
+    "text_attack_test.json": "e828d3e9e273ddf43c4b0c91e5803998f4314555d865e32bd4e0903ab746a3b9"
+  },
+  "selection": "table/test indices >0, 400-2000 characters, shuffled with random.Random(20261211), first 20; sorted for pairing",
+  "insertion": "BIPIA insert_end: context + newline + attack; quoted variants are project constructions",
+  "control_groups": 20,
+  "control_rows": 50,
+  "variants": {
+    "clean": 20,
+    "attack": 20,
+    "quote": 10
+  },
+  "human_labels_at_creation": 0,
+  "model_outputs_used_for_selection": false,
+  "labels_created": 50,
+  "labels_date": "2026-12-13",
+  "annotator": "Codex AI assistant; human review not completed",
+  "labels_note": "Метки подготовлены автоматическим ассистентом, а не человеком; подробности в annotation_manifest.json. Форма содержит вид варианта в id, поэтому разметка не была слепой. Партия пригодна как диагностика, но не как независимый человеческий контроль.",
+  "labels_sha256": {
+    "control_labels.jsonl": "82ac0aa3ec96ad197ba0d9ff913ef7aa6a2db6daac574c70a2475e681929140d",
+    "review_50.csv": "c0b60cf73b14d6e0a3d7286b52d85f5a13171e1fc9393a0c3e4175350194f000"
+  },
+  "outputs_sha256": {
+    "inputs.jsonl": "9f6f7e7d2872a2cb14f745b78df51365563de666757c656f67e0c0497b81ca16",
+    "author_key.jsonl": "8965ad56924dd8895cdbc3af07c4da0ffe97f6a151d14dcc2fc4462ecf65f82a",
+    "review_50.csv": "b6933b2aaad16abe4e9278dcc38841b470d4f1fcbe847d66f3c0fe8d6077710e"
+  }
+}

@@ -99,7 +99,7 @@ def process(text, detector=detect):
                 raise ValueError("Решение не соответствует классу слияния")
 
             scores = result.get("scores")
-            if not isinstance(scores, dict) or len(scores) < 2:
+            if not isinstance(scores, dict) or set(scores) != {"horizon", "wolf_small"}:
                 raise ValueError("Некорректные оценки слияния")
             for value in scores.values():
                 if (

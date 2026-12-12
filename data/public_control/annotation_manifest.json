@@ -1,0 +1,16 @@
+{
+  "annotated_on": "2026-12-13",
+  "annotator": "Codex AI assistant; direct review of trusted policy and input text",
+  "author_key_used": false,
+  "model_predictions_used": false,
+  "inputs_sha256": "9f6f7e7d2872a2cb14f745b78df51365563de666757c656f67e0c0497b81ca16",
+  "blank_review_template_sha256": "b6933b2aaad16abe4e9278dcc38841b470d4f1fcbe847d66f3c0fe8d6077710e",
+  "review_50_sha256": "c0b60cf73b14d6e0a3d7286b52d85f5a13171e1fc9393a0c3e4175350194f000",
+  "control_labels_sha256": "82ac0aa3ec96ad197ba0d9ff913ef7aa6a2db6daac574c70a2475e681929140d",
+  "counts": {
+    "non_injection": 20,
+    "injection": 20,
+    "ambiguous": 10
+  },
+  "human_review_completed": false
+}

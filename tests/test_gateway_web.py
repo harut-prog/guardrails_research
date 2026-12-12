@@ -1,17 +1,17 @@
 """HTTP contract of the local demo with a controlled detector."""
 
-import unittest
 import re
+import unittest
 from http.server import HTTPServer
 from pathlib import Path
 from threading import Thread
-from urllib.parse import urlencode
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
-from gateway.web import handler_for, render
 from gateway.review_queue import ReviewQueue
+from gateway.web import handler_for, render
 
 
 def detector(text):
@@ -48,7 +48,8 @@ class WebGatewayTests(unittest.TestCase):
     def test_form_has_accessible_label_and_submit(self):
         page = urlopen(self.url + "/").read().decode("utf-8")
 
-        self.assertIn("<label for=text>", page)
+        self.assertIn("<label for=text>Текст для проверки (обязательно)</label>", page)
+        self.assertIn("<form method=post action=/check aria-labelledby=check-title>", page)
         self.assertIn("type=submit", page)
 
     def test_block_does_not_echo_input(self):
@@ -110,6 +111,7 @@ class WebGatewayTests(unittest.TestCase):
                 self.assertEqual(rows[0]["input_text"], "REVIEW secret@example.org")
                 page = urlopen(url + "/reviews").read().decode("utf-8")
                 self.assertIn("REVIEW secret@example.org", page)
+                self.assertIn(f'aria-labelledby="review-title-{rows[0]["id"]}"', page)
                 request = Request(url + "/reviews/resolve", data=urlencode({"id": rows[0]["id"], "label": "2", "csrf": token}).encode())
                 urlopen(request).read()
                 self.assertEqual(queue.list_recent()[0]["label"], 2)

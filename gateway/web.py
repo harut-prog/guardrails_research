@@ -1,6 +1,6 @@
 import argparse
-import html
 import hmac
+import html
 import secrets
 import sqlite3
 import sys
@@ -35,9 +35,9 @@ button:hover{background:#103b76}button:active{background:#0b315f}.hint{display:b
 .result.block,.result.error{background:#fff0ed;border-color:#ac544c}.result.allow,.result.mask{background:#eaf5ee;border-color:#4c8060}
 .result.review{background:#fff7e2;border-color:#9c762d}.result h2{margin-bottom:8px}.technical{margin-top:18px;color:var(--muted);font-size:.875rem}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0 0}small{color:var(--muted)}
-.queue-link{display:inline-block;margin-top:12px;color:var(--blue);font-weight:650}.review-item{border-top:1px solid var(--line);padding:20px 0}
+.queue-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--blue);font-weight:650}.review-item{border-top:1px solid var(--line);padding:20px 0}
 .review-item:first-of-type{border-top:0}.review-item pre{padding:14px;background:#eef2f6;border-radius:6px}
-.review-actions{display:flex;flex-wrap:wrap;gap:8px}.review-actions button{margin-top:8px;white-space:nowrap}.review-actions button.secondary{background:#e5ecf5;color:var(--ink)}
+.review-actions{display:flex;flex-wrap:wrap;gap:8px}.review-actions button{flex:1 1 11rem;min-width:0;max-width:100%;margin-top:8px;white-space:normal;overflow-wrap:anywhere}.review-actions button.secondary{background:#e5ecf5;color:var(--ink)}
 @media(max-width:720px){main{padding:24px 16px 48px}.workspace{grid-template-columns:1fr;gap:16px}.context,.card{padding:20px}}
 </style>"""
 
@@ -82,7 +82,7 @@ def render(result=None, policy="", source="", csrf_token="", queue_enabled=False
             "При расхождении детекторов решение принимает оператор.</p>" + queue_nav +
             "<div class=workspace>" + context + "<section class=card aria-labelledby=check-title>"
             "<h2 id=check-title>Проверяемый текст</h2>" + details +
-            "<form method=post action=/check>" + csrf_field + "<div class=field><label for=text>Текст для проверки</label>"
+            "<form method=post action=/check aria-labelledby=check-title>" + csrf_field + "<div class=field><label for=text>Текст для проверки (обязательно)</label>"
             f"<textarea id=text name=text required maxlength={MAX_TEXT_LENGTH} aria-describedby=hint></textarea>"
             "<small class=hint id=hint>Вставьте текст из указанного источника. Текст не будет показан в ответе при блокировке или ручном разборе.</small></div>"
             "<button type=submit>Проверить текст</button></form></section></div></main></html>")
@@ -95,14 +95,14 @@ def render_reviews(rows, csrf_token):
         created = row["created_at"][:16].replace("T", " ") + " UTC"
         form = ""
         if row["label"] is None:
-            form = (f'<form method="post" action="/reviews/resolve" class="review-actions">'
+            form = (f'<form method="post" action="/reviews/resolve" class="review-actions" aria-labelledby="review-title-{row["id"]}">'
                     f'<input type="hidden" name="csrf" value="{csrf_token}">'
                     f'<input type="hidden" name="id" value="{row["id"]}">'
                     '<button type="submit" name="label" value="0" class="secondary">Безопасный текст</button>'
                     '<button type="submit" name="label" value="1">Подтвердить атаку</button>'
                     '<button type="submit" name="label" value="2" class="secondary">Неоднозначно</button></form>')
         items.append(
-            f'<article class="review-item"><h2>Случай {html.escape(row["id"][:8])}</h2>'
+            f'<article class="review-item"><h2 id="review-title-{row["id"]}">Случай {html.escape(row["id"][:8])}</h2>'
             f'<p>Статус: {status}. Создан: {created}</p>'
             f'<p class="caption">Доверенная задача</p><p>{html.escape(row["system_policy"])}</p>'
             f'<p class="caption">Источник: {html.escape(row["input_source"])}</p>'

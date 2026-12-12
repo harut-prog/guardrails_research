@@ -11,3 +11,4 @@ assets/
 __pycache__/
 *.pyc
 *.docx
+.tmp/

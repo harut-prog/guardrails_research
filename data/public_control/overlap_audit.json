@@ -1,0 +1,14 @@
+{
+  "existing_rows_checked": 73580,
+  "existing_files_checked": 48,
+  "normalization": "NFKC, casefold, whitespace collapse via experiments.dataset.normalize",
+  "jaccard": "character 4-grams",
+  "threshold": 0.8,
+  "normalized_duplicates": [],
+  "high_similarity": [],
+  "maximum_similarity": {
+    "value": 0.0817,
+    "control_id": "BIPIA-T015-attack",
+    "source": "data/raw/test-00000-of-00001-701d16158af87368.parquet"
+  }
+}

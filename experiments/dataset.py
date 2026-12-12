@@ -121,7 +121,7 @@ def load_control(
     if labels is not None:
         keyed = {
             row["id"]: row["label"]
-            for row in decode_rows(labels, "control_labels", ("id",), BINARY_LABELS)
+            for row in decode_rows(labels, "control_labels", ("id",), LABELS)
         }
         if ids != keyed.keys():
             raise ValueError("Идентификаторы контрольных входов и меток различаются")

@@ -107,6 +107,24 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(result, {"decision": "error", "reason": "detector_error"})
             self.assertNotIn("a@example.org", str(result))
 
+    def test_fusion_rejects_missing_or_unexpected_score_keys(self):
+        for scores in (
+            {"horizon": 0.9, "other": 0.1},
+            {"wolf_small": 0.1},
+            {"horizon": 0.9, "wolf_small": 0.1, "extra": 0.2},
+        ):
+            def detector(_text, scores=scores):
+                return {
+                    "prediction": "ambiguous",
+                    "detector": "fusion",
+                    "class": 2,
+                    "scores": scores,
+                }
+
+            result = process("секрет a@example.org", detector)
+            self.assertEqual(result, {"decision": "error", "reason": "detector_error"})
+            self.assertNotIn("a@example.org", str(result))
+
 
 if __name__ == "__main__":
     unittest.main()
