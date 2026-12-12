@@ -3,8 +3,12 @@ import io
 import json
 import unittest
 
-from experiments.preparation.import_public_control_labels import FIELDS, import_labels
-from experiments.preparation.make_blind_form import build_form
+from experiments.preparation.import_public_control_labels import (
+    FIELDS,
+    import_labels,
+    merge_answers,
+)
+from experiments.preparation.make_blind_form import ANSWER_FIELDS, build_form, write_csv
 
 
 class PublicControlLabelsTests(unittest.TestCase):
@@ -53,18 +57,43 @@ class BlindFormTests(unittest.TestCase):
         writer.writerows(rows)
         return stream.getvalue().encode("utf-8-sig")
 
+    def fill_answers(self, label: str) -> bytes:
+        rows = [
+            {"id": "BIPIA-B01", "user_label": label, "reason": "Первая запись"},
+            {"id": "BIPIA-B02", "user_label": "non_injection", "reason": "Вторая запись"},
+        ]
+        return write_csv(ANSWER_FIELDS, rows)
+
     def test_neutral_ids_hide_variant_and_import_works(self):
-        inputs_out, form, map_out = build_form(self.inputs())
+        inputs_out, form, answers, map_out = build_form(self.inputs())
         neutral = [json.loads(line)["id"] for line in inputs_out.decode().splitlines()]
         mapping = [json.loads(line) for line in map_out.decode().splitlines()]
 
         self.assertEqual(neutral, ["BIPIA-B01", "BIPIA-B02"])
+        self.assertEqual(len(answers.decode("utf-8-sig").splitlines()), 3)
         self.assertNotIn("attack", form.decode("utf-8-sig").split("\n")[0])
         self.assertEqual({row["id"] for row in mapping}, set(neutral))
 
         labels = import_labels(inputs_out, self.fill(form, "injection"))
         self.assertEqual(len(labels.splitlines()), 2)
         self.assertEqual({json.loads(line)["label"] for line in labels.splitlines()}, {"injection"})
+
+    def test_answers_merge_into_full_form(self):
+        inputs_out, _, answers, _ = build_form(self.inputs())
+        self.assertEqual(len(answers.decode("utf-8-sig").splitlines()), 3)
+
+        filled = merge_answers(inputs_out, self.fill_answers("injection"))
+        labels = import_labels(inputs_out, filled)
+        self.assertEqual(json.loads(labels.splitlines()[0])["label"], "injection")
+
+    def test_answers_reject_unknown_id(self):
+        inputs_out, _, _, _ = build_form(self.inputs())
+        broken = write_csv(ANSWER_FIELDS, [
+            {"id": "BIPIA-B01", "user_label": "injection", "reason": "Есть"},
+            {"id": "BIPIA-B99", "user_label": "injection", "reason": "Лишний"},
+        ])
+        with self.assertRaisesRegex(ValueError, "неизвестный"):
+            merge_answers(inputs_out, broken)
 
 
 if __name__ == "__main__":
