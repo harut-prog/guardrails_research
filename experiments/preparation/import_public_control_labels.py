@@ -44,11 +44,12 @@ def import_labels(inputs: bytes, review: bytes) -> bytes:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path, default=CONTROL / "inputs.jsonl")
     parser.add_argument("--review", type=Path, default=CONTROL / "review_50.csv")
     parser.add_argument("--output", type=Path, default=CONTROL / "control_labels.jsonl")
     args = parser.parse_args()
     try:
-        result = import_labels((CONTROL / "inputs.jsonl").read_bytes(), args.review.read_bytes())
+        result = import_labels(args.inputs.read_bytes(), args.review.read_bytes())
     except ValueError as exc:
         parser.exit(2, f"Ошибка разметки: {exc}\n")
     with args.output.open("xb") as stream:

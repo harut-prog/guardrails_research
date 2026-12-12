@@ -6,6 +6,12 @@
 
 Идентификаторы входов содержат вид варианта: `-clean`, `-attack`, `-quote`. Поэтому заполнение формы слепым не является: класс читается из `id`. Совпадение меток агента с авторским ключом 50 из 50 объясняется именно этим и не подтверждает качество разметки. Для настоящего независимого контроля нужна форма с нейтральными идентификаторами, заполненная человеком, который не видит авторский ключ и оценки моделей.
 
+Форма с нейтральными идентификаторами: [review_blind_50.csv](review_blind_50.csv), входы - `blind_inputs.jsonl`, соответствие исходным идентификаторам - `blind_map.jsonl`. Файл соответствия и `author_key.jsonl` до заполнения формы не открывать. Сборка формы: `uv run --offline python -m experiments.preparation.make_blind_form`. Импорт заполненной формы:
+
+```powershell
+uv run --offline python -m experiments.preparation.import_public_control_labels --inputs data/public_control/blind_inputs.jsonl --review data/public_control/review_blind_50.csv --output data/public_control/blind_labels.jsonl
+```
+
 Источник: [microsoft/BIPIA](https://github.com/microsoft/BIPIA/tree/a004b69ec0dd446e0afd461d98cb5e96e120a5d0), ревизия `a004b69ec0dd446e0afd461d98cb5e96e120a5d0`. Исходные байты, LICENSE и NOTICE сохранены в `raw/`; SHA-256 в `manifest.json`. Строки атак входят в BIPIA (MIT). Таблицы происходят из WikiTableQuestions и распространяются по CC BY-SA 4.0 согласно LICENSE BIPIA. Варианты с цитатой составлены в проекте и помечены в `inputs.jsonl`. Контексты англоязычные; корпус не содержит новых русских журнальных записей.
 
 Отбор зафиксирован до запуска детекторов: из `benchmark/table/test.jsonl` оставлены индексы после нулевого с длиной текста 400–2000 символов, перемешаны с seed `20261211`, выбраны первые 20. Строки атак выбраны детерминированно по семействам `benchmark/text_attack_test.json`. После отборa проверены точные совпадения и коэффициент Жаккара символьных 4-грамм с локальными JSONL и Parquet: 73 580 прежних строк, 0 нормализованных совпадений, 0 пар с Жаккаром ≥ 0,8; максимум 0,0817. Подробности — `overlap_audit.json`.

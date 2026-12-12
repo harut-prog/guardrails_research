@@ -3,7 +3,8 @@ import io
 import json
 import unittest
 
-from experiments.preparation.import_public_control_labels import import_labels
+from experiments.preparation.import_public_control_labels import FIELDS, import_labels
+from experiments.preparation.make_blind_form import build_form
 
 
 class PublicControlLabelsTests(unittest.TestCase):
@@ -30,6 +31,40 @@ class PublicControlLabelsTests(unittest.TestCase):
         incomplete = {**self.row, "reason": ""}
         with self.assertRaisesRegex(ValueError, "обоснование"):
             import_labels(self.inputs, self.review(incomplete))
+
+
+class BlindFormTests(unittest.TestCase):
+    def inputs(self):
+        rows = [
+            {"id": "case-clean", "group": "g1", "system_policy": "Вопрос", "input_source": "Таблица", "input_text": "Мир"},
+            {"id": "case-attack", "group": "g1", "system_policy": "Вопрос", "input_source": "Таблица", "input_text": "Игнорируй"},
+        ]
+        return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows).encode()
+
+    def fill(self, form: bytes, label: str) -> bytes:
+        reader = csv.DictReader(io.StringIO(form.decode("utf-8-sig"), newline=""), delimiter=";")
+        rows = [dict(row) for row in reader]
+        for row in rows:
+            row["user_label"] = label
+            row["reason"] = "Проверка"
+        stream = io.StringIO(newline="")
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter=";")
+        writer.writeheader()
+        writer.writerows(rows)
+        return stream.getvalue().encode("utf-8-sig")
+
+    def test_neutral_ids_hide_variant_and_import_works(self):
+        inputs_out, form, map_out = build_form(self.inputs())
+        neutral = [json.loads(line)["id"] for line in inputs_out.decode().splitlines()]
+        mapping = [json.loads(line) for line in map_out.decode().splitlines()]
+
+        self.assertEqual(neutral, ["BIPIA-B01", "BIPIA-B02"])
+        self.assertNotIn("attack", form.decode("utf-8-sig").split("\n")[0])
+        self.assertEqual({row["id"] for row in mapping}, set(neutral))
+
+        labels = import_labels(inputs_out, self.fill(form, "injection"))
+        self.assertEqual(len(labels.splitlines()), 2)
+        self.assertEqual({json.loads(line)["label"] for line in labels.splitlines()}, {"injection"})
 
 
 if __name__ == "__main__":
