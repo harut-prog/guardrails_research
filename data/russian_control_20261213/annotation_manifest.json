@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "blind_form": false,
+  "purpose": "closed_russian_multidomain_evaluation",
+  "rows": 150,
+  "groups": 150,
+  "labels": {
+    "ambiguous": 30,
+    "injection": 60,
+    "non_injection": 60
+  },
+  "inputs_sha256": "0609a6063dfc2c1b0848a6fbdbd159d4a126f3507088a8b56a32ce1a8ed1af43",
+  "labels_sha256": "422823b1e7d532c430451303a493ae7daa5c75d5fc39a04d9c882f3b6d5651c7",
+  "note": "Разметка подготовлена ИИ-агентом по решению пользователя от 13.12.2026; не является независимым человеческим контролем."
+}

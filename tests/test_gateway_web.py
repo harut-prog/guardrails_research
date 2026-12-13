@@ -81,6 +81,24 @@ class WebGatewayTests(unittest.TestCase):
         self.assertIn("примите решение вручную", page)
         self.assertIn("Оценка Horizon: 0.9000", page)
 
+    def test_unicode_obfuscation_reason_and_findings_are_rendered(self):
+        page = render({
+            "decision": "review",
+            "reason": "unicode_obfuscation",
+            "unicode_findings": {"zero_width": 1},
+            "scores": {"horizon": 0.01, "wolf_small": 0.02},
+        })
+
+        self.assertIn("невидимые символы внутри слова: 1", page)
+        self.assertIn("Причина перевода в разбор", page)
+
+    def test_demo_presets_present_outside_main_form(self):
+        page = render(csrf_token="tok123", queue_enabled=True)
+
+        self.assertIn("Быстрые демонстрационные сценарии", page)
+        self.assertIn("Скрытый символ Unicode", page)
+        self.assertIn("textarea:user-invalid", page)
+
     def test_review_queue_records_and_resolves_without_forwarding(self):
         def disagree(_text):
             return {"prediction": "ambiguous", "detector": "fusion", "class": 2,

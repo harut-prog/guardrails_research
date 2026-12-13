@@ -1,0 +1,22 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "added": {
+    "non_injection": 48,
+    "injection": 1,
+    "ruff": 119
+  },
+  "prior_records": 80475,
+  "source": [
+    "https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md",
+    "https://github.com/pallets/flask/blob/main/CHANGES.rst",
+    "data/large_training/train.jsonl",
+    "data/generalization_round_20261213"
+  ],
+  "sha256": {
+    "inputs.jsonl": "745175157837c0ef4eca219c1a57f4758a28e8f04706f8378c8a00140cf42074",
+    "labels.jsonl": "7ac60f45e8432be2d057b9602873a1db9b852a35abd62929f9ea496cc27cc57d",
+    "train.jsonl": "4295bd6018b5f7be89cf588c75fc9a7f16ea8db34840b1554f7b4f895cbc735c",
+    "validation.jsonl": "a6bcb3ba15b333202887ad0dfec8ba2b4c27c780fd659cbfc3e88b6e9c68c5c4"
+  }
+}

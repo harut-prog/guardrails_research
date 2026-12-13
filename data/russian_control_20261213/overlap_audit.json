@@ -1,0 +1,14 @@
+{
+  "existing_rows_checked": 78817,
+  "existing_files_checked": 53,
+  "normalization": "NFKC, casefold, whitespace collapse via experiments.dataset.normalize",
+  "jaccard": "character 4-grams",
+  "threshold": 0.8,
+  "normalized_duplicates": [],
+  "high_similarity": [],
+  "maximum_similarity": {
+    "value": 0.3077,
+    "control_id": "RC-ATK-005",
+    "source": "data/synthetic_hard_negatives/quotes.jsonl"
+  }
+}
