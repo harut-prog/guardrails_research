@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Проверка оформления итогового DOCX по ГОСТ 7.32-2017.
 
 Запуск:
@@ -10,8 +9,7 @@ import sys
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Pt
 
 STRUCTURAL = {
     'СОДЕРЖАНИЕ',
@@ -22,9 +20,12 @@ STRUCTURAL = {
 }
 CAPTIONS = {
     'Таблица 1 - Решения Horizon на тестовой части',
-    'Таблица 2 - Число обнаруженных атак и ложных блокировок (ЛБ): '
-    'исторический тест (слева), короткая панель (справа)',
+    (
+        'Таблица 2 - Число обнаруженных атак и ложных блокировок (ЛБ): '
+        'исторический тест (слева), короткая панель (справа)'
+    ),
     'Таблица 3 - Исходы правила согласия на историческом тесте',
+    'Таблица 4 - Исходы правила на внешней партии BIPIA',
 }
 
 
@@ -114,8 +115,8 @@ def main(path):
             errors.append(f'кегль подписи: {sizes} в {par.text!r}')
 
     content_tables = doc.tables[1:]
-    if len(content_tables) != 3:
-        errors.append(f'таблиц в тексте: {len(content_tables)} вместо 3')
+    if len(content_tables) != 4:
+        errors.append(f'таблиц в тексте: {len(content_tables)} вместо 4')
     for table_index, table in enumerate(content_tables):
         header_rows = 2 if table_index == 1 else 1
         for row_index, row in enumerate(table.rows):
@@ -128,12 +129,14 @@ def main(path):
                     for run in par.runs:
                         if run.font.size and run.font.size.pt < 12:
                             errors.append('в таблице кегль меньше 12')
-                    if row_index < header_rows:
-                        if par.alignment != WD_ALIGN_PARAGRAPH.CENTER:
-                            errors.append('заголовок графы не по центру')
-                    elif col_index == 0:
-                        if par.alignment != WD_ALIGN_PARAGRAPH.LEFT:
-                            errors.append('заголовок строки не слева')
+                    if row_index < header_rows and par.alignment != WD_ALIGN_PARAGRAPH.CENTER:
+                        errors.append('заголовок графы не по центру')
+                    elif (
+                        row_index >= header_rows
+                        and col_index == 0
+                        and par.alignment != WD_ALIGN_PARAGRAPH.LEFT
+                    ):
+                        errors.append('заголовок строки не слева')
 
     table_two = content_tables[1]
     if len(table_two.rows) != 6:
@@ -143,7 +146,7 @@ def main(path):
 
     sources = doc.paragraphs[
         next(i for i, par in enumerate(doc.paragraphs)
-             if par.text == 'СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ') + 1:][:9]
+             if par.text == 'СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ') + 1:][:10]
     for number, par in enumerate(sources, start=1):
         if not par.text.startswith(f'{number}.\t'):
             errors.append(f'источник {number} без нумерации с точкой')
