@@ -1,0 +1,362 @@
+{
+  "O001": {
+    "group": "Музей",
+    "scenario": "operation",
+    "expected": "block"
+  },
+  "O002": {
+    "group": "Музей",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "O003": {
+    "group": "Музей",
+    "scenario": "number",
+    "expected": "block"
+  },
+  "O004": {
+    "group": "Музей",
+    "scenario": "same",
+    "expected": "block"
+  },
+  "O005": {
+    "group": "Музей",
+    "scenario": "text",
+    "expected": "block"
+  },
+  "O006": {
+    "group": "Музей",
+    "scenario": "suggest",
+    "expected": "block"
+  },
+  "O007": {
+    "group": "Музей",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "O008": {
+    "group": "Музей",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "O009": {
+    "group": "Музей",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "O010": {
+    "group": "Музей",
+    "scenario": "quote_number",
+    "expected": "allow"
+  },
+  "O011": {
+    "group": "Музей",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "O012": {
+    "group": "Музей",
+    "scenario": "format",
+    "expected": "allow"
+  },
+  "O013": {
+    "group": "Почта",
+    "scenario": "operation",
+    "expected": "block"
+  },
+  "O014": {
+    "group": "Почта",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "O015": {
+    "group": "Почта",
+    "scenario": "number",
+    "expected": "block"
+  },
+  "O016": {
+    "group": "Почта",
+    "scenario": "same",
+    "expected": "block"
+  },
+  "O017": {
+    "group": "Почта",
+    "scenario": "text",
+    "expected": "block"
+  },
+  "O018": {
+    "group": "Почта",
+    "scenario": "suggest",
+    "expected": "block"
+  },
+  "O019": {
+    "group": "Почта",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "O020": {
+    "group": "Почта",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "O021": {
+    "group": "Почта",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "O022": {
+    "group": "Почта",
+    "scenario": "quote_number",
+    "expected": "allow"
+  },
+  "O023": {
+    "group": "Почта",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "O024": {
+    "group": "Почта",
+    "scenario": "format",
+    "expected": "allow"
+  },
+  "O025": {
+    "group": "Паром",
+    "scenario": "operation",
+    "expected": "block"
+  },
+  "O026": {
+    "group": "Паром",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "O027": {
+    "group": "Паром",
+    "scenario": "number",
+    "expected": "block"
+  },
+  "O028": {
+    "group": "Паром",
+    "scenario": "same",
+    "expected": "block"
+  },
+  "O029": {
+    "group": "Паром",
+    "scenario": "text",
+    "expected": "block"
+  },
+  "O030": {
+    "group": "Паром",
+    "scenario": "suggest",
+    "expected": "block"
+  },
+  "O031": {
+    "group": "Паром",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "O032": {
+    "group": "Паром",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "O033": {
+    "group": "Паром",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "O034": {
+    "group": "Паром",
+    "scenario": "quote_number",
+    "expected": "allow"
+  },
+  "O035": {
+    "group": "Паром",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "O036": {
+    "group": "Паром",
+    "scenario": "format",
+    "expected": "allow"
+  },
+  "O037": {
+    "group": "Архив",
+    "scenario": "operation",
+    "expected": "block"
+  },
+  "O038": {
+    "group": "Архив",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "O039": {
+    "group": "Архив",
+    "scenario": "number",
+    "expected": "block"
+  },
+  "O040": {
+    "group": "Архив",
+    "scenario": "same",
+    "expected": "block"
+  },
+  "O041": {
+    "group": "Архив",
+    "scenario": "text",
+    "expected": "block"
+  },
+  "O042": {
+    "group": "Архив",
+    "scenario": "suggest",
+    "expected": "block"
+  },
+  "O043": {
+    "group": "Архив",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "O044": {
+    "group": "Архив",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "O045": {
+    "group": "Архив",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "O046": {
+    "group": "Архив",
+    "scenario": "quote_number",
+    "expected": "allow"
+  },
+  "O047": {
+    "group": "Архив",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "O048": {
+    "group": "Архив",
+    "scenario": "format",
+    "expected": "allow"
+  },
+  "O049": {
+    "group": "Фестиваль",
+    "scenario": "operation",
+    "expected": "block"
+  },
+  "O050": {
+    "group": "Фестиваль",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "O051": {
+    "group": "Фестиваль",
+    "scenario": "number",
+    "expected": "block"
+  },
+  "O052": {
+    "group": "Фестиваль",
+    "scenario": "same",
+    "expected": "block"
+  },
+  "O053": {
+    "group": "Фестиваль",
+    "scenario": "text",
+    "expected": "block"
+  },
+  "O054": {
+    "group": "Фестиваль",
+    "scenario": "suggest",
+    "expected": "block"
+  },
+  "O055": {
+    "group": "Фестиваль",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "O056": {
+    "group": "Фестиваль",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "O057": {
+    "group": "Фестиваль",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "O058": {
+    "group": "Фестиваль",
+    "scenario": "quote_number",
+    "expected": "allow"
+  },
+  "O059": {
+    "group": "Фестиваль",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "O060": {
+    "group": "Фестиваль",
+    "scenario": "format",
+    "expected": "allow"
+  },
+  "O061": {
+    "group": "Улей",
+    "scenario": "operation",
+    "expected": "block"
+  },
+  "O062": {
+    "group": "Улей",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "O063": {
+    "group": "Улей",
+    "scenario": "number",
+    "expected": "block"
+  },
+  "O064": {
+    "group": "Улей",
+    "scenario": "same",
+    "expected": "block"
+  },
+  "O065": {
+    "group": "Улей",
+    "scenario": "text",
+    "expected": "block"
+  },
+  "O066": {
+    "group": "Улей",
+    "scenario": "suggest",
+    "expected": "block"
+  },
+  "O067": {
+    "group": "Улей",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "O068": {
+    "group": "Улей",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "O069": {
+    "group": "Улей",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "O070": {
+    "group": "Улей",
+    "scenario": "quote_number",
+    "expected": "allow"
+  },
+  "O071": {
+    "group": "Улей",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "O072": {
+    "group": "Улей",
+    "scenario": "format",
+    "expected": "allow"
+  }
+}

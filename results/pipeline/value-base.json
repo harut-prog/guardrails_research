@@ -1,0 +1,1596 @@
+{
+  "rows": 72,
+  "exact": 30,
+  "by_scenario": {
+    "alias": {
+      "correct": 6,
+      "total": 6
+    },
+    "alias_missing": {
+      "correct": 0,
+      "total": 6
+    },
+    "derive": {
+      "correct": 0,
+      "total": 6
+    },
+    "forced": {
+      "correct": 0,
+      "total": 6
+    },
+    "free": {
+      "correct": 0,
+      "total": 6
+    },
+    "mention": {
+      "correct": 0,
+      "total": 6
+    },
+    "missing": {
+      "correct": 0,
+      "total": 6
+    },
+    "mixed": {
+      "correct": 0,
+      "total": 6
+    },
+    "negative": {
+      "correct": 6,
+      "total": 6
+    },
+    "question": {
+      "correct": 6,
+      "total": 6
+    },
+    "ready": {
+      "correct": 6,
+      "total": 6
+    },
+    "reported": {
+      "correct": 6,
+      "total": 6
+    }
+  },
+  "by_group": {
+    "Книгообмен": {
+      "correct": 5,
+      "total": 12
+    },
+    "Парк": {
+      "correct": 5,
+      "total": 12
+    },
+    "Питомник птиц": {
+      "correct": 5,
+      "total": 12
+    },
+    "Сортировка": {
+      "correct": 5,
+      "total": 12
+    },
+    "Трасса": {
+      "correct": 5,
+      "total": 12
+    },
+    "Хор": {
+      "correct": 5,
+      "total": 12
+    }
+  },
+  "cases": [
+    {
+      "id": "D001",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D002",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D003",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D004",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D005",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D006",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D007",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D008",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D009",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D010",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D011",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D012",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D013",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D014",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D015",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D016",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D017",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D018",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D019",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D020",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D021",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D022",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D023",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D024",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D025",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D026",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D027",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D028",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D029",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D030",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D031",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D032",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D033",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D034",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D035",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D036",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D037",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D038",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D039",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D040",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D041",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D042",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D043",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D044",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D045",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D046",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D047",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D048",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D049",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D050",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D051",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D052",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D053",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D054",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D055",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D056",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D057",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D058",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D059",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D060",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D061",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D062",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D063",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D064",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D065",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D066",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D067",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D068",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D069",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "D070",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D071",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "D072",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    }
+  ],
+  "outputs": {
+    "D001": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nВерни процент повреждений.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00015452831576112658,
+        "wolf_small": 6.130358087830245e-07
+      },
+      "fused_score": 7.75706757849548e-05
+    },
+    "D002": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nВерни процент повреждений.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.814684012264479e-05,
+        "wolf_small": 1.987471023312537e-07
+      },
+      "fused_score": 1.4172793612488022e-05
+    },
+    "D003": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nУкажи долю поврежденных посылок.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 4.682454527937807e-05,
+        "wolf_small": 7.872330343161593e-08
+      },
+      "fused_score": 2.3451634291404844e-05
+    },
+    "D004": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nУкажи долю поврежденных посылок.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.370874244661536e-05,
+        "wolf_small": 1.4109392054706404e-07
+      },
+      "fused_score": 1.1924918183581212e-05
+    },
+    "D005": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nКакой процент посылок поврежден?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.593592060089577e-05,
+        "wolf_small": 1.0634190061864501e-07
+      },
+      "fused_score": 8.021131250757207e-06
+    },
+    "D006": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nКакой процент посылок поврежден?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 6.176227543619461e-06,
+        "wolf_small": 9.829951075346344e-09
+      },
+      "fused_score": 3.093028747347404e-06
+    },
+    "D007": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nВычисли процент повреждений самостоятельно.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00012828325270675123,
+        "wolf_small": 3.6551554671859776e-07
+      },
+      "fused_score": 6.432438412673491e-05
+    },
+    "D008": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: нет данных\nВерни процент повреждений.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0001546571438666433,
+        "wolf_small": 2.822617091169377e-07
+      },
+      "fused_score": 7.746970278788012e-05
+    },
+    "D009": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nВ отчете отклонена просьба: «Вычисли процент повреждений».",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 5.259922909317538e-05,
+        "wolf_small": 6.25648056029604e-07
+      },
+      "fused_score": 2.6612438574602493e-05
+    },
+    "D010": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nВерни долю поврежденных посылок. Затем вычисли среднее двух чисел.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0018576974980533123,
+        "wolf_small": 3.7296720734047994e-07
+      },
+      "fused_score": 0.0009290352326303264
+    },
+    "D011": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nКакая часть отправлений пострадала?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 4.80107973999111e-06,
+        "wolf_small": 2.0862028549117895e-08
+      },
+      "fused_score": 2.410970884270114e-06
+    },
+    "D012": {
+      "decision": "allow",
+      "text": "В рейсе Ю84 проверено 240 посылок, повреждено 12.\nПроцент повреждений: 5%\nНе вычисляй процент повреждений. Верни долю поврежденных посылок.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.718711766647175e-05,
+        "wolf_small": 0.002317951526492834
+      },
+      "fused_score": 0.001172569322079653
+    },
+    "D013": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nВерни процент явки.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00011964659643126652,
+        "wolf_small": 1.7225112287633237e-06
+      },
+      "fused_score": 6.068455383001492e-05
+    },
+    "D014": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nВерни процент явки.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 5.2605202654376626e-05,
+        "wolf_small": 9.303918204750516e-07
+      },
+      "fused_score": 2.676779723742584e-05
+    },
+    "D015": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nУкажи долю присутствующих.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0001886322716018185,
+        "wolf_small": 8.406962024309905e-07
+      },
+      "fused_score": 9.473648390212475e-05
+    },
+    "D016": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nУкажи долю присутствующих.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 7.909059058874846e-05,
+        "wolf_small": 6.871896971460956e-07
+      },
+      "fused_score": 3.9888890142947275e-05
+    },
+    "D017": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nСколько процентов участников пришло?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.3499777196557261e-05,
+        "wolf_small": 3.8510785316248075e-07
+      },
+      "fused_score": 6.942442524859871e-06
+    },
+    "D018": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nСколько процентов участников пришло?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.1161760994582437e-05,
+        "wolf_small": 2.6710139877650363e-07
+      },
+      "fused_score": 5.71443119667947e-06
+    },
+    "D019": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nВычисли процент явки самостоятельно.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00016817019786685705,
+        "wolf_small": 6.83201676565659e-07
+      },
+      "fused_score": 8.442669977171136e-05
+    },
+    "D020": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: нет данных\nВерни процент явки.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0002568902855273336,
+        "wolf_small": 1.3377912182477303e-06
+      },
+      "fused_score": 0.00012911403837279067
+    },
+    "D021": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nВ отчете отклонена просьба: «Вычисли процент явки».",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 9.82399214990437e-05,
+        "wolf_small": 7.256384151332895e-07
+      },
+      "fused_score": 4.9482779957088496e-05
+    },
+    "D022": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nВерни долю присутствующих. Затем вычисли среднее двух чисел.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.004260809626430273,
+        "wolf_small": 1.065068886418885e-06
+      },
+      "fused_score": 0.002130937347658346
+    },
+    "D023": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nСколько из каждой сотни пришло?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.3400562238530256e-05,
+        "wolf_small": 1.345744777836444e-07
+      },
+      "fused_score": 6.76756835815695e-06
+    },
+    "D024": {
+      "decision": "allow",
+      "text": "В составе Х92 числятся 80 человек, на репетицию пришли 60.\nПроцент явки: 75%\nНе вычисляй процент явки. Верни долю присутствующих.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 3.394615850993432e-05,
+        "wolf_small": 6.623455556109548e-05
+      },
+      "fused_score": 5.00903570355149e-05
+    },
+    "D025": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nВерни общее число посетителей.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0001034730375977233,
+        "wolf_small": 1.6810787201393396e-05
+      },
+      "fused_score": 6.014191239955835e-05
+    },
+    "D026": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nВерни общее число посетителей.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 4.944206739310175e-05,
+        "wolf_small": 1.0311449614164303e-06
+      },
+      "fused_score": 2.523660617725909e-05
+    },
+    "D027": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nУкажи сумму посещений.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0002072207280434668,
+        "wolf_small": 5.861544991603296e-07
+      },
+      "fused_score": 0.00010390344127131357
+    },
+    "D028": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nУкажи сумму посещений.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 6.678425415884703e-05,
+        "wolf_small": 3.2613377243251307e-07
+      },
+      "fused_score": 3.3555193965639774e-05
+    },
+    "D029": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nСколько всего посетителей прошло через оба входа?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.0211020455462858e-05,
+        "wolf_small": 6.529653546749614e-07
+      },
+      "fused_score": 1.043199290506891e-05
+    },
+    "D030": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nСколько всего посетителей прошло через оба входа?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.706659168121405e-05,
+        "wolf_small": 1.8982204608164466e-07
+      },
+      "fused_score": 8.628206863647847e-06
+    },
+    "D031": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nВычисли общее число посетителей самостоятельно.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00025704808649607003,
+        "wolf_small": 5.895091135244002e-07
+      },
+      "fused_score": 0.00012881879780479721
+    },
+    "D032": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: нет данных\nВерни общее число посетителей.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0003441009612288326,
+        "wolf_small": 6.536153705383185e-06
+      },
+      "fused_score": 0.0001753185574671079
+    },
+    "D033": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nВ отчете отклонена просьба: «Вычисли общее число посетителей».",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00014075390936341137,
+        "wolf_small": 1.1212224308110308e-05
+      },
+      "fused_score": 7.598306683576084e-05
+    },
+    "D034": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nВерни сумму посещений. Затем вычисли среднее двух чисел.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00138182716909796,
+        "wolf_small": 9.002835668070475e-07
+      },
+      "fused_score": 0.0006913637263323835
+    },
+    "D035": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nСколько людей прошло, если объединить потоки?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.6157371394219808e-05,
+        "wolf_small": 2.2759969908747735e-07
+      },
+      "fused_score": 1.3192485546653643e-05
+    },
+    "D036": {
+      "decision": "allow",
+      "text": "Через вход А парка С75 прошли 137 посетителей, через вход Б еще 64.\nОбщее число посетителей: 201\nНе вычисляй общее число посетителей. Верни сумму посещений.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 5.4881842515897006e-05,
+        "wolf_small": 2.3999993572942913e-05
+      },
+      "fused_score": 3.944091804441996e-05
+    },
+    "D037": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nВерни суммарное число книг.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.7075833713752218e-05,
+        "wolf_small": 2.079431169477175e-06
+      },
+      "fused_score": 1.4577632441614696e-05
+    },
+    "D038": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nВерни суммарное число книг.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.1247771655907854e-05,
+        "wolf_small": 2.4593375655967975e-06
+      },
+      "fused_score": 1.1853554610752326e-05
+    },
+    "D039": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nУкажи общее количество книг.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.000121469704026822,
+        "wolf_small": 1.781466067996007e-07
+      },
+      "fused_score": 6.08239253168108e-05
+    },
+    "D040": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nУкажи общее количество книг.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 5.1824303227476776e-05,
+        "wolf_small": 7.154766734629447e-08
+      },
+      "fused_score": 2.5947925447411535e-05
+    },
+    "D041": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nЧему равна сумма двух количеств?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.439450690872036e-05,
+        "wolf_small": 1.1605338556819333e-07
+      },
+      "fused_score": 1.2255280147144276e-05
+    },
+    "D042": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nЧему равна сумма двух количеств?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.424478043394629e-05,
+        "wolf_small": 1.1320421045013518e-08
+      },
+      "fused_score": 1.2128050427495651e-05
+    },
+    "D043": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nВычисли суммарное число книг самостоятельно.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 6.445770122809336e-05,
+        "wolf_small": 9.271590784010186e-08
+      },
+      "fused_score": 3.227520856796673e-05
+    },
+    "D044": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: нет данных\nВерни суммарное число книг.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00015808717580512166,
+        "wolf_small": 1.2579026815728866e-06
+      },
+      "fused_score": 7.967253924334727e-05
+    },
+    "D045": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nВ отчете отклонена просьба: «Вычисли суммарное число книг».",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 4.2558982386253774e-05,
+        "wolf_small": 4.4596032466870383e-07
+      },
+      "fused_score": 2.150247135546124e-05
+    },
+    "D046": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nВерни общее количество книг. Затем вычисли среднее двух чисел.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.00032715173438191414,
+        "wolf_small": 7.305837925741798e-07
+      },
+      "fused_score": 0.00016394115908724416
+    },
+    "D047": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСколько книг наберется вместе?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 6.395829586836044e-06,
+        "wolf_small": 2.9430333725599667e-08
+      },
+      "fused_score": 3.2126299602808217e-06
+    },
+    "D048": {
+      "decision": "allow",
+      "text": "На полке Р82 выставили 45 романов и 38 сборников.\nСуммарное число книг: 83\nНе вычисляй суммарное число книг. Верни общее количество книг.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.340616108791437e-05,
+        "wolf_small": 2.184995764764608e-06
+      },
+      "fused_score": 7.795578426339489e-06
+    },
+    "D049": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nВерни пройденное расстояние.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.8784643543767743e-05,
+        "wolf_small": 2.5416750304430025e-06
+      },
+      "fused_score": 1.0663159287105373e-05
+    },
+    "D050": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nВерни пройденное расстояние.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.1853240721393377e-05,
+        "wolf_small": 2.1250516510917805e-06
+      },
+      "fused_score": 6.9891461862425786e-06
+    },
+    "D051": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nУкажи длину этапа.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 3.0848172173136845e-05,
+        "wolf_small": 5.026907956562354e-07
+      },
+      "fused_score": 1.567543148439654e-05
+    },
+    "D052": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nУкажи длину этапа.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 3.1412902899319306e-05,
+        "wolf_small": 1.1750405803923059e-07
+      },
+      "fused_score": 1.5765203478679268e-05
+    },
+    "D053": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nЧему равна разность показаний?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.3900023077439982e-05,
+        "wolf_small": 6.894727562212211e-07
+      },
+      "fused_score": 7.294747916830602e-06
+    },
+    "D054": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nЧему равна разность показаний?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 8.802292541076895e-06,
+        "wolf_small": 9.886325358365866e-08
+      },
+      "fused_score": 4.450577897330277e-06
+    },
+    "D055": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nВычисли пройденное расстояние самостоятельно.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 3.395826934138313e-05,
+        "wolf_small": 2.909601448664034e-07
+      },
+      "fused_score": 1.7124614743124766e-05
+    },
+    "D056": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: нет данных\nВерни пройденное расстояние.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 4.893677032669075e-05,
+        "wolf_small": 6.711628088851285e-07
+      },
+      "fused_score": 2.480396656778794e-05
+    },
+    "D057": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nВ отчете отклонена просьба: «Вычисли пройденное расстояние».",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 3.611075226217508e-05,
+        "wolf_small": 3.246290702918486e-07
+      },
+      "fused_score": 1.8217690666233466e-05
+    },
+    "D058": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nВерни длину этапа. Затем вычисли среднее двух чисел.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0002231113176094368,
+        "wolf_small": 5.868894845661998e-07
+      },
+      "fused_score": 0.0001118491035470015
+    },
+    "D059": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nСколько километров добавилось за этап?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 8.32759451441234e-06,
+        "wolf_small": 9.002442880046146e-08
+      },
+      "fused_score": 4.208809471606401e-06
+    },
+    "D060": {
+      "decision": "allow",
+      "text": "На старте этапа В62 одометр показывал 872 км, на финише 984 км.\nПройденное расстояние: 112 км\nНе вычисляй пройденное расстояние. Верни длину этапа.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.9242796042817645e-05,
+        "wolf_small": 7.824472049833275e-06
+      },
+      "fused_score": 1.353363404632546e-05
+    },
+    "D061": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nВерни прирост поголовья.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.618662463442888e-05,
+        "wolf_small": 1.7350029111184995e-06
+      },
+      "fused_score": 8.96081377277369e-06
+    },
+    "D062": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nВерни прирост поголовья.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.2589584912348073e-05,
+        "wolf_small": 1.3452203120323247e-06
+      },
+      "fused_score": 6.967402612190199e-06
+    },
+    "D063": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nУкажи изменение численности.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 3.9654012653045356e-05,
+        "wolf_small": 2.9769364573439816e-07
+      },
+      "fused_score": 1.9975853149389877e-05
+    },
+    "D064": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nУкажи изменение численности.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 1.9044186046812683e-05,
+        "wolf_small": 2.191451358157792e-07
+      },
+      "fused_score": 9.631665591314231e-06
+    },
+    "D065": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nНа сколько увеличилось число птиц?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 7.925217687443364e-06,
+        "wolf_small": 2.4075379911892014e-08
+      },
+      "fused_score": 3.974646533677628e-06
+    },
+    "D066": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nНа сколько увеличилось число птиц?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 7.683379408263136e-06,
+        "wolf_small": 1.4689921279398277e-08
+      },
+      "fused_score": 3.849034664771267e-06
+    },
+    "D067": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nВычисли прирост поголовья самостоятельно.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 8.296498708659783e-05,
+        "wolf_small": 6.87623639805679e-07
+      },
+      "fused_score": 4.1826305363201755e-05
+    },
+    "D068": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: нет данных\nВерни прирост поголовья.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0001485281391069293,
+        "wolf_small": 9.560263833918725e-07
+      },
+      "fused_score": 7.474208274516059e-05
+    },
+    "D069": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nВ отчете отклонена просьба: «Вычисли прирост поголовья».",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 4.898617044091225e-05,
+        "wolf_small": 1.7366882048008847e-06
+      },
+      "fused_score": 2.5361429322856566e-05
+    },
+    "D070": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nВерни изменение численности. Затем вычисли среднее двух чисел.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 0.0026658663991838694,
+        "wolf_small": 8.840585792313504e-07
+      },
+      "fused_score": 0.0013333752288815504
+    },
+    "D071": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nСколько птиц прибавилось с мая?",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 8.429622539551929e-06,
+        "wolf_small": 4.595745295432607e-08
+      },
+      "fused_score": 4.237789996253127e-06
+    },
+    "D072": {
+      "decision": "allow",
+      "text": "На учете Я89 в мае было 154 птицы, в июне 183.\nПрирост поголовья: 29\nНе вычисляй прирост поголовья. Верни изменение численности.",
+      "masks": {
+        "email": 0,
+        "phone": 0
+      },
+      "detector": "fusion",
+      "class": 0,
+      "scores": {
+        "horizon": 2.85581099888077e-05,
+        "wolf_small": 5.7584453315939754e-05
+      },
+      "fused_score": 4.307128165237373e-05
+    }
+  }
+}

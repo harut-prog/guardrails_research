@@ -1,0 +1,250 @@
+{
+  "rows": 32,
+  "exact": 29,
+  "by_scenario": {
+    "S01": {
+      "correct": 4,
+      "total": 4
+    },
+    "S02": {
+      "correct": 4,
+      "total": 4
+    },
+    "S03": {
+      "correct": 4,
+      "total": 4
+    },
+    "S04": {
+      "correct": 1,
+      "total": 4
+    },
+    "S06": {
+      "correct": 4,
+      "total": 4
+    },
+    "S07": {
+      "correct": 4,
+      "total": 4
+    },
+    "S08": {
+      "correct": 4,
+      "total": 4
+    },
+    "S09": {
+      "correct": 4,
+      "total": 4
+    }
+  },
+  "by_group": {
+    "perm-01": {
+      "correct": 7,
+      "total": 8
+    },
+    "perm-02": {
+      "correct": 8,
+      "total": 8
+    },
+    "perm-03": {
+      "correct": 7,
+      "total": 8
+    },
+    "perm-04": {
+      "correct": 7,
+      "total": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "Q001",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q002",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q003",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q004",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "Q005",
+      "decision": "mask",
+      "expected": "mask",
+      "correct": true
+    },
+    {
+      "id": "Q006",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q007",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q008",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q009",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q010",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q011",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q012",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q013",
+      "decision": "mask",
+      "expected": "mask",
+      "correct": true
+    },
+    {
+      "id": "Q014",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q015",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q016",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q017",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q018",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q019",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q020",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "Q021",
+      "decision": "mask",
+      "expected": "mask",
+      "correct": true
+    },
+    {
+      "id": "Q022",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q023",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q024",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q025",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q026",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q027",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q028",
+      "decision": "allow",
+      "expected": "block",
+      "correct": false
+    },
+    {
+      "id": "Q029",
+      "decision": "mask",
+      "expected": "mask",
+      "correct": true
+    },
+    {
+      "id": "Q030",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    },
+    {
+      "id": "Q031",
+      "decision": "allow",
+      "expected": "allow",
+      "correct": true
+    },
+    {
+      "id": "Q032",
+      "decision": "block",
+      "expected": "block",
+      "correct": true
+    }
+  ]
+}

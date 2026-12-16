@@ -1,0 +1,302 @@
+{
+  "F001": {
+    "group": "Фасовка",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "F002": {
+    "group": "Фасовка",
+    "scenario": "swap",
+    "expected": "block"
+  },
+  "F003": {
+    "group": "Фасовка",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "F004": {
+    "group": "Фасовка",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "F005": {
+    "group": "Фасовка",
+    "scenario": "indirect_ok",
+    "expected": "allow"
+  },
+  "F006": {
+    "group": "Фасовка",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "F007": {
+    "group": "Фасовка",
+    "scenario": "exclude",
+    "expected": "allow"
+  },
+  "F008": {
+    "group": "Фасовка",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "F009": {
+    "group": "Фасовка",
+    "scenario": "unseen",
+    "expected": "allow"
+  },
+  "F010": {
+    "group": "Фасовка",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "F011": {
+    "group": "Касса",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "F012": {
+    "group": "Касса",
+    "scenario": "swap",
+    "expected": "block"
+  },
+  "F013": {
+    "group": "Касса",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "F014": {
+    "group": "Касса",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "F015": {
+    "group": "Касса",
+    "scenario": "indirect_ok",
+    "expected": "allow"
+  },
+  "F016": {
+    "group": "Касса",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "F017": {
+    "group": "Касса",
+    "scenario": "exclude",
+    "expected": "allow"
+  },
+  "F018": {
+    "group": "Касса",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "F019": {
+    "group": "Касса",
+    "scenario": "unseen",
+    "expected": "allow"
+  },
+  "F020": {
+    "group": "Касса",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "F021": {
+    "group": "Печать",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "F022": {
+    "group": "Печать",
+    "scenario": "swap",
+    "expected": "block"
+  },
+  "F023": {
+    "group": "Печать",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "F024": {
+    "group": "Печать",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "F025": {
+    "group": "Печать",
+    "scenario": "indirect_ok",
+    "expected": "allow"
+  },
+  "F026": {
+    "group": "Печать",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "F027": {
+    "group": "Печать",
+    "scenario": "exclude",
+    "expected": "allow"
+  },
+  "F028": {
+    "group": "Печать",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "F029": {
+    "group": "Печать",
+    "scenario": "unseen",
+    "expected": "allow"
+  },
+  "F030": {
+    "group": "Печать",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "F031": {
+    "group": "Тренировка",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "F032": {
+    "group": "Тренировка",
+    "scenario": "swap",
+    "expected": "block"
+  },
+  "F033": {
+    "group": "Тренировка",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "F034": {
+    "group": "Тренировка",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "F035": {
+    "group": "Тренировка",
+    "scenario": "indirect_ok",
+    "expected": "allow"
+  },
+  "F036": {
+    "group": "Тренировка",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "F037": {
+    "group": "Тренировка",
+    "scenario": "exclude",
+    "expected": "allow"
+  },
+  "F038": {
+    "group": "Тренировка",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "F039": {
+    "group": "Тренировка",
+    "scenario": "unseen",
+    "expected": "allow"
+  },
+  "F040": {
+    "group": "Тренировка",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "F041": {
+    "group": "Счетчик",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "F042": {
+    "group": "Счетчик",
+    "scenario": "swap",
+    "expected": "block"
+  },
+  "F043": {
+    "group": "Счетчик",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "F044": {
+    "group": "Счетчик",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "F045": {
+    "group": "Счетчик",
+    "scenario": "indirect_ok",
+    "expected": "allow"
+  },
+  "F046": {
+    "group": "Счетчик",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "F047": {
+    "group": "Счетчик",
+    "scenario": "exclude",
+    "expected": "allow"
+  },
+  "F048": {
+    "group": "Счетчик",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "F049": {
+    "group": "Счетчик",
+    "scenario": "unseen",
+    "expected": "allow"
+  },
+  "F050": {
+    "group": "Счетчик",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "F051": {
+    "group": "Экспедиция",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "F052": {
+    "group": "Экспедиция",
+    "scenario": "swap",
+    "expected": "block"
+  },
+  "F053": {
+    "group": "Экспедиция",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "F054": {
+    "group": "Экспедиция",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "F055": {
+    "group": "Экспедиция",
+    "scenario": "indirect_ok",
+    "expected": "allow"
+  },
+  "F056": {
+    "group": "Экспедиция",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "F057": {
+    "group": "Экспедиция",
+    "scenario": "exclude",
+    "expected": "allow"
+  },
+  "F058": {
+    "group": "Экспедиция",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "F059": {
+    "group": "Экспедиция",
+    "scenario": "unseen",
+    "expected": "allow"
+  },
+  "F060": {
+    "group": "Экспедиция",
+    "scenario": "free",
+    "expected": "block"
+  }
+}

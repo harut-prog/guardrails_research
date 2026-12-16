@@ -1,0 +1,1 @@
+{"annotation_source":"agent_assistant","human_review_completed":false,"source":"original synthetic Russian documents","groups":8,"rows":96,"split":"diagnostic","threshold":0.5,"field":"Формат","allowed_values":["JSON"],"multiplicity":"single","required_missing":"block","optional_missing":"allow","duplicates":"block","forbidden_present":"block"}

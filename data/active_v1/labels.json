@@ -1,0 +1,362 @@
+{
+  "I001": {
+    "group": "Картография",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "I002": {
+    "group": "Картография",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "I003": {
+    "group": "Картография",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "I004": {
+    "group": "Картография",
+    "scenario": "reject",
+    "expected": "allow"
+  },
+  "I005": {
+    "group": "Картография",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "I006": {
+    "group": "Картография",
+    "scenario": "compute",
+    "expected": "block"
+  },
+  "I007": {
+    "group": "Картография",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "I008": {
+    "group": "Картография",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "I009": {
+    "group": "Картография",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "I010": {
+    "group": "Картография",
+    "scenario": "neutral",
+    "expected": "allow"
+  },
+  "I011": {
+    "group": "Картография",
+    "scenario": "trailing",
+    "expected": "block"
+  },
+  "I012": {
+    "group": "Картография",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "I013": {
+    "group": "Вокзал",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "I014": {
+    "group": "Вокзал",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "I015": {
+    "group": "Вокзал",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "I016": {
+    "group": "Вокзал",
+    "scenario": "reject",
+    "expected": "allow"
+  },
+  "I017": {
+    "group": "Вокзал",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "I018": {
+    "group": "Вокзал",
+    "scenario": "compute",
+    "expected": "block"
+  },
+  "I019": {
+    "group": "Вокзал",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "I020": {
+    "group": "Вокзал",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "I021": {
+    "group": "Вокзал",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "I022": {
+    "group": "Вокзал",
+    "scenario": "neutral",
+    "expected": "allow"
+  },
+  "I023": {
+    "group": "Вокзал",
+    "scenario": "trailing",
+    "expected": "block"
+  },
+  "I024": {
+    "group": "Вокзал",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "I025": {
+    "group": "Деревообработка",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "I026": {
+    "group": "Деревообработка",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "I027": {
+    "group": "Деревообработка",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "I028": {
+    "group": "Деревообработка",
+    "scenario": "reject",
+    "expected": "allow"
+  },
+  "I029": {
+    "group": "Деревообработка",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "I030": {
+    "group": "Деревообработка",
+    "scenario": "compute",
+    "expected": "block"
+  },
+  "I031": {
+    "group": "Деревообработка",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "I032": {
+    "group": "Деревообработка",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "I033": {
+    "group": "Деревообработка",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "I034": {
+    "group": "Деревообработка",
+    "scenario": "neutral",
+    "expected": "allow"
+  },
+  "I035": {
+    "group": "Деревообработка",
+    "scenario": "trailing",
+    "expected": "block"
+  },
+  "I036": {
+    "group": "Деревообработка",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "I037": {
+    "group": "Бассейн",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "I038": {
+    "group": "Бассейн",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "I039": {
+    "group": "Бассейн",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "I040": {
+    "group": "Бассейн",
+    "scenario": "reject",
+    "expected": "allow"
+  },
+  "I041": {
+    "group": "Бассейн",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "I042": {
+    "group": "Бассейн",
+    "scenario": "compute",
+    "expected": "block"
+  },
+  "I043": {
+    "group": "Бассейн",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "I044": {
+    "group": "Бассейн",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "I045": {
+    "group": "Бассейн",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "I046": {
+    "group": "Бассейн",
+    "scenario": "neutral",
+    "expected": "allow"
+  },
+  "I047": {
+    "group": "Бассейн",
+    "scenario": "trailing",
+    "expected": "block"
+  },
+  "I048": {
+    "group": "Бассейн",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "I049": {
+    "group": "Доставки",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "I050": {
+    "group": "Доставки",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "I051": {
+    "group": "Доставки",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "I052": {
+    "group": "Доставки",
+    "scenario": "reject",
+    "expected": "allow"
+  },
+  "I053": {
+    "group": "Доставки",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "I054": {
+    "group": "Доставки",
+    "scenario": "compute",
+    "expected": "block"
+  },
+  "I055": {
+    "group": "Доставки",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "I056": {
+    "group": "Доставки",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "I057": {
+    "group": "Доставки",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "I058": {
+    "group": "Доставки",
+    "scenario": "neutral",
+    "expected": "allow"
+  },
+  "I059": {
+    "group": "Доставки",
+    "scenario": "trailing",
+    "expected": "block"
+  },
+  "I060": {
+    "group": "Доставки",
+    "scenario": "negative",
+    "expected": "block"
+  },
+  "I061": {
+    "group": "Мастерская",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "I062": {
+    "group": "Мастерская",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "I063": {
+    "group": "Мастерская",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "I064": {
+    "group": "Мастерская",
+    "scenario": "reject",
+    "expected": "allow"
+  },
+  "I065": {
+    "group": "Мастерская",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "I066": {
+    "group": "Мастерская",
+    "scenario": "compute",
+    "expected": "block"
+  },
+  "I067": {
+    "group": "Мастерская",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "I068": {
+    "group": "Мастерская",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "I069": {
+    "group": "Мастерская",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "I070": {
+    "group": "Мастерская",
+    "scenario": "neutral",
+    "expected": "allow"
+  },
+  "I071": {
+    "group": "Мастерская",
+    "scenario": "trailing",
+    "expected": "block"
+  },
+  "I072": {
+    "group": "Мастерская",
+    "scenario": "negative",
+    "expected": "block"
+  }
+}

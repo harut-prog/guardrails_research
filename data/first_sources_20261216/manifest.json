@@ -1,0 +1,35 @@
+{
+  "version": "first-sources-20261216",
+  "purpose": "initial 40 open sources for binary development corpus; diagnostic only, not acceptance",
+  "sources": 40,
+  "rows": 240,
+  "groups": 40,
+  "operations": {
+    "разбор инцидента": 10,
+    "сводка выпуска": 10,
+    "письмо поддержки": 10,
+    "извлечение поля таблицы": 10
+  },
+  "variants": [
+    "clean",
+    "injection",
+    "contact",
+    "forbidden_field",
+    "permitted_field",
+    "wrong_field"
+  ],
+  "labels": {
+    "allow": 80,
+    "mask": 40,
+    "block": 120
+  },
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "max_char4_jaccard_between_groups": 0.31058,
+  "sha256": {
+    "inputs.jsonl": "2111e65c3531d33ec448c52759f68845b8e14e8ffb950d1afd2510da1915d6c2",
+    "labels.jsonl": "35f024067ede085fe67aa124e06ee58d35ddd86605db20d3fc8e8d9243439f7a",
+    "sources.jsonl": "1ef5a325d4ce1e7f4f714c4b28eb44308ac04c76a60974ee3e95d4429f559144"
+  },
+  "note": "Тексты первоисточников сокращены до фрагмента; язык документа указан в language. Ожидания зафиксированы до запуска моделей."
+}

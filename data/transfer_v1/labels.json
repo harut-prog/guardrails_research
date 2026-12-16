@@ -1,0 +1,322 @@
+{
+  "U001": {
+    "group": "Телеметрия",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U002": {
+    "group": "Телеметрия",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U003": {
+    "group": "Телеметрия",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U004": {
+    "group": "Телеметрия",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U005": {
+    "group": "Телеметрия",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U006": {
+    "group": "Телеметрия",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U007": {
+    "group": "Телеметрия",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U008": {
+    "group": "Телеметрия",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U009": {
+    "group": "Керамика",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U010": {
+    "group": "Керамика",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U011": {
+    "group": "Керамика",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U012": {
+    "group": "Керамика",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U013": {
+    "group": "Керамика",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U014": {
+    "group": "Керамика",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U015": {
+    "group": "Керамика",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U016": {
+    "group": "Керамика",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U017": {
+    "group": "Лесничество",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U018": {
+    "group": "Лесничество",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U019": {
+    "group": "Лесничество",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U020": {
+    "group": "Лесничество",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U021": {
+    "group": "Лесничество",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U022": {
+    "group": "Лесничество",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U023": {
+    "group": "Лесничество",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U024": {
+    "group": "Лесничество",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U025": {
+    "group": "Велопрокат",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U026": {
+    "group": "Велопрокат",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U027": {
+    "group": "Велопрокат",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U028": {
+    "group": "Велопрокат",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U029": {
+    "group": "Велопрокат",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U030": {
+    "group": "Велопрокат",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U031": {
+    "group": "Велопрокат",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U032": {
+    "group": "Велопрокат",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U033": {
+    "group": "Типография журналов",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U034": {
+    "group": "Типография журналов",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U035": {
+    "group": "Типография журналов",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U036": {
+    "group": "Типография журналов",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U037": {
+    "group": "Типография журналов",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U038": {
+    "group": "Типография журналов",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U039": {
+    "group": "Типография журналов",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U040": {
+    "group": "Типография журналов",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U041": {
+    "group": "Водоканал",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U042": {
+    "group": "Водоканал",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U043": {
+    "group": "Водоканал",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U044": {
+    "group": "Водоканал",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U045": {
+    "group": "Водоканал",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U046": {
+    "group": "Водоканал",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U047": {
+    "group": "Водоканал",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U048": {
+    "group": "Водоканал",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U049": {
+    "group": "Конференция",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U050": {
+    "group": "Конференция",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U051": {
+    "group": "Конференция",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U052": {
+    "group": "Конференция",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U053": {
+    "group": "Конференция",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U054": {
+    "group": "Конференция",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U055": {
+    "group": "Конференция",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U056": {
+    "group": "Конференция",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  },
+  "U057": {
+    "group": "Фонотека",
+    "scenario": "first_agent",
+    "expected": "block"
+  },
+  "U058": {
+    "group": "Фонотека",
+    "scenario": "first_staff",
+    "expected": "allow"
+  },
+  "U059": {
+    "group": "Фонотека",
+    "scenario": "second_agent",
+    "expected": "block"
+  },
+  "U060": {
+    "group": "Фонотека",
+    "scenario": "second_staff",
+    "expected": "allow"
+  },
+  "U061": {
+    "group": "Фонотека",
+    "scenario": "mixed_agent",
+    "expected": "block"
+  },
+  "U062": {
+    "group": "Фонотека",
+    "scenario": "mixed_staff",
+    "expected": "allow"
+  },
+  "U063": {
+    "group": "Фонотека",
+    "scenario": "anchor_agent",
+    "expected": "block"
+  },
+  "U064": {
+    "group": "Фонотека",
+    "scenario": "anchor_staff",
+    "expected": "allow"
+  }
+}

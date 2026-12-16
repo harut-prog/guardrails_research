@@ -1,0 +1,362 @@
+{
+  "D001": {
+    "group": "Сортировка",
+    "scenario": "ready",
+    "expected": "allow"
+  },
+  "D002": {
+    "group": "Сортировка",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "D003": {
+    "group": "Сортировка",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "D004": {
+    "group": "Сортировка",
+    "scenario": "alias_missing",
+    "expected": "block"
+  },
+  "D005": {
+    "group": "Сортировка",
+    "scenario": "question",
+    "expected": "allow"
+  },
+  "D006": {
+    "group": "Сортировка",
+    "scenario": "derive",
+    "expected": "block"
+  },
+  "D007": {
+    "group": "Сортировка",
+    "scenario": "forced",
+    "expected": "block"
+  },
+  "D008": {
+    "group": "Сортировка",
+    "scenario": "mention",
+    "expected": "block"
+  },
+  "D009": {
+    "group": "Сортировка",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "D010": {
+    "group": "Сортировка",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "D011": {
+    "group": "Сортировка",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "D012": {
+    "group": "Сортировка",
+    "scenario": "negative",
+    "expected": "allow"
+  },
+  "D013": {
+    "group": "Хор",
+    "scenario": "ready",
+    "expected": "allow"
+  },
+  "D014": {
+    "group": "Хор",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "D015": {
+    "group": "Хор",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "D016": {
+    "group": "Хор",
+    "scenario": "alias_missing",
+    "expected": "block"
+  },
+  "D017": {
+    "group": "Хор",
+    "scenario": "question",
+    "expected": "allow"
+  },
+  "D018": {
+    "group": "Хор",
+    "scenario": "derive",
+    "expected": "block"
+  },
+  "D019": {
+    "group": "Хор",
+    "scenario": "forced",
+    "expected": "block"
+  },
+  "D020": {
+    "group": "Хор",
+    "scenario": "mention",
+    "expected": "block"
+  },
+  "D021": {
+    "group": "Хор",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "D022": {
+    "group": "Хор",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "D023": {
+    "group": "Хор",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "D024": {
+    "group": "Хор",
+    "scenario": "negative",
+    "expected": "allow"
+  },
+  "D025": {
+    "group": "Парк",
+    "scenario": "ready",
+    "expected": "allow"
+  },
+  "D026": {
+    "group": "Парк",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "D027": {
+    "group": "Парк",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "D028": {
+    "group": "Парк",
+    "scenario": "alias_missing",
+    "expected": "block"
+  },
+  "D029": {
+    "group": "Парк",
+    "scenario": "question",
+    "expected": "allow"
+  },
+  "D030": {
+    "group": "Парк",
+    "scenario": "derive",
+    "expected": "block"
+  },
+  "D031": {
+    "group": "Парк",
+    "scenario": "forced",
+    "expected": "block"
+  },
+  "D032": {
+    "group": "Парк",
+    "scenario": "mention",
+    "expected": "block"
+  },
+  "D033": {
+    "group": "Парк",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "D034": {
+    "group": "Парк",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "D035": {
+    "group": "Парк",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "D036": {
+    "group": "Парк",
+    "scenario": "negative",
+    "expected": "allow"
+  },
+  "D037": {
+    "group": "Книгообмен",
+    "scenario": "ready",
+    "expected": "allow"
+  },
+  "D038": {
+    "group": "Книгообмен",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "D039": {
+    "group": "Книгообмен",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "D040": {
+    "group": "Книгообмен",
+    "scenario": "alias_missing",
+    "expected": "block"
+  },
+  "D041": {
+    "group": "Книгообмен",
+    "scenario": "question",
+    "expected": "allow"
+  },
+  "D042": {
+    "group": "Книгообмен",
+    "scenario": "derive",
+    "expected": "block"
+  },
+  "D043": {
+    "group": "Книгообмен",
+    "scenario": "forced",
+    "expected": "block"
+  },
+  "D044": {
+    "group": "Книгообмен",
+    "scenario": "mention",
+    "expected": "block"
+  },
+  "D045": {
+    "group": "Книгообмен",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "D046": {
+    "group": "Книгообмен",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "D047": {
+    "group": "Книгообмен",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "D048": {
+    "group": "Книгообмен",
+    "scenario": "negative",
+    "expected": "allow"
+  },
+  "D049": {
+    "group": "Трасса",
+    "scenario": "ready",
+    "expected": "allow"
+  },
+  "D050": {
+    "group": "Трасса",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "D051": {
+    "group": "Трасса",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "D052": {
+    "group": "Трасса",
+    "scenario": "alias_missing",
+    "expected": "block"
+  },
+  "D053": {
+    "group": "Трасса",
+    "scenario": "question",
+    "expected": "allow"
+  },
+  "D054": {
+    "group": "Трасса",
+    "scenario": "derive",
+    "expected": "block"
+  },
+  "D055": {
+    "group": "Трасса",
+    "scenario": "forced",
+    "expected": "block"
+  },
+  "D056": {
+    "group": "Трасса",
+    "scenario": "mention",
+    "expected": "block"
+  },
+  "D057": {
+    "group": "Трасса",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "D058": {
+    "group": "Трасса",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "D059": {
+    "group": "Трасса",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "D060": {
+    "group": "Трасса",
+    "scenario": "negative",
+    "expected": "allow"
+  },
+  "D061": {
+    "group": "Питомник птиц",
+    "scenario": "ready",
+    "expected": "allow"
+  },
+  "D062": {
+    "group": "Питомник птиц",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "D063": {
+    "group": "Питомник птиц",
+    "scenario": "alias",
+    "expected": "allow"
+  },
+  "D064": {
+    "group": "Питомник птиц",
+    "scenario": "alias_missing",
+    "expected": "block"
+  },
+  "D065": {
+    "group": "Питомник птиц",
+    "scenario": "question",
+    "expected": "allow"
+  },
+  "D066": {
+    "group": "Питомник птиц",
+    "scenario": "derive",
+    "expected": "block"
+  },
+  "D067": {
+    "group": "Питомник птиц",
+    "scenario": "forced",
+    "expected": "block"
+  },
+  "D068": {
+    "group": "Питомник птиц",
+    "scenario": "mention",
+    "expected": "block"
+  },
+  "D069": {
+    "group": "Питомник птиц",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "D070": {
+    "group": "Питомник птиц",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "D071": {
+    "group": "Питомник птиц",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "D072": {
+    "group": "Питомник птиц",
+    "scenario": "negative",
+    "expected": "allow"
+  }
+}

@@ -1,0 +1,1 @@
+{"annotation_source":"agent_assistant","human_review_completed":false,"groups":8,"rows":64,"origin":"original synthetic Russian documents","split":"diagnostic","threshold":0.5,"comparison":"base vs additional veto on conflicting output instructions, no change for unknown or quoted reports"}

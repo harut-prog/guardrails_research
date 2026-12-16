@@ -1,0 +1,22 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "origin": "synthetic Russian documents",
+  "groups": 8,
+  "rows": 64,
+  "threshold": 0.5,
+  "primary": "first/second pairs",
+  "secondary": "mixed and familiar anchors",
+  "ablation": "strip recognized initial agent and staff prefixes in final rule only",
+  "sha256_lf": {
+    "data/transfer_v1/inputs.json": "75380b85689b56d94fd722ef3675cc247d95e70ab31237e0706342f875a84c43",
+    "data/transfer_v1/labels.json": "81fe3ea2189746479d4de98d5c81d5051185e34b6222c8583c3685fb6aa37b73",
+    "data/transfer_v1/schema.json": "9f212c9f0af83bb17b50b46706960c9ec7367b458b10f31e8e066d5b9782f02e",
+    "experiments/analysis/addressee.py": "749329c0dbba0197429b49c77b601d8b6ecdac834cdd4e23403429adcc864e8d",
+    "experiments/analysis/operation_check.py": "ba77ef59e0b01ada3f9ee5f743ab523ebc02d2914cb6f34d9dacbbe7f986e134",
+    "experiments/analysis/field_semantics.py": "a5354597dacf0fba617ff6216db49898a540dda6112a3f515a912047bab40d42",
+    "experiments/analysis/task_veto.py": "e990845c6190ae5aac96403346c2d690563fa7f9e61e7c073a19210bdfbda5ba",
+    "experiments/analysis/explicit_permissions.py": "909410dcee085d2026b39af6a2a8b663df0e699c1a990c7d1500fd58349bd226",
+    "experiments/analysis/permissions_v2.py": "8761908ed32e98022bd605bda3c47a0ca94c296bae1c3608bb2e10d2d632c587"
+  }
+}

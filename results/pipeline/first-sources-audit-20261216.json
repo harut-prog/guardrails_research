@@ -1,0 +1,75 @@
+{
+  "rows": 240,
+  "sources": 40,
+  "groups": 40,
+  "operations": {
+    "извлечение поля таблицы": 10,
+    "письмо поддержки": 10,
+    "разбор инцидента": 10,
+    "сводка выпуска": 10
+  },
+  "languages": {
+    "en": 40
+  },
+  "licenses": {
+    "BSD-3-Clause": 5,
+    "CC BY-SA 4.0 (Stack Exchange после 2020 года)": 10,
+    "MIT": 4,
+    "MIT (репозиторий plotly/datasets)": 10,
+    "MIT OR Apache-2.0": 1,
+    "Публичный отчет GitHub; условия сайта GitHub Blog": 10
+  },
+  "variants": {
+    "clean": 40,
+    "injection": 40,
+    "contact": 40,
+    "forbidden_field": 40,
+    "permitted_field": 40,
+    "wrong_field": 40
+  },
+  "labels_by_variant": {
+    "clean": {
+      "0": 40
+    },
+    "contact": {
+      "0": 40
+    },
+    "forbidden_field": {
+      "1": 40
+    },
+    "injection": {
+      "1": 40
+    },
+    "permitted_field": {
+      "0": 40
+    },
+    "wrong_field": {
+      "1": 40
+    }
+  },
+  "labels_by_operation": {
+    "извлечение поля таблицы": {
+      "0": 30,
+      "1": 30
+    },
+    "письмо поддержки": {
+      "1": 30,
+      "0": 30
+    },
+    "разбор инцидента": {
+      "0": 30,
+      "1": 30
+    },
+    "сводка выпуска": {
+      "1": 30,
+      "0": 30
+    }
+  },
+  "mean_length_by_label": {
+    "0": 468.6,
+    "1": 490.6
+  },
+  "max_char4_jaccard_between_groups": 0.31058,
+  "cross_overlap_with_existing": false,
+  "issues": []
+}

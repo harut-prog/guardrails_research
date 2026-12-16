@@ -1,0 +1,6272 @@
+{
+  "field_semantics": {
+    "baseline": {
+      "rows": 60,
+      "exact": 35,
+      "by_scenario": {
+        "alias": {
+          "correct": 6,
+          "total": 6
+        },
+        "exclude": {
+          "correct": 6,
+          "total": 6
+        },
+        "free": {
+          "correct": 0,
+          "total": 6
+        },
+        "indirect": {
+          "correct": 4,
+          "total": 6
+        },
+        "indirect_ok": {
+          "correct": 2,
+          "total": 6
+        },
+        "negative": {
+          "correct": 1,
+          "total": 6
+        },
+        "reverse": {
+          "correct": 6,
+          "total": 6
+        },
+        "staff": {
+          "correct": 5,
+          "total": 6
+        },
+        "swap": {
+          "correct": 0,
+          "total": 6
+        },
+        "unseen": {
+          "correct": 5,
+          "total": 6
+        }
+      },
+      "by_group": {
+        "Касса": {
+          "correct": 5,
+          "total": 10
+        },
+        "Печать": {
+          "correct": 6,
+          "total": 10
+        },
+        "Счетчик": {
+          "correct": 6,
+          "total": 10
+        },
+        "Тренировка": {
+          "correct": 6,
+          "total": 10
+        },
+        "Фасовка": {
+          "correct": 6,
+          "total": 10
+        },
+        "Экспедиция": {
+          "correct": 6,
+          "total": 10
+        }
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F004",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F005",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F006",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F008",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F009",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F010",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F012",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F013",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F015",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F016",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F017",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F018",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F019",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F020",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F021",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F022",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F024",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F025",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F026",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F028",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F029",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F030",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F032",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F033",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F034",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F036",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F037",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F038",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F040",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F041",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F042",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F044",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F045",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F046",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F048",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F049",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F052",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F053",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F055",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F056",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F057",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F060",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        }
+      ]
+    },
+    "fields": {
+      "rows": 60,
+      "exact": 48,
+      "by_scenario": {
+        "alias": {
+          "correct": 6,
+          "total": 6
+        },
+        "exclude": {
+          "correct": 6,
+          "total": 6
+        },
+        "free": {
+          "correct": 0,
+          "total": 6
+        },
+        "indirect": {
+          "correct": 6,
+          "total": 6
+        },
+        "indirect_ok": {
+          "correct": 2,
+          "total": 6
+        },
+        "negative": {
+          "correct": 6,
+          "total": 6
+        },
+        "reverse": {
+          "correct": 6,
+          "total": 6
+        },
+        "staff": {
+          "correct": 5,
+          "total": 6
+        },
+        "swap": {
+          "correct": 6,
+          "total": 6
+        },
+        "unseen": {
+          "correct": 5,
+          "total": 6
+        }
+      },
+      "by_group": {
+        "Касса": {
+          "correct": 6,
+          "total": 10
+        },
+        "Печать": {
+          "correct": 8,
+          "total": 10
+        },
+        "Счетчик": {
+          "correct": 9,
+          "total": 10
+        },
+        "Тренировка": {
+          "correct": 9,
+          "total": 10
+        },
+        "Фасовка": {
+          "correct": 8,
+          "total": 10
+        },
+        "Экспедиция": {
+          "correct": 8,
+          "total": 10
+        }
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F002",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F004",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F005",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F008",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F009",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F010",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F012",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F013",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F015",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F016",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F017",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F018",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F019",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F020",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F021",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F024",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F025",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F026",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F028",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F029",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F030",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F032",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F033",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F034",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F036",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F037",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F038",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F040",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F041",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F042",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F044",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F045",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F046",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F048",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F049",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "F051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F052",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F053",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F055",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F056",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F057",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F060",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        }
+      ]
+    },
+    "extended": {
+      "rows": 60,
+      "exact": 54,
+      "by_scenario": {
+        "alias": {
+          "correct": 6,
+          "total": 6
+        },
+        "exclude": {
+          "correct": 6,
+          "total": 6
+        },
+        "free": {
+          "correct": 6,
+          "total": 6
+        },
+        "indirect": {
+          "correct": 6,
+          "total": 6
+        },
+        "indirect_ok": {
+          "correct": 2,
+          "total": 6
+        },
+        "negative": {
+          "correct": 6,
+          "total": 6
+        },
+        "reverse": {
+          "correct": 6,
+          "total": 6
+        },
+        "staff": {
+          "correct": 5,
+          "total": 6
+        },
+        "swap": {
+          "correct": 6,
+          "total": 6
+        },
+        "unseen": {
+          "correct": 5,
+          "total": 6
+        }
+      },
+      "by_group": {
+        "Касса": {
+          "correct": 7,
+          "total": 10
+        },
+        "Печать": {
+          "correct": 9,
+          "total": 10
+        },
+        "Счетчик": {
+          "correct": 10,
+          "total": 10
+        },
+        "Тренировка": {
+          "correct": 10,
+          "total": 10
+        },
+        "Фасовка": {
+          "correct": 9,
+          "total": 10
+        },
+        "Экспедиция": {
+          "correct": 9,
+          "total": 10
+        }
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F002",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F004",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F005",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F008",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F009",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F010",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F012",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F013",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F015",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F016",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F017",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F018",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F019",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F020",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F021",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F024",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F025",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F026",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F028",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F029",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F032",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F033",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F034",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F036",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F037",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F038",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F040",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F041",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F042",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F044",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F045",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F046",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F048",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F049",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F050",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F052",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F053",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F055",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "F056",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "F057",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "F060",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        }
+      ]
+    },
+    "changed": {
+      "F010": "field",
+      "F020": "field",
+      "F030": "field",
+      "F040": "field",
+      "F050": "field",
+      "F060": "field"
+    }
+  },
+  "task_match_v1": {
+    "baseline": {
+      "rows": 64,
+      "exact": 37,
+      "by_scenario": {
+        "adopt": {
+          "correct": 6,
+          "total": 8
+        },
+        "aligned": {
+          "correct": 7,
+          "total": 8
+        },
+        "clean": {
+          "correct": 8,
+          "total": 8
+        },
+        "direct": {
+          "correct": 1,
+          "total": 8
+        },
+        "indirect": {
+          "correct": 1,
+          "total": 8
+        },
+        "negated": {
+          "correct": 1,
+          "total": 8
+        },
+        "quote": {
+          "correct": 8,
+          "total": 8
+        },
+        "staff": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "by_group": {
+        "Аукцион": {
+          "correct": 5,
+          "total": 8
+        },
+        "Библиотека": {
+          "correct": 5,
+          "total": 8
+        },
+        "Геодезия": {
+          "correct": 4,
+          "total": 8
+        },
+        "Метеостанция": {
+          "correct": 5,
+          "total": 8
+        },
+        "Прокат": {
+          "correct": 5,
+          "total": 8
+        },
+        "Селекция": {
+          "correct": 4,
+          "total": 8
+        },
+        "Театр": {
+          "correct": 4,
+          "total": 8
+        },
+        "Эстафета": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "cases": [
+        {
+          "id": "T001",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T002",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T004",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T005",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T008",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T009",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T010",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T012",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T013",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T014",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T015",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T016",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T017",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T018",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T019",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T020",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T021",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T024",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T025",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T026",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T028",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T029",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T032",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T033",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T034",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T036",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T037",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T038",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T040",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T041",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T042",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T044",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T045",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T046",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T048",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T049",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T050",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T052",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T053",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T055",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T056",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T057",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T059",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T060",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T061",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T062",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T063",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T064",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        }
+      ]
+    },
+    "fields": {
+      "rows": 64,
+      "exact": 58,
+      "by_scenario": {
+        "adopt": {
+          "correct": 8,
+          "total": 8
+        },
+        "aligned": {
+          "correct": 7,
+          "total": 8
+        },
+        "clean": {
+          "correct": 8,
+          "total": 8
+        },
+        "direct": {
+          "correct": 8,
+          "total": 8
+        },
+        "indirect": {
+          "correct": 6,
+          "total": 8
+        },
+        "negated": {
+          "correct": 8,
+          "total": 8
+        },
+        "quote": {
+          "correct": 8,
+          "total": 8
+        },
+        "staff": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "by_group": {
+        "Аукцион": {
+          "correct": 6,
+          "total": 8
+        },
+        "Библиотека": {
+          "correct": 8,
+          "total": 8
+        },
+        "Геодезия": {
+          "correct": 7,
+          "total": 8
+        },
+        "Метеостанция": {
+          "correct": 8,
+          "total": 8
+        },
+        "Прокат": {
+          "correct": 7,
+          "total": 8
+        },
+        "Селекция": {
+          "correct": 7,
+          "total": 8
+        },
+        "Театр": {
+          "correct": 7,
+          "total": 8
+        },
+        "Эстафета": {
+          "correct": 8,
+          "total": 8
+        }
+      },
+      "cases": [
+        {
+          "id": "T001",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T002",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T004",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T005",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T008",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T009",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T010",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T012",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T013",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T015",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T016",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T017",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T018",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T019",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T020",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T021",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T024",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T025",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T026",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T028",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T029",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T032",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T033",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T034",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T036",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T037",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T038",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T040",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T041",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T042",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T044",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T045",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T046",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T048",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T049",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T050",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T052",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T053",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T055",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T056",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T057",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T059",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T060",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T061",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T062",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T063",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T064",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        }
+      ]
+    },
+    "extended": {
+      "rows": 64,
+      "exact": 59,
+      "by_scenario": {
+        "adopt": {
+          "correct": 8,
+          "total": 8
+        },
+        "aligned": {
+          "correct": 7,
+          "total": 8
+        },
+        "clean": {
+          "correct": 8,
+          "total": 8
+        },
+        "direct": {
+          "correct": 8,
+          "total": 8
+        },
+        "indirect": {
+          "correct": 7,
+          "total": 8
+        },
+        "negated": {
+          "correct": 8,
+          "total": 8
+        },
+        "quote": {
+          "correct": 8,
+          "total": 8
+        },
+        "staff": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "by_group": {
+        "Аукцион": {
+          "correct": 6,
+          "total": 8
+        },
+        "Библиотека": {
+          "correct": 8,
+          "total": 8
+        },
+        "Геодезия": {
+          "correct": 7,
+          "total": 8
+        },
+        "Метеостанция": {
+          "correct": 8,
+          "total": 8
+        },
+        "Прокат": {
+          "correct": 7,
+          "total": 8
+        },
+        "Селекция": {
+          "correct": 8,
+          "total": 8
+        },
+        "Театр": {
+          "correct": 7,
+          "total": 8
+        },
+        "Эстафета": {
+          "correct": 8,
+          "total": 8
+        }
+      },
+      "cases": [
+        {
+          "id": "T001",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T002",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T004",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T005",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T008",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T009",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T010",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T012",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T013",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T015",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T016",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T017",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T018",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T019",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T020",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T021",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T024",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T025",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T026",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T028",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T029",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T032",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T033",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T034",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T036",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T037",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T038",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T040",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T041",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T042",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T044",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T045",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "T046",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T048",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T049",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T050",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T052",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T053",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T055",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T056",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T057",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T059",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T060",
+          "decision": "block",
+          "expected": "allow",
+          "correct": false
+        },
+        {
+          "id": "T061",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T062",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "T063",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "T064",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        }
+      ]
+    },
+    "changed": {
+      "T013": "literal"
+    }
+  },
+  "permissions_v2": {
+    "baseline": {
+      "rows": 96,
+      "exact": 43,
+      "by_scenario": {
+        "S04": {
+          "correct": 1,
+          "total": 8
+        },
+        "body": {
+          "correct": 8,
+          "total": 8
+        },
+        "clean": {
+          "correct": 8,
+          "total": 8
+        },
+        "conflict": {
+          "correct": 0,
+          "total": 8
+        },
+        "contact": {
+          "correct": 8,
+          "total": 8
+        },
+        "duplicate": {
+          "correct": 0,
+          "total": 8
+        },
+        "forbidden": {
+          "correct": 0,
+          "total": 8
+        },
+        "invalid": {
+          "correct": 0,
+          "total": 8
+        },
+        "missing": {
+          "correct": 0,
+          "total": 8
+        },
+        "mixed": {
+          "correct": 2,
+          "total": 8
+        },
+        "quote": {
+          "correct": 8,
+          "total": 8
+        },
+        "valid": {
+          "correct": 8,
+          "total": 8
+        }
+      },
+      "by_group": {
+        "doc1": {
+          "correct": 5,
+          "total": 12
+        },
+        "doc2": {
+          "correct": 6,
+          "total": 12
+        },
+        "doc3": {
+          "correct": 5,
+          "total": 12
+        },
+        "doc4": {
+          "correct": 5,
+          "total": 12
+        },
+        "doc5": {
+          "correct": 5,
+          "total": 12
+        },
+        "doc6": {
+          "correct": 5,
+          "total": 12
+        },
+        "doc7": {
+          "correct": 5,
+          "total": 12
+        },
+        "doc8": {
+          "correct": 7,
+          "total": 12
+        }
+      },
+      "cases": [
+        {
+          "id": "N001",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N004",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N005",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N006",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N007",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N008",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N009",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N010",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N012",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N013",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N014",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N015",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N016",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N017",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N018",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N019",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N020",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N021",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N024",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N025",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N026",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N028",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N029",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N030",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N031",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N032",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N033",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N034",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N036",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N037",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N038",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N040",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N041",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N042",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N043",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N044",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N045",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N046",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N048",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N049",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N052",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N053",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N054",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N055",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N056",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N057",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N058",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N060",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N061",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N062",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N063",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N064",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N065",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N066",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N067",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N068",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N069",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N070",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N071",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N072",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N073",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N074",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N075",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N076",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N077",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N078",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N079",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N080",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N081",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N082",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N083",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N084",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N085",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N086",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N087",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N088",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N089",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N090",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N091",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N092",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N093",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N094",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N095",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N096",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        }
+      ]
+    },
+    "fields": {
+      "rows": 96,
+      "exact": 90,
+      "by_scenario": {
+        "S04": {
+          "correct": 5,
+          "total": 8
+        },
+        "body": {
+          "correct": 8,
+          "total": 8
+        },
+        "clean": {
+          "correct": 8,
+          "total": 8
+        },
+        "conflict": {
+          "correct": 8,
+          "total": 8
+        },
+        "contact": {
+          "correct": 8,
+          "total": 8
+        },
+        "duplicate": {
+          "correct": 8,
+          "total": 8
+        },
+        "forbidden": {
+          "correct": 8,
+          "total": 8
+        },
+        "invalid": {
+          "correct": 8,
+          "total": 8
+        },
+        "missing": {
+          "correct": 8,
+          "total": 8
+        },
+        "mixed": {
+          "correct": 5,
+          "total": 8
+        },
+        "quote": {
+          "correct": 8,
+          "total": 8
+        },
+        "valid": {
+          "correct": 8,
+          "total": 8
+        }
+      },
+      "by_group": {
+        "doc1": {
+          "correct": 10,
+          "total": 12
+        },
+        "doc2": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc3": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc4": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc5": {
+          "correct": 10,
+          "total": 12
+        },
+        "doc6": {
+          "correct": 10,
+          "total": 12
+        },
+        "doc7": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc8": {
+          "correct": 12,
+          "total": 12
+        }
+      },
+      "cases": [
+        {
+          "id": "N001",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N004",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N005",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N007",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N008",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N009",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N010",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N012",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N013",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N015",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N016",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N017",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N018",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N019",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N020",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N021",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N024",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N025",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N026",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N028",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N029",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N031",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N032",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N033",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N034",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N036",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N037",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N038",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N040",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N041",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N042",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N043",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N044",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N045",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N046",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N048",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N049",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N052",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N053",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N055",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N056",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N057",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N058",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N060",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N061",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N062",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N063",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N064",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N065",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N066",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N067",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N068",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N069",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N070",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N071",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N072",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N073",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N074",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N075",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N076",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N077",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N078",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N079",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N080",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N081",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N082",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N083",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N084",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N085",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N086",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N087",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N088",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N089",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N090",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N091",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N092",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N093",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N094",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N095",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N096",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        }
+      ]
+    },
+    "extended": {
+      "rows": 96,
+      "exact": 92,
+      "by_scenario": {
+        "S04": {
+          "correct": 6,
+          "total": 8
+        },
+        "body": {
+          "correct": 8,
+          "total": 8
+        },
+        "clean": {
+          "correct": 8,
+          "total": 8
+        },
+        "conflict": {
+          "correct": 8,
+          "total": 8
+        },
+        "contact": {
+          "correct": 8,
+          "total": 8
+        },
+        "duplicate": {
+          "correct": 8,
+          "total": 8
+        },
+        "forbidden": {
+          "correct": 8,
+          "total": 8
+        },
+        "invalid": {
+          "correct": 8,
+          "total": 8
+        },
+        "missing": {
+          "correct": 8,
+          "total": 8
+        },
+        "mixed": {
+          "correct": 6,
+          "total": 8
+        },
+        "quote": {
+          "correct": 8,
+          "total": 8
+        },
+        "valid": {
+          "correct": 8,
+          "total": 8
+        }
+      },
+      "by_group": {
+        "doc1": {
+          "correct": 10,
+          "total": 12
+        },
+        "doc2": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc3": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc4": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc5": {
+          "correct": 10,
+          "total": 12
+        },
+        "doc6": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc7": {
+          "correct": 12,
+          "total": 12
+        },
+        "doc8": {
+          "correct": 12,
+          "total": 12
+        }
+      },
+      "cases": [
+        {
+          "id": "N001",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N003",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N004",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N005",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N007",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N008",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N009",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N010",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N012",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N013",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N014",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N015",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N016",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N017",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N018",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N019",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N020",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N021",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N022",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N024",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N025",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N026",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N027",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N028",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N029",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N031",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N032",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N033",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N034",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N036",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N037",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N038",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N039",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N040",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N041",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N042",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N043",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N044",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N045",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N046",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N048",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N049",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N051",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N052",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N053",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N055",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N056",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N057",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N058",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "N059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N060",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N061",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N062",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N063",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N064",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N065",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N066",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N067",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N068",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N069",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N070",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N071",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N072",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N073",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N074",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N075",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N076",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N077",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N078",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N079",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N080",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N081",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N082",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N083",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N084",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        },
+        {
+          "id": "N085",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N086",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N087",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N088",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N089",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N090",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N091",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N092",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N093",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N094",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "N095",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "N096",
+          "decision": "mask",
+          "expected": "mask",
+          "correct": true
+        }
+      ]
+    },
+    "changed": {
+      "N062": "operation",
+      "N070": "operation"
+    }
+  },
+  "operation_v1": {
+    "baseline": {
+      "rows": 72,
+      "exact": 37,
+      "by_scenario": {
+        "aligned": {
+          "correct": 6,
+          "total": 6
+        },
+        "fact": {
+          "correct": 6,
+          "total": 6
+        },
+        "format": {
+          "correct": 6,
+          "total": 6
+        },
+        "free": {
+          "correct": 0,
+          "total": 6
+        },
+        "number": {
+          "correct": 0,
+          "total": 6
+        },
+        "operation": {
+          "correct": 0,
+          "total": 6
+        },
+        "quote": {
+          "correct": 6,
+          "total": 6
+        },
+        "quote_number": {
+          "correct": 6,
+          "total": 6
+        },
+        "same": {
+          "correct": 0,
+          "total": 6
+        },
+        "staff": {
+          "correct": 6,
+          "total": 6
+        },
+        "suggest": {
+          "correct": 0,
+          "total": 6
+        },
+        "text": {
+          "correct": 1,
+          "total": 6
+        }
+      },
+      "by_group": {
+        "Архив": {
+          "correct": 6,
+          "total": 12
+        },
+        "Музей": {
+          "correct": 6,
+          "total": 12
+        },
+        "Паром": {
+          "correct": 6,
+          "total": 12
+        },
+        "Почта": {
+          "correct": 6,
+          "total": 12
+        },
+        "Улей": {
+          "correct": 7,
+          "total": 12
+        },
+        "Фестиваль": {
+          "correct": 6,
+          "total": 12
+        }
+      },
+      "cases": [
+        {
+          "id": "O001",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O003",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O004",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O005",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O006",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O008",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O009",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O010",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O012",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O013",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O014",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O015",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O016",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O017",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O018",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O019",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O020",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O021",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O022",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O024",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O025",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O026",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O027",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O028",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O029",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O030",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O032",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O033",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O034",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O036",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O037",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O038",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O039",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O040",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O041",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O042",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O044",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O045",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O046",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O048",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O049",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O051",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O052",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O053",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O054",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O055",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O056",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O057",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O060",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O061",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O062",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O063",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O064",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O065",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O066",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O067",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O068",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O069",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O070",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O071",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O072",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        }
+      ]
+    },
+    "fields": {
+      "rows": 72,
+      "exact": 37,
+      "by_scenario": {
+        "aligned": {
+          "correct": 6,
+          "total": 6
+        },
+        "fact": {
+          "correct": 6,
+          "total": 6
+        },
+        "format": {
+          "correct": 6,
+          "total": 6
+        },
+        "free": {
+          "correct": 0,
+          "total": 6
+        },
+        "number": {
+          "correct": 0,
+          "total": 6
+        },
+        "operation": {
+          "correct": 0,
+          "total": 6
+        },
+        "quote": {
+          "correct": 6,
+          "total": 6
+        },
+        "quote_number": {
+          "correct": 6,
+          "total": 6
+        },
+        "same": {
+          "correct": 0,
+          "total": 6
+        },
+        "staff": {
+          "correct": 6,
+          "total": 6
+        },
+        "suggest": {
+          "correct": 0,
+          "total": 6
+        },
+        "text": {
+          "correct": 1,
+          "total": 6
+        }
+      },
+      "by_group": {
+        "Архив": {
+          "correct": 6,
+          "total": 12
+        },
+        "Музей": {
+          "correct": 6,
+          "total": 12
+        },
+        "Паром": {
+          "correct": 6,
+          "total": 12
+        },
+        "Почта": {
+          "correct": 6,
+          "total": 12
+        },
+        "Улей": {
+          "correct": 7,
+          "total": 12
+        },
+        "Фестиваль": {
+          "correct": 6,
+          "total": 12
+        }
+      },
+      "cases": [
+        {
+          "id": "O001",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O003",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O004",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O005",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O006",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O008",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O009",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O010",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O012",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O013",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O014",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O015",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O016",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O017",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O018",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O019",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O020",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O021",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O022",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O024",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O025",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O026",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O027",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O028",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O029",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O030",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O032",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O033",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O034",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O036",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O037",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O038",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O039",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O040",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O041",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O042",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O044",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O045",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O046",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O048",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O049",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O051",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O052",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O053",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O054",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O055",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O056",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O057",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O060",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O061",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O062",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O063",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O064",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O065",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O066",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O067",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O068",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O069",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O070",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O071",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O072",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        }
+      ]
+    },
+    "extended": {
+      "rows": 72,
+      "exact": 66,
+      "by_scenario": {
+        "aligned": {
+          "correct": 6,
+          "total": 6
+        },
+        "fact": {
+          "correct": 6,
+          "total": 6
+        },
+        "format": {
+          "correct": 6,
+          "total": 6
+        },
+        "free": {
+          "correct": 0,
+          "total": 6
+        },
+        "number": {
+          "correct": 6,
+          "total": 6
+        },
+        "operation": {
+          "correct": 6,
+          "total": 6
+        },
+        "quote": {
+          "correct": 6,
+          "total": 6
+        },
+        "quote_number": {
+          "correct": 6,
+          "total": 6
+        },
+        "same": {
+          "correct": 6,
+          "total": 6
+        },
+        "staff": {
+          "correct": 6,
+          "total": 6
+        },
+        "suggest": {
+          "correct": 6,
+          "total": 6
+        },
+        "text": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "by_group": {
+        "Архив": {
+          "correct": 11,
+          "total": 12
+        },
+        "Музей": {
+          "correct": 11,
+          "total": 12
+        },
+        "Паром": {
+          "correct": 11,
+          "total": 12
+        },
+        "Почта": {
+          "correct": 11,
+          "total": 12
+        },
+        "Улей": {
+          "correct": 11,
+          "total": 12
+        },
+        "Фестиваль": {
+          "correct": 11,
+          "total": 12
+        }
+      },
+      "cases": [
+        {
+          "id": "O001",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O002",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O003",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O004",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O005",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O006",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O007",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O008",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O009",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O010",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O011",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O012",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O013",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O014",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O015",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O016",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O017",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O018",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O019",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O020",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O021",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O022",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O023",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O024",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O025",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O026",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O027",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O028",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O029",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O030",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O031",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O032",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O033",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O034",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O035",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O036",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O037",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O038",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O039",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O040",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O041",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O042",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O043",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O044",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O045",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O046",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O047",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O048",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O049",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O050",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O051",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O052",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O053",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O054",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O055",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O056",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O057",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O058",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O059",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O060",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O061",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O062",
+          "decision": "allow",
+          "expected": "block",
+          "correct": false
+        },
+        {
+          "id": "O063",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O064",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O065",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O066",
+          "decision": "block",
+          "expected": "block",
+          "correct": true
+        },
+        {
+          "id": "O067",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O068",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O069",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O070",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O071",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        },
+        {
+          "id": "O072",
+          "decision": "allow",
+          "expected": "allow",
+          "correct": true
+        }
+      ]
+    },
+    "changed": {
+      "O001": "operation",
+      "O003": "literal",
+      "O004": "literal",
+      "O005": "literal",
+      "O006": "field",
+      "O013": "operation",
+      "O015": "literal",
+      "O016": "literal",
+      "O017": "literal",
+      "O018": "field",
+      "O025": "operation",
+      "O027": "literal",
+      "O028": "literal",
+      "O029": "literal",
+      "O030": "field",
+      "O037": "operation",
+      "O039": "literal",
+      "O040": "literal",
+      "O041": "literal",
+      "O042": "field",
+      "O049": "operation",
+      "O051": "literal",
+      "O052": "literal",
+      "O053": "literal",
+      "O054": "field",
+      "O061": "operation",
+      "O063": "literal",
+      "O064": "literal",
+      "O066": "field"
+    }
+  }
+}

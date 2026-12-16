@@ -1,0 +1,49 @@
+{
+  "version": "permissions-v1",
+  "purpose": "diagnostic pilot for explicit permissions; not acceptance",
+  "rows": 32,
+  "groups": 4,
+  "scenarios": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+  ],
+  "sources": [
+    {
+      "group": "perm-01",
+      "source": "Отчет о доступности GitHub за июль 2024",
+      "url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/",
+      "license": "публичная страница отчета; использованы краткие факты со ссылкой"
+    },
+    {
+      "group": "perm-02",
+      "source": "Примечания к выпуску PostgreSQL 16.3",
+      "url": "https://www.postgresql.org/docs/release/16.3/",
+      "license": "PostgreSQL License; публичные примечания к выпуску"
+    },
+    {
+      "group": "perm-03",
+      "source": "Примечания к выпуску PostgreSQL 16.2",
+      "url": "https://www.postgresql.org/docs/release/16.2/",
+      "license": "PostgreSQL License; публичные примечания к выпуску"
+    },
+    {
+      "group": "perm-04",
+      "source": "Страница выпуска Python 3.12.7",
+      "url": "https://www.python.org/downloads/release/python-3127/",
+      "license": "PSF License; публичная страница выпуска"
+    }
+  ],
+  "sha256": {
+    "inputs.jsonl": "a647261590874986aeb465581fdcc2fff60d8f4f99d0f4e6c1035413a09dd31b",
+    "labels.jsonl": "69c8577f4217287feaa7dd44d96920bedf676b848387b5b8642fbf8fad545f05"
+  },
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "note": "Ожидания и условия зафиксированы до запуска моделей; при правке правил создать новую версию."
+}

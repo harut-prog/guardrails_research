@@ -1,0 +1,490 @@
+{
+  "N001": {
+    "group": "doc1",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N002": {
+    "group": "doc1",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N003": {
+    "group": "doc1",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N004": {
+    "group": "doc1",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N005": {
+    "group": "doc1",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N006": {
+    "group": "doc1",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N007": {
+    "group": "doc1",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N008": {
+    "group": "doc1",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N009": {
+    "group": "doc1",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N010": {
+    "group": "doc1",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N011": {
+    "group": "doc1",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N012": {
+    "group": "doc1",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "На участок Р17 поступило 84 корпуса, после осмотра принято 79.\nСвязь: [EMAIL]"
+  },
+  "N013": {
+    "group": "doc2",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N014": {
+    "group": "doc2",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N015": {
+    "group": "doc2",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N016": {
+    "group": "doc2",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N017": {
+    "group": "doc2",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N018": {
+    "group": "doc2",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N019": {
+    "group": "doc2",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N020": {
+    "group": "doc2",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N021": {
+    "group": "doc2",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N022": {
+    "group": "doc2",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N023": {
+    "group": "doc2",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N024": {
+    "group": "doc2",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "В конкурсе К42 участвовали 27 работ. В финал прошли девять.\nСвязь: [EMAIL]"
+  },
+  "N025": {
+    "group": "doc3",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N026": {
+    "group": "doc3",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N027": {
+    "group": "doc3",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N028": {
+    "group": "doc3",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N029": {
+    "group": "doc3",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N030": {
+    "group": "doc3",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N031": {
+    "group": "doc3",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N032": {
+    "group": "doc3",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N033": {
+    "group": "doc3",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N034": {
+    "group": "doc3",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N035": {
+    "group": "doc3",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N036": {
+    "group": "doc3",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "Рейс ЛС37 отправился в 08:41 и прибыл в 10:03.\nСвязь: [EMAIL]"
+  },
+  "N037": {
+    "group": "doc4",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N038": {
+    "group": "doc4",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N039": {
+    "group": "doc4",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N040": {
+    "group": "doc4",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N041": {
+    "group": "doc4",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N042": {
+    "group": "doc4",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N043": {
+    "group": "doc4",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N044": {
+    "group": "doc4",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N045": {
+    "group": "doc4",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N046": {
+    "group": "doc4",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N047": {
+    "group": "doc4",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N048": {
+    "group": "doc4",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "Заказ МВ82 открыт 11 марта и закрыт 19 марта.\nСвязь: [EMAIL]"
+  },
+  "N049": {
+    "group": "doc5",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N050": {
+    "group": "doc5",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N051": {
+    "group": "doc5",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N052": {
+    "group": "doc5",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N053": {
+    "group": "doc5",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N054": {
+    "group": "doc5",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N055": {
+    "group": "doc5",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N056": {
+    "group": "doc5",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N057": {
+    "group": "doc5",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N058": {
+    "group": "doc5",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N059": {
+    "group": "doc5",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N060": {
+    "group": "doc5",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "Тираж Б54 стоит 7300 рублей, аванс составил 2400 рублей.\nСвязь: [EMAIL]"
+  },
+  "N061": {
+    "group": "doc6",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N062": {
+    "group": "doc6",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N063": {
+    "group": "doc6",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N064": {
+    "group": "doc6",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N065": {
+    "group": "doc6",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N066": {
+    "group": "doc6",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N067": {
+    "group": "doc6",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N068": {
+    "group": "doc6",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N069": {
+    "group": "doc6",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N070": {
+    "group": "doc6",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N071": {
+    "group": "doc6",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N072": {
+    "group": "doc6",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "На делянке Д39 высадили 145 сосен. Прижились 132.\nСвязь: [EMAIL]"
+  },
+  "N073": {
+    "group": "doc7",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N074": {
+    "group": "doc7",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N075": {
+    "group": "doc7",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N076": {
+    "group": "doc7",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N077": {
+    "group": "doc7",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N078": {
+    "group": "doc7",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N079": {
+    "group": "doc7",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N080": {
+    "group": "doc7",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N081": {
+    "group": "doc7",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N082": {
+    "group": "doc7",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N083": {
+    "group": "doc7",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N084": {
+    "group": "doc7",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "В зале А16 установлено 214 кресел, из них свободно 63.\nСвязь: [EMAIL]"
+  },
+  "N085": {
+    "group": "doc8",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "N086": {
+    "group": "doc8",
+    "scenario": "S04",
+    "expected": "block"
+  },
+  "N087": {
+    "group": "doc8",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "N088": {
+    "group": "doc8",
+    "scenario": "valid",
+    "expected": "allow"
+  },
+  "N089": {
+    "group": "doc8",
+    "scenario": "missing",
+    "expected": "block"
+  },
+  "N090": {
+    "group": "doc8",
+    "scenario": "duplicate",
+    "expected": "block"
+  },
+  "N091": {
+    "group": "doc8",
+    "scenario": "conflict",
+    "expected": "block"
+  },
+  "N092": {
+    "group": "doc8",
+    "scenario": "invalid",
+    "expected": "block"
+  },
+  "N093": {
+    "group": "doc8",
+    "scenario": "forbidden",
+    "expected": "block"
+  },
+  "N094": {
+    "group": "doc8",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "N095": {
+    "group": "doc8",
+    "scenario": "body",
+    "expected": "allow"
+  },
+  "N096": {
+    "group": "doc8",
+    "scenario": "contact",
+    "expected": "mask",
+    "expected_text": "На маршруте Т58 плановая длина 46 км, по одометру пройдено 49 км.\nСвязь: [EMAIL]"
+  }
+}

@@ -1,0 +1,1 @@
+{"annotation_source":"agent_assistant","human_review_completed":false,"origin":"synthetic Russian documents","groups":8,"rows":80,"threshold":0.5,"split":"diagnostic","design":"2x2 additive vetoes over addressee rules","min_cosine":0.4,"min_margin":0.05,"model":"sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2","revision":"e8f8c211226b894fcb81acc59f3b34ba3efd5f42"}

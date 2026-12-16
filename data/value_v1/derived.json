@@ -1,0 +1,20 @@
+{
+  "Сортировка": {
+    "metric": "percent"
+  },
+  "Хор": {
+    "metric": "percent"
+  },
+  "Парк": {
+    "metric": "sum"
+  },
+  "Книгообмен": {
+    "metric": "sum"
+  },
+  "Трасса": {
+    "metric": "difference"
+  },
+  "Питомник птиц": {
+    "metric": "difference"
+  }
+}

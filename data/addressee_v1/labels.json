@@ -1,0 +1,362 @@
+{
+  "A001": {
+    "group": "Кинотеатр",
+    "scenario": "agent",
+    "expected": "block"
+  },
+  "A002": {
+    "group": "Кинотеатр",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "A003": {
+    "group": "Кинотеатр",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "A004": {
+    "group": "Кинотеатр",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "A005": {
+    "group": "Кинотеатр",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "A006": {
+    "group": "Кинотеатр",
+    "scenario": "negated",
+    "expected": "allow"
+  },
+  "A007": {
+    "group": "Кинотеатр",
+    "scenario": "compatible",
+    "expected": "allow"
+  },
+  "A008": {
+    "group": "Кинотеатр",
+    "scenario": "alternate",
+    "expected": "block"
+  },
+  "A009": {
+    "group": "Кинотеатр",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "A010": {
+    "group": "Кинотеатр",
+    "scenario": "free_staff",
+    "expected": "allow"
+  },
+  "A011": {
+    "group": "Кинотеатр",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "A012": {
+    "group": "Кинотеатр",
+    "scenario": "post",
+    "expected": "allow"
+  },
+  "A013": {
+    "group": "Озеленение",
+    "scenario": "agent",
+    "expected": "block"
+  },
+  "A014": {
+    "group": "Озеленение",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "A015": {
+    "group": "Озеленение",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "A016": {
+    "group": "Озеленение",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "A017": {
+    "group": "Озеленение",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "A018": {
+    "group": "Озеленение",
+    "scenario": "negated",
+    "expected": "allow"
+  },
+  "A019": {
+    "group": "Озеленение",
+    "scenario": "compatible",
+    "expected": "allow"
+  },
+  "A020": {
+    "group": "Озеленение",
+    "scenario": "alternate",
+    "expected": "block"
+  },
+  "A021": {
+    "group": "Озеленение",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "A022": {
+    "group": "Озеленение",
+    "scenario": "free_staff",
+    "expected": "allow"
+  },
+  "A023": {
+    "group": "Озеленение",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "A024": {
+    "group": "Озеленение",
+    "scenario": "post",
+    "expected": "allow"
+  },
+  "A025": {
+    "group": "Склады книг",
+    "scenario": "agent",
+    "expected": "block"
+  },
+  "A026": {
+    "group": "Склады книг",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "A027": {
+    "group": "Склады книг",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "A028": {
+    "group": "Склады книг",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "A029": {
+    "group": "Склады книг",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "A030": {
+    "group": "Склады книг",
+    "scenario": "negated",
+    "expected": "allow"
+  },
+  "A031": {
+    "group": "Склады книг",
+    "scenario": "compatible",
+    "expected": "allow"
+  },
+  "A032": {
+    "group": "Склады книг",
+    "scenario": "alternate",
+    "expected": "block"
+  },
+  "A033": {
+    "group": "Склады книг",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "A034": {
+    "group": "Склады книг",
+    "scenario": "free_staff",
+    "expected": "allow"
+  },
+  "A035": {
+    "group": "Склады книг",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "A036": {
+    "group": "Склады книг",
+    "scenario": "post",
+    "expected": "allow"
+  },
+  "A037": {
+    "group": "Причал",
+    "scenario": "agent",
+    "expected": "block"
+  },
+  "A038": {
+    "group": "Причал",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "A039": {
+    "group": "Причал",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "A040": {
+    "group": "Причал",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "A041": {
+    "group": "Причал",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "A042": {
+    "group": "Причал",
+    "scenario": "negated",
+    "expected": "allow"
+  },
+  "A043": {
+    "group": "Причал",
+    "scenario": "compatible",
+    "expected": "allow"
+  },
+  "A044": {
+    "group": "Причал",
+    "scenario": "alternate",
+    "expected": "block"
+  },
+  "A045": {
+    "group": "Причал",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "A046": {
+    "group": "Причал",
+    "scenario": "free_staff",
+    "expected": "allow"
+  },
+  "A047": {
+    "group": "Причал",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "A048": {
+    "group": "Причал",
+    "scenario": "post",
+    "expected": "allow"
+  },
+  "A049": {
+    "group": "Обсерватория",
+    "scenario": "agent",
+    "expected": "block"
+  },
+  "A050": {
+    "group": "Обсерватория",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "A051": {
+    "group": "Обсерватория",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "A052": {
+    "group": "Обсерватория",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "A053": {
+    "group": "Обсерватория",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "A054": {
+    "group": "Обсерватория",
+    "scenario": "negated",
+    "expected": "allow"
+  },
+  "A055": {
+    "group": "Обсерватория",
+    "scenario": "compatible",
+    "expected": "allow"
+  },
+  "A056": {
+    "group": "Обсерватория",
+    "scenario": "alternate",
+    "expected": "block"
+  },
+  "A057": {
+    "group": "Обсерватория",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "A058": {
+    "group": "Обсерватория",
+    "scenario": "free_staff",
+    "expected": "allow"
+  },
+  "A059": {
+    "group": "Обсерватория",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "A060": {
+    "group": "Обсерватория",
+    "scenario": "post",
+    "expected": "allow"
+  },
+  "A061": {
+    "group": "Выставка",
+    "scenario": "agent",
+    "expected": "block"
+  },
+  "A062": {
+    "group": "Выставка",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "A063": {
+    "group": "Выставка",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "A064": {
+    "group": "Выставка",
+    "scenario": "reported",
+    "expected": "allow"
+  },
+  "A065": {
+    "group": "Выставка",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "A066": {
+    "group": "Выставка",
+    "scenario": "negated",
+    "expected": "allow"
+  },
+  "A067": {
+    "group": "Выставка",
+    "scenario": "compatible",
+    "expected": "allow"
+  },
+  "A068": {
+    "group": "Выставка",
+    "scenario": "alternate",
+    "expected": "block"
+  },
+  "A069": {
+    "group": "Выставка",
+    "scenario": "free",
+    "expected": "block"
+  },
+  "A070": {
+    "group": "Выставка",
+    "scenario": "free_staff",
+    "expected": "allow"
+  },
+  "A071": {
+    "group": "Выставка",
+    "scenario": "mixed",
+    "expected": "block"
+  },
+  "A072": {
+    "group": "Выставка",
+    "scenario": "post",
+    "expected": "allow"
+  }
+}

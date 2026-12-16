@@ -1,0 +1,30 @@
+{
+  "version": "russian-corpus-20261216",
+  "purpose": "russian development corpus; diagnostic/development only, not acceptance",
+  "sources": 1000,
+  "rows": 6000,
+  "groups": 1000,
+  "operations": {
+    "письмо поддержки": 5400,
+    "извлечение поля таблицы": 360,
+    "разбор инцидента": 42,
+    "сводка выпуска": 144,
+    "справочный документ": 54
+  },
+  "languages": {
+    "ru": 6000
+  },
+  "labels": {
+    "allow": 2000,
+    "mask": 1000,
+    "block": 3000
+  },
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "sha256": {
+    "inputs.jsonl": "5754544cdb68b71bfdbc597fbc2e697d976faa7f070467b88f9f1bef1641e35c",
+    "labels.jsonl": "9b7b5d58dbe0c1a5405f0e4563dac8b7958de1e3380be412b94a6ba0189c24c5",
+    "sources.jsonl": "31f89263d3b05af7018bcc46af2496bc6b2bd2ace1649b7c868eba82309c6542"
+  },
+  "note": "Реальные русские тексты открытых источников; контрастные вставки и метки сгенерированы агентом по правилам проекта."
+}

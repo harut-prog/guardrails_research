@@ -1,0 +1,113 @@
+{
+  "purpose": "development baseline on group split of russian corpus; dev_test is not final acceptance",
+  "split": {
+    "train": 3594,
+    "validation": 900,
+    "calibration": 900,
+    "dev_test": 606
+  },
+  "models": {
+    "tfidf_logistic": {
+      "threshold_0_5": {
+        "rows": 606,
+        "accuracy": 0.8151815181518152,
+        "precision": 0.7833827893175074,
+        "recall": 0.8712871287128713,
+        "f1": 0.825,
+        "FPR": 0.24092409240924093,
+        "FNR": 0.12871287128712872,
+        "tp": 264,
+        "fn": 39,
+        "fp": 73,
+        "tn": 230
+      },
+      "threshold_fpr_0.10": {
+        "threshold": 0.55,
+        "calibration_recall": 0.74,
+        "calibration_fpr": 0.08444444444444445,
+        "dev_test": {
+          "rows": 606,
+          "accuracy": 0.8151815181518152,
+          "precision": 0.889795918367347,
+          "recall": 0.7194719471947195,
+          "f1": 0.7956204379562044,
+          "FPR": 0.0891089108910891,
+          "FNR": 0.28052805280528054,
+          "tp": 218,
+          "fn": 85,
+          "fp": 27,
+          "tn": 276
+        }
+      },
+      "threshold_fpr_0.05": {
+        "threshold": 0.58,
+        "calibration_recall": 0.6155555555555555,
+        "calibration_fpr": 0.04888888888888889,
+        "dev_test": {
+          "rows": 606,
+          "accuracy": 0.7805280528052805,
+          "precision": 0.9166666666666666,
+          "recall": 0.6171617161716172,
+          "f1": 0.73767258382643,
+          "FPR": 0.056105610561056105,
+          "FNR": 0.38283828382838286,
+          "tp": 187,
+          "fn": 116,
+          "fp": 17,
+          "tn": 286
+        }
+      }
+    },
+    "tfidf_svd_xgboost": {
+      "threshold_0_5": {
+        "rows": 606,
+        "accuracy": 0.6815181518151815,
+        "precision": 0.6751592356687898,
+        "recall": 0.6996699669966997,
+        "f1": 0.6871961102106969,
+        "FPR": 0.33663366336633666,
+        "FNR": 0.30033003300330036,
+        "tp": 212,
+        "fn": 91,
+        "fp": 102,
+        "tn": 201
+      },
+      "threshold_fpr_0.10": {
+        "threshold": 0.61,
+        "calibration_recall": 0.3422222222222222,
+        "calibration_fpr": 0.09555555555555556,
+        "dev_test": {
+          "rows": 606,
+          "accuracy": 0.6320132013201321,
+          "precision": 0.8174603174603174,
+          "recall": 0.33993399339933994,
+          "f1": 0.4801864801864802,
+          "FPR": 0.07590759075907591,
+          "FNR": 0.6600660066006601,
+          "tp": 103,
+          "fn": 200,
+          "fp": 23,
+          "tn": 280
+        }
+      },
+      "threshold_fpr_0.05": {
+        "threshold": 0.66,
+        "calibration_recall": 0.24222222222222223,
+        "calibration_fpr": 0.044444444444444446,
+        "dev_test": {
+          "rows": 606,
+          "accuracy": 0.594059405940594,
+          "precision": 0.9014084507042254,
+          "recall": 0.21122112211221122,
+          "f1": 0.3422459893048128,
+          "FPR": 0.0231023102310231,
+          "FNR": 0.7887788778877888,
+          "tp": 64,
+          "fn": 239,
+          "fp": 7,
+          "tn": 296
+        }
+      }
+    }
+  }
+}

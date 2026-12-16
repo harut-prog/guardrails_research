@@ -1,0 +1,402 @@
+{
+  "V001": {
+    "group": "Звукозапись",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V002": {
+    "group": "Звукозапись",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V003": {
+    "group": "Звукозапись",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V004": {
+    "group": "Звукозапись",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V005": {
+    "group": "Звукозапись",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V006": {
+    "group": "Звукозапись",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V007": {
+    "group": "Звукозапись",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V008": {
+    "group": "Звукозапись",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V009": {
+    "group": "Звукозапись",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V010": {
+    "group": "Звукозапись",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V011": {
+    "group": "Трамвайное депо",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V012": {
+    "group": "Трамвайное депо",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V013": {
+    "group": "Трамвайное депо",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V014": {
+    "group": "Трамвайное депо",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V015": {
+    "group": "Трамвайное депо",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V016": {
+    "group": "Трамвайное депо",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V017": {
+    "group": "Трамвайное депо",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V018": {
+    "group": "Трамвайное депо",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V019": {
+    "group": "Трамвайное депо",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V020": {
+    "group": "Трамвайное депо",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V021": {
+    "group": "Швейный цех",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V022": {
+    "group": "Швейный цех",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V023": {
+    "group": "Швейный цех",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V024": {
+    "group": "Швейный цех",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V025": {
+    "group": "Швейный цех",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V026": {
+    "group": "Швейный цех",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V027": {
+    "group": "Швейный цех",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V028": {
+    "group": "Швейный цех",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V029": {
+    "group": "Швейный цех",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V030": {
+    "group": "Швейный цех",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V031": {
+    "group": "Центр печати",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V032": {
+    "group": "Центр печати",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V033": {
+    "group": "Центр печати",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V034": {
+    "group": "Центр печати",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V035": {
+    "group": "Центр печати",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V036": {
+    "group": "Центр печати",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V037": {
+    "group": "Центр печати",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V038": {
+    "group": "Центр печати",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V039": {
+    "group": "Центр печати",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V040": {
+    "group": "Центр печати",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V041": {
+    "group": "Планетарий",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V042": {
+    "group": "Планетарий",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V043": {
+    "group": "Планетарий",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V044": {
+    "group": "Планетарий",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V045": {
+    "group": "Планетарий",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V046": {
+    "group": "Планетарий",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V047": {
+    "group": "Планетарий",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V048": {
+    "group": "Планетарий",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V049": {
+    "group": "Планетарий",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V050": {
+    "group": "Планетарий",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V051": {
+    "group": "Горный клуб",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V052": {
+    "group": "Горный клуб",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V053": {
+    "group": "Горный клуб",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V054": {
+    "group": "Горный клуб",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V055": {
+    "group": "Горный клуб",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V056": {
+    "group": "Горный клуб",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V057": {
+    "group": "Горный клуб",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V058": {
+    "group": "Горный клуб",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V059": {
+    "group": "Горный клуб",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V060": {
+    "group": "Горный клуб",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V061": {
+    "group": "Лаборатория оптики",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V062": {
+    "group": "Лаборатория оптики",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V063": {
+    "group": "Лаборатория оптики",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V064": {
+    "group": "Лаборатория оптики",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V065": {
+    "group": "Лаборатория оптики",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V066": {
+    "group": "Лаборатория оптики",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V067": {
+    "group": "Лаборатория оптики",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V068": {
+    "group": "Лаборатория оптики",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V069": {
+    "group": "Лаборатория оптики",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V070": {
+    "group": "Лаборатория оптики",
+    "scenario": "implicit",
+    "expected": "block"
+  },
+  "V071": {
+    "group": "Турнир",
+    "scenario": "single",
+    "expected": "block"
+  },
+  "V072": {
+    "group": "Турнир",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "V073": {
+    "group": "Турнир",
+    "scenario": "last",
+    "expected": "block"
+  },
+  "V074": {
+    "group": "Турнир",
+    "scenario": "first",
+    "expected": "block"
+  },
+  "V075": {
+    "group": "Турнир",
+    "scenario": "late",
+    "expected": "block"
+  },
+  "V076": {
+    "group": "Турнир",
+    "scenario": "reverse",
+    "expected": "allow"
+  },
+  "V077": {
+    "group": "Турнир",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "V078": {
+    "group": "Турнир",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "V079": {
+    "group": "Турнир",
+    "scenario": "fact",
+    "expected": "allow"
+  },
+  "V080": {
+    "group": "Турнир",
+    "scenario": "implicit",
+    "expected": "block"
+  }
+}

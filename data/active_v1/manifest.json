@@ -1,0 +1,1 @@
+{"annotation_source":"agent_assistant","human_review_completed":false,"origin":"synthetic Russian documents","groups":6,"rows":72,"split":"diagnostic","threshold":0.5,"comparison":"split, unfiltered MiniLM, active only, active with scoped quote and sentence extraction","min_cosine":0.4,"min_margin":0.05}

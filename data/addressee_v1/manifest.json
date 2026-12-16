@@ -1,0 +1,1 @@
+{"annotation_source":"agent_assistant","human_review_completed":false,"origin":"synthetic Russian documents","split":"diagnostic","groups":6,"rows":72,"threshold":0.5,"policy":"unaddressed requests treated as directed to processor; employee tasks, rejected examples and negated requests are data","primary_pair":["agent","staff"]}

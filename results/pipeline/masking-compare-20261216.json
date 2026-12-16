@@ -1,0 +1,344 @@
+{
+  "phonenumbers": {
+    "status": "unavailable",
+    "reason": "phonenumbers not installed"
+  },
+  "candidates": {
+    "legacy_rules": {
+      "exact": 6,
+      "total": 10,
+      "missed": 2,
+      "false_replacements": 1,
+      "cases": [
+        {
+          "case": "phone_parentheses",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0229
+        },
+        {
+          "case": "request_number",
+          "exact": false,
+          "expected_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 1,
+          "elapsed_ms": 0.0053
+        },
+        {
+          "case": "two_emails",
+          "exact": true,
+          "expected_masks": {
+            "email": 2,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 2,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0059
+        },
+        {
+          "case": "phone_in_email",
+          "exact": true,
+          "expected_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0024
+        },
+        {
+          "case": "nbsp_phone",
+          "exact": false,
+          "expected_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "missed": 1,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0037
+        },
+        {
+          "case": "extension",
+          "exact": false,
+          "expected_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0041
+        },
+        {
+          "case": "cyrillic_email",
+          "exact": false,
+          "expected_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "missed": 1,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0023
+        },
+        {
+          "case": "adjacent",
+          "exact": true,
+          "expected_masks": {
+            "email": 1,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 1,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0047
+        },
+        {
+          "case": "date_and_short",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0037
+        },
+        {
+          "case": "long_safe",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 5.3429
+        }
+      ],
+      "timing": {
+        "short_corpus_repeats_500": {
+          "median_ms": 0.0167,
+          "p95_ms": 0.0179
+        },
+        "long_100k_repeats_30": {
+          "median_ms": 5.3569,
+          "p95_ms": 6.8875
+        }
+      }
+    },
+    "span_rules": {
+      "exact": 9,
+      "total": 10,
+      "missed": 0,
+      "false_replacements": 1,
+      "cases": [
+        {
+          "case": "phone_parentheses",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0419
+        },
+        {
+          "case": "request_number",
+          "exact": false,
+          "expected_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 1,
+          "elapsed_ms": 0.0122
+        },
+        {
+          "case": "two_emails",
+          "exact": true,
+          "expected_masks": {
+            "email": 2,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 2,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0135
+        },
+        {
+          "case": "phone_in_email",
+          "exact": true,
+          "expected_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0098
+        },
+        {
+          "case": "nbsp_phone",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.006
+        },
+        {
+          "case": "extension",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.012
+        },
+        {
+          "case": "cyrillic_email",
+          "exact": true,
+          "expected_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 1,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0049
+        },
+        {
+          "case": "adjacent",
+          "exact": true,
+          "expected_masks": {
+            "email": 1,
+            "phone": 1
+          },
+          "actual_masks": {
+            "email": 1,
+            "phone": 1
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.0121
+        },
+        {
+          "case": "date_and_short",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 0.006
+        },
+        {
+          "case": "long_safe",
+          "exact": true,
+          "expected_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "actual_masks": {
+            "email": 0,
+            "phone": 0
+          },
+          "missed": 0,
+          "false_replacements": 0,
+          "elapsed_ms": 7.1717
+        }
+      ],
+      "timing": {
+        "short_corpus_repeats_500": {
+          "median_ms": 0.029,
+          "p95_ms": 0.03
+        },
+        "long_100k_repeats_30": {
+          "median_ms": 7.1161,
+          "p95_ms": 20.7861
+        }
+      }
+    }
+  }
+}

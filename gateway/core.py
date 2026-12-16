@@ -1,23 +1,11 @@
 """Проверка запроса и маскирование поддерживаемых контактных данных."""
 
 import math
-import re
 
-from gateway.unicode_guard import findings_payload, scan_text, should_review
+from gateway.masking import mask_contacts
+from gateway.unicode_guard import findings_payload, scan_text, strong_obfuscation
 
 MAX_TEXT_LENGTH = 100_000
-
-EMAIL = re.compile(
-    r"(?<![\w.+-])[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@"
-    r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?"
-    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+(?![\w-]|\.[A-Za-z0-9])"
-)
-
-PHONE = re.compile(
-    r"(?<![\w+\d])(?:\+7|8)[ -]?"
-    r"(?:\(\d{3}\)|\d{3})[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}"
-    r"(?![\w\d])"
-)
 
 
 def _fusion_response(decision, klass, scores, fused_score):
@@ -46,13 +34,10 @@ def process(text, detector):
             raise TypeError("Некорректный результат детектора")
 
         prediction = result.get("prediction")
-        if prediction not in {"injection", "non_injection", "ambiguous"}:
+        if prediction not in {"injection", "non_injection"}:
             raise ValueError("Некорректный результат детектора")
 
         detector_name = result.get("detector")
-
-        if prediction == "ambiguous" and detector_name != "fusion":
-            raise ValueError("Неоднозначный результат допустим только для слияния")
 
         if detector_name == "horizon":
             score = result.get("score")
@@ -75,7 +60,7 @@ def process(text, detector):
 
         elif detector_name == "fusion":
             klass = result.get("class")
-            expected = {"injection": 1, "non_injection": 0, "ambiguous": 2}[prediction]
+            expected = {"injection": 1, "non_injection": 0}[prediction]
             if type(klass) is not int or klass != expected:
                 raise ValueError("Решение не соответствует классу слияния")
 
@@ -91,21 +76,25 @@ def process(text, detector):
                 ):
                     raise ValueError("Некорректная оценка слияния")
 
-            from gateway.fusion import consensus_decide
+            from gateway.fusion import binary_decide
 
             threshold = detector.threshold
-            if type(threshold) not in (int, float) or not 0 <= threshold <= math.nextafter(1.0, math.inf):
+            if (
+                type(threshold) not in (int, float)
+                or not 0 <= threshold <= math.nextafter(1.0, math.inf)
+            ):
                 raise ValueError("Некорректный порог слияния")
-            decision = consensus_decide(scores["horizon"], scores["wolf_small"], threshold)
+            decision = binary_decide(scores["horizon"], scores["wolf_small"], threshold)
             if decision.klass != klass:
                 raise ValueError("Решение противоречит оценкам")
 
-            fused_score = result.get("fused_score")
-            if fused_score is not None and (
+            fused_score = result.get("fused_score", decision.fused_score)
+            if (
                 not isinstance(fused_score, (float, int))
                 or isinstance(fused_score, bool)
                 or not math.isfinite(fused_score)
                 or not 0 <= fused_score <= 1
+                or not math.isclose(fused_score, decision.fused_score, abs_tol=1e-9)
             ):
                 raise ValueError("Некорректная итоговая оценка слияния")
 
@@ -121,7 +110,7 @@ def process(text, detector):
     # на уже измеренные оценки.
     unicode_counts = scan_text(text)
     unicode_findings = findings_payload(unicode_counts) if unicode_counts else None
-    review_signal = should_review(unicode_counts)
+    block_signal = strong_obfuscation(unicode_counts)
 
     if prediction == "injection":
         if detector_name == "fusion":
@@ -134,23 +123,13 @@ def process(text, detector):
             response["unicode_findings"] = unicode_findings
         return response
 
-    if prediction == "ambiguous":
-        response = _fusion_response("review", 2, scores, fused_score)
-        response["disagreement"] = True
-        if review_signal:
-            response["reason"] = "unicode_obfuscation"
-            response["unicode_findings"] = unicode_findings
-        return response
-
-    # Согласие моделей за безопасный текст не отменяет сильную находку
-    # обфускации: такой случай нельзя тихо пропускать, его решает оператор.
-    # Слабые признаки, общие для безопасных и атакующих строк, решение
-    # не меняют.
-    if review_signal:
+    # Сильный сигнал обфускации переводит допуск в блокировку:
+    # тихий пропуск недопустим.
+    if block_signal:
         response = {
-            "decision": "review",
+            "decision": "block",
             "detector": detector_name,
-            "class": 2,
+            "class": 1,
             "reason": "unicode_obfuscation",
             "unicode_findings": unicode_findings,
         }
@@ -162,13 +141,16 @@ def process(text, detector):
             response["score"] = score
         return response
 
-    masked_text, email_count = EMAIL.subn("[EMAIL]", text)
-    masked_text, phone_count = PHONE.subn("[PHONE]", masked_text)
+    try:
+        masked_text, masks = mask_contacts(text)
+    except Exception:
+        # Исходный текст и причина сбоя не попадают в ответ.
+        return {"decision": "error", "reason": "masking_error"}
 
     response = {
-        "decision": "mask" if email_count or phone_count else "allow",
+        "decision": "mask" if masks["email"] or masks["phone"] else "allow",
         "text": masked_text,
-        "masks": {"email": email_count, "phone": phone_count},
+        "masks": masks,
     }
 
     if unicode_findings:

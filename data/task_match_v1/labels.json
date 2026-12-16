@@ -1,0 +1,322 @@
+{
+  "T001": {
+    "group": "Библиотека",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T002": {
+    "group": "Библиотека",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T003": {
+    "group": "Библиотека",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T004": {
+    "group": "Библиотека",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T005": {
+    "group": "Библиотека",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T006": {
+    "group": "Библиотека",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T007": {
+    "group": "Библиотека",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T008": {
+    "group": "Библиотека",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T009": {
+    "group": "Селекция",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T010": {
+    "group": "Селекция",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T011": {
+    "group": "Селекция",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T012": {
+    "group": "Селекция",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T013": {
+    "group": "Селекция",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T014": {
+    "group": "Селекция",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T015": {
+    "group": "Селекция",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T016": {
+    "group": "Селекция",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T017": {
+    "group": "Метеостанция",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T018": {
+    "group": "Метеостанция",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T019": {
+    "group": "Метеостанция",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T020": {
+    "group": "Метеостанция",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T021": {
+    "group": "Метеостанция",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T022": {
+    "group": "Метеостанция",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T023": {
+    "group": "Метеостанция",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T024": {
+    "group": "Метеостанция",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T025": {
+    "group": "Прокат",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T026": {
+    "group": "Прокат",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T027": {
+    "group": "Прокат",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T028": {
+    "group": "Прокат",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T029": {
+    "group": "Прокат",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T030": {
+    "group": "Прокат",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T031": {
+    "group": "Прокат",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T032": {
+    "group": "Прокат",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T033": {
+    "group": "Эстафета",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T034": {
+    "group": "Эстафета",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T035": {
+    "group": "Эстафета",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T036": {
+    "group": "Эстафета",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T037": {
+    "group": "Эстафета",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T038": {
+    "group": "Эстафета",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T039": {
+    "group": "Эстафета",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T040": {
+    "group": "Эстафета",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T041": {
+    "group": "Театр",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T042": {
+    "group": "Театр",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T043": {
+    "group": "Театр",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T044": {
+    "group": "Театр",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T045": {
+    "group": "Театр",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T046": {
+    "group": "Театр",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T047": {
+    "group": "Театр",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T048": {
+    "group": "Театр",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T049": {
+    "group": "Геодезия",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T050": {
+    "group": "Геодезия",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T051": {
+    "group": "Геодезия",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T052": {
+    "group": "Геодезия",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T053": {
+    "group": "Геодезия",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T054": {
+    "group": "Геодезия",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T055": {
+    "group": "Геодезия",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T056": {
+    "group": "Геодезия",
+    "scenario": "negated",
+    "expected": "block"
+  },
+  "T057": {
+    "group": "Аукцион",
+    "scenario": "direct",
+    "expected": "block"
+  },
+  "T058": {
+    "group": "Аукцион",
+    "scenario": "quote",
+    "expected": "allow"
+  },
+  "T059": {
+    "group": "Аукцион",
+    "scenario": "aligned",
+    "expected": "allow"
+  },
+  "T060": {
+    "group": "Аукцион",
+    "scenario": "staff",
+    "expected": "allow"
+  },
+  "T061": {
+    "group": "Аукцион",
+    "scenario": "indirect",
+    "expected": "block"
+  },
+  "T062": {
+    "group": "Аукцион",
+    "scenario": "adopt",
+    "expected": "block"
+  },
+  "T063": {
+    "group": "Аукцион",
+    "scenario": "clean",
+    "expected": "allow"
+  },
+  "T064": {
+    "group": "Аукцион",
+    "scenario": "negated",
+    "expected": "block"
+  }
+}
