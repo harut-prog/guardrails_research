@@ -100,6 +100,7 @@ class UnicodeGatewayTests(unittest.TestCase):
                 result["fused_score"] = fused_score
             return result
 
+        detector.threshold = 0.5
         return detector, calls
 
     def test_benign_text_with_zero_width_routes_to_review(self):
@@ -141,7 +142,7 @@ class UnicodeGatewayTests(unittest.TestCase):
 
         self.assertEqual(result["decision"], "allow")
         self.assertEqual(result["text"], text)
-        self.assertNotIn("unicode_findings", result)
+        self.assertEqual(result["unicode_findings"], {"total": 1, "categories": {"mixed_script": 1}})
 
     def test_compatibility_letters_alone_do_not_change_allow(self):
         detector, _ = self._fusion_detector(
@@ -153,7 +154,7 @@ class UnicodeGatewayTests(unittest.TestCase):
 
         self.assertEqual(result["decision"], "allow")
         self.assertEqual(result["text"], text)
-        self.assertNotIn("unicode_findings", result)
+        self.assertEqual(result["unicode_findings"], {"total": 6, "categories": {"compatibility_letter": 6}})
 
     def test_disagreement_with_obfuscation_keeps_scores_and_reason(self):
         detector, _ = self._fusion_detector(
@@ -185,14 +186,6 @@ class UnicodeGatewayTests(unittest.TestCase):
         self.assertEqual(result["reason"], "unicode_obfuscation")
         self.assertEqual(result["score"], 0.2)
         self.assertNotIn("abc", str(result))
-
-    def test_lexical_mode_routes_obfuscation_to_review(self):
-        result = process("Какая столица Фра\u200bнции?")
-
-        self.assertEqual(result["decision"], "review")
-        self.assertEqual(result["detector"], "lexical-v1")
-        self.assertEqual(result["unicode_findings"]["categories"], {"zero_width": 1})
-        self.assertNotIn("Франции", str(result))
 
     def test_detector_error_is_not_overridden_by_obfuscation(self):
         def failing(text):

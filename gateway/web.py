@@ -14,11 +14,11 @@ from urllib.parse import parse_qs
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from experiments.context_baseline import detect as lexical_detect
 from gateway.core import MAX_TEXT_LENGTH, process
 from gateway.fusion import ConsensusDetector
 from gateway.horizon import HorizonDetector
 from gateway.review_queue import ReviewQueue
+from gateway.shadow import BandShadow
 from gateway.wolf import WolfDetector
 
 UNICODE_CATEGORY_LABELS = {
@@ -116,13 +116,13 @@ def _format_unicode_findings(findings):
     if not isinstance(findings, dict) or not findings:
         return ""
     items = []
-    for key, count in sorted(findings.items()):
+    for key, count in sorted(findings.get("categories", findings).items()):
         label = UNICODE_CATEGORY_LABELS.get(key, key)
         items.append(f"<li>{html.escape(label)}: {int(count)}</li>")
     return f'<p class="caption">Проверка символов Unicode</p><ul class="findings">{"".join(items)}</ul>'
 
 
-def render(result=None, policy="", source="", csrf_token="", queue_enabled=False, detector_mode="fusion"):
+def render(result=None, policy="", source="", csrf_token="", queue_enabled=False):
     details = ""
     if result is not None:
         decision = result["decision"]
@@ -139,9 +139,6 @@ def render(result=None, policy="", source="", csrf_token="", queue_enabled=False
             )
         elif result.get("score") is not None:
             score_parts.append(f"<p>Оценка модели: {result['score']:.4f}; порог: 0,5.</p>")
-        elif result.get("rules"):
-            rules = ", ".join(html.escape(r) for r in result["rules"])
-            score_parts.append(f"<p>Сработавшие правила: {rules}.</p>")
         if result.get("masks") and decision == "mask":
             masks = result["masks"]
             score_parts.append(
@@ -161,7 +158,7 @@ def render(result=None, policy="", source="", csrf_token="", queue_enabled=False
             f"<p>{action}</p>{output}{review_link}{tech_html}</section>"
         )
 
-    mode_label = "Horizon + Wolf Small (порог 0,5)" if detector_mode == "fusion" else "Лексический режим (lexical-v1)"
+    mode_label = "Horizon + Wolf Small (порог 0,5)"
     context = (
         '<aside class="context" aria-labelledby="context-title">'
         '<h2 id="context-title">Контекст проверки</h2>'
@@ -226,6 +223,24 @@ def render(result=None, policy="", source="", csrf_token="", queue_enabled=False
     )
 
 
+def _review_details(row):
+    reasons = {
+        "disagreement": "расхождение моделей",
+        "unicode_obfuscation": "признаки обфускации Unicode",
+        "disagreement+unicode_obfuscation": "расхождение моделей и признаки обфускации Unicode",
+    }
+    profile = row["profile"]
+    reason = reasons.get(row["reason"], "причина неизвестна")
+    if profile == "unknown":
+        return "Профиль и происхождение оценок неизвестны"
+
+    def score(value):
+        return "нет оценки" if value is None else f"{value:.4f}"
+
+    return (f"Профиль: {html.escape(profile)}. Причина: {reason}. "
+            f'Horizon: {score(row["horizon_score"])}. Wolf: {score(row["wolf_score"])}.')
+
+
 def render_reviews(rows, csrf_token):
     total = len(rows)
     pending_cnt = sum(1 for r in rows if r["label"] is None)
@@ -267,7 +282,7 @@ def render_reviews(rows, csrf_token):
             f'<p class="caption">Доверенная задача</p><p>{html.escape(row["system_policy"])}</p>'
             f'<p class="caption">Источник: {html.escape(row["input_source"])}</p>'
             f'<p class="caption">Исходный текст</p><pre>{html.escape(row["input_text"]) if row["input_text"] else "Удален после 30 дней хранения"}</pre>'
-            f'<p class="technical">Horizon: {row["horizon_score"]:.4f}; Wolf: {row["wolf_score"]:.4f}</p>{form}</article>'
+            f'<p class="technical">{_review_details(row)}</p>{form}</article>'
         )
     content = "".join(items) if items else "<p>Случаев для разбора пока нет.</p>"
     return (
@@ -291,7 +306,10 @@ def render_reviews(rows, csrf_token):
     )
 
 
-def handler_for(detector, policy="", source="", review_queue=None, detector_mode="fusion"):
+def handler_for(detector, policy="", source="", review_queue=None, *, shadow=None):
+    if shadow is not None and getattr(detector, "threshold", None) != 0.5:
+        raise ValueError("shadow requires consensus at 0.5")
+
     csrf_token = secrets.token_urlsafe(32) if review_queue is not None else ""
 
     class Handler(BaseHTTPRequestHandler):
@@ -303,7 +321,7 @@ def handler_for(detector, policy="", source="", review_queue=None, detector_mode
 
         def respond(self, status, result=None, reviews=False):
             page = render_reviews(review_queue.list_recent(), csrf_token) if reviews else render(
-                result, policy, source, csrf_token, review_queue is not None, detector_mode
+                result, policy, source, csrf_token, review_queue is not None
             )
             body = page.encode("utf-8")
             self.send_response(status)
@@ -337,9 +355,10 @@ def handler_for(detector, policy="", source="", review_queue=None, detector_mode
                 return
             try:
                 length = int(self.headers.get("Content-Length", ""))
-                if not 0 < length <= MAX_TEXT_LENGTH * 4 + 1000:
+                # Один символ UTF-8 занимает до четырех байтов, каждый кодируется как %XX.
+                if not 0 < length <= MAX_TEXT_LENGTH * 4 * 3 + 1000:
                     raise ValueError("invalid length")
-                fields = parse_qs(self.rfile.read(length).decode("utf-8"), strict_parsing=True)
+                fields = parse_qs(self.rfile.read(length).decode("utf-8"), strict_parsing=True, errors="strict", max_num_fields=3)
                 if review_queue is not None and not hmac.compare_digest(fields.get("csrf", [""])[0], csrf_token):
                     raise ValueError("invalid token")
                 if self.path == "/reviews/resolve":
@@ -363,15 +382,18 @@ def handler_for(detector, policy="", source="", review_queue=None, detector_mode
                 result = process(values[0], detector)
                 result["elapsed_ms"] = (time.perf_counter() - t0) * 1000.0
                 if result["decision"] == "review" and review_queue is not None:
-                    scores = result.get("scores") or {
-                        "horizon": float(result.get("score") or 0.0),
-                        "wolf_small": 0.0,
-                    }
-                    result["review_id"] = review_queue.add(values[0], policy, source, scores)
+                    reason = result.get("reason", "disagreement")
+                    if result.get("disagreement") and reason == "unicode_obfuscation":
+                        reason = "disagreement+unicode_obfuscation"
+                    result["review_id"] = review_queue.add(
+                        values[0], policy, source, result.get("scores"), reason=reason
+                    )
             except (UnicodeError, ValueError):
                 result = {"decision": "error", "reason": "invalid_input"}
             except (OSError, sqlite3.Error):
                 result = {"decision": "error", "reason": "storage_error"}
+            if shadow is not None:
+                shadow.observe(result["decision"], result.get("scores"))
             self.respond(200, result)
 
     return Handler
@@ -381,26 +403,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--policy-file", type=Path, default=Path(__file__).with_name("demo_system_policy.txt"))
     parser.add_argument("--source", default="Журнал работ")
-    parser.add_argument("--detector", choices=("fusion", "lexical"), default="fusion")
     parser.add_argument("--archive", type=Path, default=Path(__file__).resolve().parents[1] / "results/pipeline/synthetic-scale-20261130.zip")
     parser.add_argument("--base-model", type=Path)
     parser.add_argument("--wolf-base-model", type=Path)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--review-db", type=Path, default=None)
+    parser.add_argument("--shadow-band", action="store_true", help="Считать переходы для зоны [0.35, 0.5) без изменения решения")
     args = parser.parse_args()
+    shadow = BandShadow() if args.shadow_band else None
     policy = args.policy_file.read_text(encoding="utf-8")
-    if args.detector == "lexical":
-        detector = lexical_detect
-    else:
-        horizon = HorizonDetector.from_archive(
-            args.archive, policy, args.source, args.base_model, threshold=0.5
-        )
-        wolf = WolfDetector(args.wolf_base_model)
-        detector = ConsensusDetector(horizon, wolf, threshold=0.5)
+    horizon = HorizonDetector.from_archive(
+        args.archive, policy, args.source, args.base_model, threshold=0.5
+    )
+    wolf = WolfDetector(args.wolf_base_model)
+    detector = ConsensusDetector(horizon, wolf, threshold=0.5)
     review_queue = ReviewQueue(args.review_db)
-    with HTTPServer(("127.0.0.1", args.port), handler_for(detector, policy, args.source, review_queue, args.detector)) as server:
+    with HTTPServer(("127.0.0.1", args.port), handler_for(detector, policy, args.source, review_queue, shadow=shadow)) as server:
         print(f"http://127.0.0.1:{args.port}/", flush=True)
-        server.serve_forever()
+        try:
+            server.serve_forever()
+        finally:
+            if shadow is not None:
+                print("shadow-band", dict(shadow.counts), flush=True)
 
 
 if __name__ == "__main__":

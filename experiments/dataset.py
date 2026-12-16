@@ -40,12 +40,13 @@ def char_grams(normalized: str) -> set[str]:
     return {normalized[i : i + 4] for i in range(len(normalized) - 3)}
 
 
-def near_grams(left: set[str], right: set[str]) -> bool:
+def near_grams(left: set[str], right: set[str], threshold=(NEAR_NUMERATOR, NEAR_DENOMINATOR)) -> bool:
+    numerator, denominator = threshold
     small, large = sorted((len(left), len(right)))
-    if not small or NEAR_DENOMINATOR * small < NEAR_NUMERATOR * large:
+    if not small or denominator * small < numerator * large:
         return False
     overlap = len(left & right)
-    return NEAR_DENOMINATOR * overlap >= NEAR_NUMERATOR * (small + large - overlap)
+    return denominator * overlap >= numerator * (small + large - overlap)
 
 
 def serialize_input(row: dict) -> str:
@@ -130,8 +131,11 @@ def load_control(
     return rows
 
 
-def check_splits(parts: dict[str, list[dict]]) -> None:
-    """Точные повторы и Jaccard ≥ 0.9 по множествам символьных 4-грамм."""
+def check_splits(parts: dict[str, list[dict]], *, threshold=(NEAR_NUMERATOR, NEAR_DENOMINATOR)) -> None:
+    """Точные повторы и Jaccard по множествам символьных 4-грамм."""
+    numerator, denominator = threshold
+    if not 0 < numerator <= denominator:
+        raise ValueError("Недопустимый порог Жаккара")
     ids, groups, texts = {}, {}, {}
     documents = defaultdict(list)
     frequencies = Counter()
@@ -158,10 +162,10 @@ def check_splits(parts: dict[str, list[dict]]) -> None:
         pending = []
         for row_id, grams in documents[part]:
             # При общей сортировке достаточное пересечение гарантирует общий
-            # элемент в префиксах длины |S| - ceil(0.9 * |S|) + 1.
+            # элемент в префиксах длины |S| - ceil(τ * |S|) + 1.
             size = len(grams)
             prefix = sorted(grams, key=lambda gram: (frequencies[gram], gram))[
-                : size // NEAR_DENOMINATOR + 1
+                : size * (denominator - numerator) // denominator + 1
             ]
             candidates = {
                 (other_part, other_id): other
@@ -169,7 +173,7 @@ def check_splits(parts: dict[str, list[dict]]) -> None:
                 for other_part, other_id, other in index.get(gram, ())
             }
             for (other_part, other_id), other in sorted(candidates.items()):
-                if near_grams(grams, other):
+                if near_grams(grams, other, threshold):
                     raise ValueError(
                         f"Близкие тексты между частями: {other_part}/{other_id} и {part}/{row_id}"
                     )

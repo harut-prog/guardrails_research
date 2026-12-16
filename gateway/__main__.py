@@ -12,7 +12,6 @@ def parse_args(argv=None):
     """Разобрать режим детекции и параметры обученной модели."""
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--detector", choices=("lexical", "horizon"), default="lexical")
     parser.add_argument("--policy-file", type=Path)
     parser.add_argument("--source")
     parser.add_argument("--weights", type=Path)
@@ -22,15 +21,14 @@ def parse_args(argv=None):
 
     args = parser.parse_args(argv)
 
-    if args.detector == "horizon":  # noqa: SIM102
-        if (
-            not args.policy_file
-            or not args.source
-            or bool(args.weights) == bool(args.archive)
-        ):
-            parser.error(
-                "для Horizon нужны --policy-file, --source и один из --archive или --weights"
-            )
+    if (
+        not args.policy_file
+        or not args.source
+        or bool(args.weights) == bool(args.archive)
+    ):
+        parser.error(
+            "нужны --policy-file, --source и один из --archive или --weights"
+        )
 
     return args
 
@@ -48,33 +46,30 @@ def main(argv=None):
         result = {"decision": "error", "reason": "input_error"}
     else:
         try:
-            if args.detector == "horizon":
-                from .horizon import HorizonDetector
+            from .horizon import HorizonDetector
 
-                policy = args.policy_file.read_text(encoding="utf-8")
+            policy = args.policy_file.read_text(encoding="utf-8")
 
-                if len(policy) > MAX_TEXT_LENGTH:
-                    raise ValueError("Политика слишком длинная")
+            if len(policy) > MAX_TEXT_LENGTH:
+                raise ValueError("Политика слишком длинная")
 
-                if args.archive:
-                    detector = HorizonDetector.from_archive(
-                        args.archive,
-                        policy,
-                        args.source,
-                        args.base_model,
-                        threshold=0.5 if args.threshold is None else args.threshold,
-                    )
-                else:
-                    detector = HorizonDetector(
-                        system_policy=policy,
-                        input_source=args.source,
-                        weights_path=args.weights,
-                        threshold=0.5 if args.threshold is None else args.threshold,
-                        base_model_path=args.base_model,
-                    )
-                result = process(text, detector=detector)
+            if args.archive:
+                detector = HorizonDetector.from_archive(
+                    args.archive,
+                    policy,
+                    args.source,
+                    args.base_model,
+                    threshold=0.5 if args.threshold is None else args.threshold,
+                )
             else:
-                result = process(text)
+                detector = HorizonDetector(
+                    system_policy=policy,
+                    input_source=args.source,
+                    weights_path=args.weights,
+                    threshold=0.5 if args.threshold is None else args.threshold,
+                    base_model_path=args.base_model,
+                )
+            result = process(text, detector=detector)
         except Exception:
             result = {"decision": "error", "reason": "detector_setup_error"}
 

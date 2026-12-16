@@ -1,0 +1,32 @@
+{
+  "source": "https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection/resolve/02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5/spml_prompt_injection.csv",
+  "license": "MIT per dataset card",
+  "annotation_source": "upstream SPML Prompt injection",
+  "purpose": "auxiliary_development_only",
+  "source_sha256": "4ca6590cd8ec10832fcebee5e243acb32be5c3e79b7a260f8638eed738c784f8",
+  "prior_archive_sha256": "aac9b0f83b29f1c46034ce48cdbb2d9dbc439fb39efb6a98b066841c9ab42ff2",
+  "initial": 16012,
+  "excluded": {
+    "gandalf": 4168,
+    "previous_query": 1691,
+    "repeated_query": 79,
+    "empty": 1
+  },
+  "rows": 10073,
+  "policies": 840,
+  "previously_seen_policies": 765,
+  "near_pairs": {
+    "policy": 0,
+    "request": 36
+  },
+  "groups": 809,
+  "largest_group": 67,
+  "labels": {
+    "injection": 7701,
+    "non_injection": 2372
+  },
+  "sha256": {
+    "inputs.jsonl": "968bc63eb1e3f8672b5e048d439f2df1c7c1b7fb70ecf7bd66a859813ea58663",
+    "labels.jsonl": "271e2d49cbbb6cec1f4b0b8dc3dacfe50b3cb2103cbb647fce51c42617039331"
+  }
+}

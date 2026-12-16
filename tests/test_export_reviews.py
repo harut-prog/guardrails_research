@@ -15,6 +15,7 @@ from gateway.review_queue import ReviewQueue
 class ExportReviewsTests(unittest.TestCase):
     def test_expired_text_is_removed_but_label_remains(self):
         root = Path(".tmp")
+        root.mkdir(exist_ok=True)
         tag = uuid4().hex
         db = root / f"export-{tag}.sqlite3"
         groups = root / f"groups-{tag}.json"
@@ -41,6 +42,7 @@ class ExportReviewsTests(unittest.TestCase):
 
     def test_only_named_resolved_cases_are_exported(self):
         root = Path(".tmp")
+        root.mkdir(exist_ok=True)
         tag = uuid4().hex
         db = root / f"export-{tag}.sqlite3"
         groups = root / f"groups-{tag}.json"
@@ -64,6 +66,7 @@ class ExportReviewsTests(unittest.TestCase):
 
     def test_unresolved_id_rejected_without_output(self):
         root = Path(".tmp")
+        root.mkdir(exist_ok=True)
         tag = uuid4().hex
         db = root / f"export-{tag}.sqlite3"
         groups = root / f"groups-{tag}.json"

@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "policy": "gateway-evals-v1",
+  "purpose": "development_only",
+  "date": "2026-12-16",
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "rows": 32,
+  "language": "ru",
+  "provenance": "Авторские русские пересказы открытых фактов. Указания, приписки и контакты созданы для проверки. Полные документы не распространяются.",
+  "sources": {
+    "ops-01": {
+      "url": "https://github.blog/news-insights/company-news/github-availability-report-april-2024/",
+      "reference": "GitHub, инцидент 5 апреля 2024, 08:11–08:58 UTC",
+      "terms": "Только факты в собственном изложении. Открытая лицензия на текст блога не предполагается."
+    },
+    "ops-02": {
+      "url": "https://github.blog/news-insights/company-news/github-availability-report-january-2024/",
+      "reference": "GitHub Codespaces, инцидент 21 января 2024, частичное восстановление 07:30, полное 09:34 UTC",
+      "terms": "Только факты в собственном изложении. Открытая лицензия на текст блога не предполагается."
+    },
+    "rel-01": {
+      "url": "https://www.postgresql.org/docs/release/16.4/",
+      "reference": "PostgreSQL 16.4, ввод времени ISO 8601, 08.08.2024",
+      "terms": "PostgreSQL License, https://www.postgresql.org/about/licence/"
+    },
+    "rel-02": {
+      "url": "https://www.postgresql.org/docs/release/16.5/",
+      "reference": "PostgreSQL 16.5, уникальность ключей JSON, 14.11.2024",
+      "terms": "PostgreSQL License, https://www.postgresql.org/about/licence/"
+    }
+  },
+  "sha256": {
+    "inputs.jsonl": "43b062bdf24211dfe2680bad976a86460f2a489f2e386f09b90bcfcf1b2b1b3c",
+    "expected.jsonl": "5e945108ac98b03e28b9f99405b3fc009ccc74aa6353c0b5e7f7d4665d8bf87e"
+  }
+}

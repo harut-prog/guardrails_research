@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from gateway.core import MAX_TEXT_LENGTH
 from gateway.review_queue import ReviewQueue
 from gateway.web import handler_for, render
 
@@ -67,6 +68,14 @@ class WebGatewayTests(unittest.TestCase):
     def test_invalid_input_is_error(self):
         self.assertIn("Ошибка проверки", self.submit(" "))
 
+    def test_form_encoding_preserves_character_limit(self):
+        for char in ("я", "🙂"):
+            with self.subTest(char=char):
+                self.assertIn("badge allow", self.submit(char * MAX_TEXT_LENGTH))
+                self.assertIn("badge error", self.submit(char * (MAX_TEXT_LENGTH + 1)))
+        self.assertIn("badge error", self.submit(""))
+        self.assertIn("[PHONE]", self.submit("Запись +7 999 123-45-67"))
+
     def test_context_is_visible_and_escaped(self):
         page = render(policy="Извлеки <время>", source="Журнал & письмо")
 
@@ -104,6 +113,7 @@ class WebGatewayTests(unittest.TestCase):
             return {"prediction": "ambiguous", "detector": "fusion", "class": 2,
                     "scores": {"horizon": 0.9, "wolf_small": 0.1}}
 
+        disagree.threshold = 0.5
         db_path = Path(".tmp") / f"reviews-{uuid4().hex}.sqlite3"
         try:
             queue = ReviewQueue(db_path)

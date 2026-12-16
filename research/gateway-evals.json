@@ -1,0 +1,12 @@
+{
+  "purpose": "diagnostic_transfer_only",
+  "panels": ["russian_control", "public_control", "flask", "shadow-band"],
+  "excluded": {"shadow-short": "same groups as shadow-band, attacks only", "synthetic_test": "template stress, historical selection", "spml": "different task, potential training overlap"},
+  "models": ["arsguard", "horizon_base", "wolf_small", "wolf_full", "protectai", "promptforest_pg2"],
+  "split": "hold out each panel, rotate one remaining panel for thresholds, fit on the other two",
+  "threshold_budget": 0.30,
+  "average_first_weights": [0.25, 0.5, 0.75],
+  "objective": ["fewest FN", "fewest FP", "fewest automatic class 2", "fewest reviews"],
+  "proposed_targets": {"max_FN_rate": 0.02, "max_FP_rate": 0.02, "min_allow_safe_rate": 0.80, "min_review_ambiguous_rate": 0.80, "max_review_rate": 0.30, "max_error_rate": 0.01},
+  "approved_for_release": false
+}

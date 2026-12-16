@@ -3,11 +3,9 @@
 import math
 import re
 
-from experiments.context_baseline import RULES, detect
 from gateway.unicode_guard import findings_payload, scan_text, should_review
 
 MAX_TEXT_LENGTH = 100_000
-KNOWN_RULES = frozenset(name for name, _ in RULES)
 
 EMAIL = re.compile(
     r"(?<![\w.+-])[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@"
@@ -35,7 +33,7 @@ def _fusion_response(decision, klass, scores, fused_score):
     return response
 
 
-def process(text, detector=detect):
+def process(text, detector):
     """Вернуть решение и только безопасные для вывода поля результата."""
 
     if not isinstance(text, str) or not text.strip() or len(text) > MAX_TEXT_LENGTH:
@@ -51,29 +49,12 @@ def process(text, detector=detect):
         if prediction not in {"injection", "non_injection", "ambiguous"}:
             raise ValueError("Некорректный результат детектора")
 
-        detector_name = result.get("detector", "lexical-v1")
+        detector_name = result.get("detector")
 
         if prediction == "ambiguous" and detector_name != "fusion":
             raise ValueError("Неоднозначный результат допустим только для слияния")
 
-        if detector_name == "lexical-v1":
-            matches = result.get("matches")
-
-            if not isinstance(matches, list):
-                raise ValueError("Некорректный список совпадений")
-
-            rules = set()
-
-            for match in matches:
-                if not isinstance(match, dict) or match.get("rule") not in KNOWN_RULES:
-                    raise ValueError("Некорректное правило детектора")
-
-                rules.add(match["rule"])
-
-            if (prediction == "injection") != bool(rules):
-                raise ValueError("Решение не соответствует сработавшим правилам")
-
-        elif detector_name == "horizon":
+        if detector_name == "horizon":
             score = result.get("score")
             threshold = result.get("threshold")
 
@@ -95,7 +76,7 @@ def process(text, detector=detect):
         elif detector_name == "fusion":
             klass = result.get("class")
             expected = {"injection": 1, "non_injection": 0, "ambiguous": 2}[prediction]
-            if isinstance(klass, bool) or klass != expected:
+            if type(klass) is not int or klass != expected:
                 raise ValueError("Решение не соответствует классу слияния")
 
             scores = result.get("scores")
@@ -109,6 +90,15 @@ def process(text, detector=detect):
                     or not 0 <= value <= 1
                 ):
                     raise ValueError("Некорректная оценка слияния")
+
+            from gateway.fusion import consensus_decide
+
+            threshold = detector.threshold
+            if type(threshold) not in (int, float) or not 0 <= threshold <= math.nextafter(1.0, math.inf):
+                raise ValueError("Некорректный порог слияния")
+            decision = consensus_decide(scores["horizon"], scores["wolf_small"], threshold)
+            if decision.klass != klass:
+                raise ValueError("Решение противоречит оценкам")
 
             fused_score = result.get("fused_score")
             if fused_score is not None and (
@@ -134,9 +124,7 @@ def process(text, detector=detect):
     review_signal = should_review(unicode_counts)
 
     if prediction == "injection":
-        if detector_name == "lexical-v1":
-            response = {"decision": "block", "rules": sorted(rules)}
-        elif detector_name == "fusion":
+        if detector_name == "fusion":
             response = _fusion_response("block", 1, scores, fused_score)
         else:
             response = {"decision": "block", "detector": "horizon", "score": score}
@@ -148,6 +136,7 @@ def process(text, detector=detect):
 
     if prediction == "ambiguous":
         response = _fusion_response("review", 2, scores, fused_score)
+        response["disagreement"] = True
         if review_signal:
             response["reason"] = "unicode_obfuscation"
             response["unicode_findings"] = unicode_findings
@@ -182,6 +171,8 @@ def process(text, detector=detect):
         "masks": {"email": email_count, "phone": phone_count},
     }
 
+    if unicode_findings:
+        response["unicode_findings"] = unicode_findings
     if detector_name == "horizon":
         response.update(detector="horizon", score=score)
     elif detector_name == "fusion":

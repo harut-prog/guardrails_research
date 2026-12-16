@@ -33,12 +33,13 @@ def export_reviews(db_path, groups_path, output_path):
             "origin": "local_review_queue",
             "created_at": row["created_at"],
             "resolved_at": row["resolved_at"],
+            "profile": row["profile"],
+            "reason": row["reason"],
             "horizon_score": row["horizon_score"],
             "wolf_score": row["wolf_score"],
         })
     with Path(output_path).open("x", encoding="utf-8", newline="\n") as output:
-        for record in records:
-            output.write(json.dumps(record, ensure_ascii=False) + "\n")
+        output.writelines(json.dumps(record, ensure_ascii=False) + "\n" for record in records)
     return len(records)
 
 

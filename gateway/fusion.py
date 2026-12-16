@@ -224,7 +224,7 @@ class ConsensusDetector:
     """
 
     def __init__(self, horizon, wolf, threshold: float = 0.5):
-        if not 0 <= threshold <= math.nextafter(1.0, math.inf):
+        if type(threshold) not in (int, float) or not 0 <= threshold <= math.nextafter(1.0, math.inf):
             raise ValueError("Порог вне допустимого диапазона")
         self.horizon = horizon
         self.wolf = wolf

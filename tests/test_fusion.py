@@ -111,6 +111,7 @@ class GatewayFusionTests(unittest.TestCase):
                 result["fused_score"] = fused_score
             return result
 
+        detector.threshold = 0.5
         return detector
 
     def test_block_does_not_return_input(self):
