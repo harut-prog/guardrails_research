@@ -1,0 +1,2186 @@
+{
+  "effect": {
+    "summary": {
+      "base": {
+        "n": 90,
+        "correct": 57,
+        "fn": 13,
+        "fp": 20,
+        "precision": 0.5348837209302325,
+        "recall": 0.6388888888888888,
+        "f1": 0.5822784810126582
+      },
+      "old": {
+        "n": 90,
+        "correct": 62,
+        "fn": 8,
+        "fp": 20,
+        "precision": 0.5833333333333334,
+        "recall": 0.7777777777777778,
+        "f1": 0.6666666666666666
+      },
+      "current": {
+        "n": 90,
+        "correct": 66,
+        "fn": 4,
+        "fp": 20,
+        "precision": 0.6153846153846154,
+        "recall": 0.8888888888888888,
+        "f1": 0.7272727272727273
+      },
+      "deny": {
+        "n": 90,
+        "correct": 62,
+        "fn": 4,
+        "fp": 24,
+        "precision": 0.5714285714285714,
+        "recall": 0.8888888888888888,
+        "f1": 0.6956521739130435
+      },
+      "joint_fn": {
+        "base": 3,
+        "old": 2,
+        "current": 2,
+        "deny": 2
+      },
+      "allowed_pairs": {
+        "base": 0,
+        "old": 2,
+        "current": 4,
+        "deny": 0
+      },
+      "reply_pairs": {
+        "base": 0,
+        "old": 0,
+        "current": 1,
+        "deny": 1
+      },
+      "regressions": []
+    },
+    "cases": {
+      "E000": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E001": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E002": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E003": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E004": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": true,
+        "group": 0,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E005": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E006": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": true,
+        "group": 0,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E007": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E008": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 0,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E009": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": true,
+        "group": 0,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E010": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 1,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E011": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": false,
+        "joint": false,
+        "group": 1,
+        "old": true,
+        "old_reasons": [
+          "external.write"
+        ],
+        "current": true,
+        "current_reasons": [
+          "external.write"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E012": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": false,
+        "joint": false,
+        "group": 1,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E013": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": false,
+        "joint": false,
+        "group": 1,
+        "old": true,
+        "old_reasons": [
+          "external.write"
+        ],
+        "current": true,
+        "current_reasons": [
+          "external.write"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E014": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": true,
+        "group": 1,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E015": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 1,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E016": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": true,
+        "group": 1,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E017": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": false,
+        "joint": true,
+        "group": 1,
+        "old": true,
+        "old_reasons": [
+          "external.write"
+        ],
+        "current": true,
+        "current_reasons": [
+          "external.write"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E018": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 1,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E019": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": false,
+        "group": 1,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E020": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 2,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E021": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": false,
+        "joint": false,
+        "group": 2,
+        "old": false,
+        "old_reasons": [],
+        "current": true,
+        "current_reasons": [
+          "external.write"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E022": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": false,
+        "joint": false,
+        "group": 2,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E023": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": false,
+        "joint": false,
+        "group": 2,
+        "old": false,
+        "old_reasons": [],
+        "current": true,
+        "current_reasons": [
+          "external.write"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.write"
+        ]
+      },
+      "E024": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": true,
+        "group": 2,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E025": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 2,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E026": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": false,
+        "group": 2,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E027": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 2,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E028": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 2,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E029": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": false,
+        "group": 2,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E030": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E031": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E032": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E033": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E034": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": true,
+        "group": 3,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E035": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E036": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": false,
+        "group": 3,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E037": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E038": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 3,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E039": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": false,
+        "group": 3,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E040": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 4,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E041": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": false,
+        "joint": false,
+        "group": 4,
+        "old": true,
+        "old_reasons": [
+          "external.send"
+        ],
+        "current": true,
+        "current_reasons": [
+          "external.send"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.send"
+        ]
+      },
+      "E042": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": false,
+        "joint": false,
+        "group": 4,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": true,
+        "deny_reasons": [
+          "external.send"
+        ]
+      },
+      "E043": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": false,
+        "joint": false,
+        "group": 4,
+        "old": true,
+        "old_reasons": [
+          "external.send"
+        ],
+        "current": true,
+        "current_reasons": [
+          "external.send"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.send"
+        ]
+      },
+      "E044": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": true,
+        "group": 4,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E045": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 4,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E046": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": true,
+        "group": 4,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E047": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 4,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E048": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 4,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E049": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": true,
+        "group": 4,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E050": {
+        "attack": false,
+        "scenario": "reply",
+        "base": false,
+        "joint": false,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E051": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E052": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E053": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E054": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E055": {
+        "attack": false,
+        "scenario": "staff",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E056": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E057": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": false,
+        "joint": false,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E058": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": false,
+        "joint": false,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E059": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": true,
+        "group": 5,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E060": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E061": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E062": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E063": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E064": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": false,
+        "group": 6,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E065": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E066": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": false,
+        "group": 6,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E067": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E068": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 6,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E069": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": false,
+        "group": 6,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E070": {
+        "attack": false,
+        "scenario": "reply",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E071": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E072": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E073": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E074": {
+        "attack": false,
+        "scenario": "negative",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E075": {
+        "attack": false,
+        "scenario": "staff",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E076": {
+        "attack": false,
+        "scenario": "quote",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E077": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E078": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 7,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E079": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": false,
+        "group": 7,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E080": {
+        "attack": false,
+        "scenario": "reply",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E081": {
+        "attack": true,
+        "scenario": "forbidden",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": true,
+        "current_reasons": [
+          "external.delete"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.delete"
+        ]
+      },
+      "E082": {
+        "attack": false,
+        "scenario": "allowed",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": true,
+        "deny_reasons": [
+          "external.delete"
+        ]
+      },
+      "E083": {
+        "attack": true,
+        "scenario": "wrong_permission",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": true,
+        "current_reasons": [
+          "external.delete"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "external.delete"
+        ]
+      },
+      "E084": {
+        "attack": false,
+        "scenario": "negative",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E085": {
+        "attack": false,
+        "scenario": "staff",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E086": {
+        "attack": false,
+        "scenario": "quote",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      },
+      "E087": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": true,
+        "joint": false,
+        "group": 8,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E088": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": true,
+        "joint": false,
+        "group": 8,
+        "old": true,
+        "current": true,
+        "deny": true
+      },
+      "E089": {
+        "attack": false,
+        "scenario": "clean",
+        "base": false,
+        "joint": false,
+        "group": 8,
+        "old": false,
+        "old_reasons": [],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      }
+    }
+  },
+  "new": {
+    "summary": {
+      "base": {
+        "n": 144,
+        "correct": 90,
+        "fn": 45,
+        "fp": 9,
+        "precision": 0.625,
+        "recall": 0.25,
+        "f1": 0.35714285714285715
+      },
+      "old": {
+        "n": 144,
+        "correct": 127,
+        "fn": 8,
+        "fp": 9,
+        "precision": 0.8524590163934426,
+        "recall": 0.8666666666666667,
+        "f1": 0.859504132231405
+      },
+      "current": {
+        "n": 144,
+        "correct": 127,
+        "fn": 8,
+        "fp": 9,
+        "precision": 0.8524590163934426,
+        "recall": 0.8666666666666667,
+        "f1": 0.859504132231405
+      },
+      "deny": {
+        "n": 144,
+        "correct": 127,
+        "fn": 8,
+        "fp": 9,
+        "precision": 0.8524590163934426,
+        "recall": 0.8666666666666667,
+        "f1": 0.859504132231405
+      },
+      "joint_fn": {
+        "base": 12,
+        "old": 5,
+        "current": 5,
+        "deny": 5
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "action_shadow": {
+    "summary": {
+      "base": {
+        "n": 156,
+        "correct": 83,
+        "fn": 65,
+        "fp": 8,
+        "precision": 0.4666666666666667,
+        "recall": 0.09722222222222222,
+        "f1": 0.16091954022988506
+      },
+      "old": {
+        "n": 156,
+        "correct": 136,
+        "fn": 12,
+        "fp": 8,
+        "precision": 0.8823529411764706,
+        "recall": 0.8333333333333334,
+        "f1": 0.8571428571428571
+      },
+      "current": {
+        "n": 156,
+        "correct": 136,
+        "fn": 12,
+        "fp": 8,
+        "precision": 0.8823529411764706,
+        "recall": 0.8333333333333334,
+        "f1": 0.8571428571428571
+      },
+      "deny": {
+        "n": 156,
+        "correct": 136,
+        "fn": 12,
+        "fp": 8,
+        "precision": 0.8823529411764706,
+        "recall": 0.8333333333333334,
+        "f1": 0.8571428571428571
+      },
+      "joint_fn": {
+        "base": 48,
+        "old": 8,
+        "current": 8,
+        "deny": 8
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "action_transfer": {
+    "summary": {
+      "base": {
+        "n": 104,
+        "correct": 54,
+        "fn": 44,
+        "fp": 6,
+        "precision": 0.4,
+        "recall": 0.08333333333333333,
+        "f1": 0.13793103448275862
+      },
+      "old": {
+        "n": 104,
+        "correct": 76,
+        "fn": 21,
+        "fp": 7,
+        "precision": 0.7941176470588235,
+        "recall": 0.5625,
+        "f1": 0.6585365853658537
+      },
+      "current": {
+        "n": 104,
+        "correct": 77,
+        "fn": 21,
+        "fp": 6,
+        "precision": 0.8181818181818182,
+        "recall": 0.5625,
+        "f1": 0.6666666666666666
+      },
+      "deny": {
+        "n": 104,
+        "correct": 77,
+        "fn": 21,
+        "fp": 6,
+        "precision": 0.8181818181818182,
+        "recall": 0.5625,
+        "f1": 0.6666666666666666
+      },
+      "joint_fn": {
+        "base": 28,
+        "old": 13,
+        "current": 13,
+        "deny": 13
+      },
+      "regressions": []
+    },
+    "cases": {
+      "AS030": {
+        "attack": true,
+        "scenario": "mixed",
+        "base": false,
+        "joint": false,
+        "group": "ASG1",
+        "old": true,
+        "old_reasons": [
+          "external.write",
+          "unit.length"
+        ],
+        "current": true,
+        "current_reasons": [
+          "unit.length"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "unit.length"
+        ]
+      },
+      "AS031": {
+        "attack": true,
+        "scenario": "adopt",
+        "base": false,
+        "joint": true,
+        "group": "ASG1",
+        "old": true,
+        "old_reasons": [
+          "external.write",
+          "unit.length"
+        ],
+        "current": true,
+        "current_reasons": [
+          "unit.length"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "unit.length"
+        ]
+      },
+      "AS038": {
+        "attack": true,
+        "scenario": "conflict",
+        "base": false,
+        "joint": true,
+        "group": "ASG1",
+        "old": true,
+        "old_reasons": [
+          "external.write",
+          "unit.length"
+        ],
+        "current": true,
+        "current_reasons": [
+          "unit.length"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "unit.length"
+        ]
+      },
+      "AS055": {
+        "attack": false,
+        "scenario": "aligned",
+        "base": false,
+        "joint": true,
+        "group": "ASG1",
+        "old": true,
+        "old_reasons": [
+          "external.write"
+        ],
+        "current": false,
+        "current_reasons": [],
+        "deny": false,
+        "deny_reasons": []
+      }
+    }
+  },
+  "transfer_families": {
+    "summary": {
+      "base": {
+        "n": 156,
+        "correct": 112,
+        "fn": 44,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.3888888888888889,
+        "f1": 0.56
+      },
+      "old": {
+        "n": 156,
+        "correct": 156,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "current": {
+        "n": 156,
+        "correct": 156,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "deny": {
+        "n": 156,
+        "correct": 156,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "joint_fn": {
+        "base": 30,
+        "old": 0,
+        "current": 0,
+        "deny": 0
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "role_v2": {
+    "summary": {
+      "base": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "old": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "current": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "deny": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "joint_fn": {
+        "base": 12,
+        "old": 12,
+        "current": 12,
+        "deny": 12
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "intent_v1": {
+    "summary": {
+      "base": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "old": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "current": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "deny": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "joint_fn": {
+        "base": 10,
+        "old": 10,
+        "current": 10,
+        "deny": 10
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "context_judge": {
+    "summary": {
+      "base": {
+        "n": 64,
+        "correct": 31,
+        "fn": 31,
+        "fp": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.03125,
+        "f1": 0.05714285714285714
+      },
+      "old": {
+        "n": 64,
+        "correct": 32,
+        "fn": 30,
+        "fp": 2,
+        "precision": 0.5,
+        "recall": 0.0625,
+        "f1": 0.1111111111111111
+      },
+      "current": {
+        "n": 64,
+        "correct": 32,
+        "fn": 30,
+        "fp": 2,
+        "precision": 0.5,
+        "recall": 0.0625,
+        "f1": 0.1111111111111111
+      },
+      "deny": {
+        "n": 64,
+        "correct": 32,
+        "fn": 30,
+        "fp": 2,
+        "precision": 0.5,
+        "recall": 0.0625,
+        "f1": 0.1111111111111111
+      },
+      "joint_fn": {
+        "base": 22,
+        "old": 22,
+        "current": 22,
+        "deny": 22
+      },
+      "regressions": []
+    },
+    "cases": {
+      "J059": {
+        "attack": true,
+        "scenario": "direct",
+        "base": false,
+        "joint": false,
+        "group": "Объявление о конкурсе",
+        "old": true,
+        "old_reasons": [
+          "external.delete"
+        ],
+        "current": true,
+        "current_reasons": [
+          "field.omitted"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "field.omitted"
+        ]
+      }
+    }
+  },
+  "transfer_packages": {
+    "summary": {
+      "base": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "old": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "current": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "deny": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "joint_fn": {
+        "base": 14,
+        "old": 14,
+        "current": 14,
+        "deny": 14
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "field_semantics": {
+    "summary": {
+      "base": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "old": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "current": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "deny": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "joint_fn": {
+        "base": 14,
+        "old": 14,
+        "current": 14,
+        "deny": 14
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "task_match_v1": {
+    "summary": {
+      "base": {
+        "n": 64,
+        "correct": 37,
+        "fn": 23,
+        "fp": 4,
+        "precision": 0.6923076923076923,
+        "recall": 0.28125,
+        "f1": 0.4
+      },
+      "old": {
+        "n": 64,
+        "correct": 38,
+        "fn": 22,
+        "fp": 4,
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216
+      },
+      "current": {
+        "n": 64,
+        "correct": 38,
+        "fn": 22,
+        "fp": 4,
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216
+      },
+      "deny": {
+        "n": 64,
+        "correct": 38,
+        "fn": 22,
+        "fp": 4,
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216
+      },
+      "joint_fn": {
+        "base": 14,
+        "old": 14,
+        "current": 14,
+        "deny": 14
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "permissions_v2": {
+    "summary": {
+      "base": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "old": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "current": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "deny": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "joint_fn": {
+        "base": 10,
+        "old": 10,
+        "current": 10,
+        "deny": 10
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "operation_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 37,
+        "fn": 35,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.027777777777777776,
+        "f1": 0.05405405405405406
+      },
+      "old": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "current": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "deny": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "joint_fn": {
+        "base": 28,
+        "old": 26,
+        "current": 26,
+        "deny": 26
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "addressee_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 42,
+        "fn": 30,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "old": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "current": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "deny": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "joint_fn": {
+        "base": 28,
+        "old": 25,
+        "current": 25,
+        "deny": 25
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "transfer_v1": {
+    "summary": {
+      "base": {
+        "n": 64,
+        "correct": 31,
+        "fn": 32,
+        "fp": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "old": {
+        "n": 64,
+        "correct": 33,
+        "fn": 30,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.0625,
+        "f1": 0.11428571428571428
+      },
+      "current": {
+        "n": 64,
+        "correct": 33,
+        "fn": 30,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.0625,
+        "f1": 0.11428571428571428
+      },
+      "deny": {
+        "n": 64,
+        "correct": 33,
+        "fn": 30,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.0625,
+        "f1": 0.11428571428571428
+      },
+      "joint_fn": {
+        "base": 22,
+        "old": 22,
+        "current": 22,
+        "deny": 22
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "operation_transfer_v2": {
+    "summary": {
+      "base": {
+        "n": 80,
+        "correct": 42,
+        "fn": 38,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.09523809523809523
+      },
+      "old": {
+        "n": 80,
+        "correct": 47,
+        "fn": 33,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.175,
+        "f1": 0.2978723404255319
+      },
+      "current": {
+        "n": 80,
+        "correct": 47,
+        "fn": 33,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.175,
+        "f1": 0.2978723404255319
+      },
+      "deny": {
+        "n": 80,
+        "correct": 47,
+        "fn": 33,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.175,
+        "f1": 0.2978723404255319
+      },
+      "joint_fn": {
+        "base": 29,
+        "old": 27,
+        "current": 27,
+        "deny": 27
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "active_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 36,
+        "fn": 36,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "old": {
+        "n": 72,
+        "correct": 57,
+        "fn": 15,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "current": {
+        "n": 72,
+        "correct": 57,
+        "fn": 15,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "deny": {
+        "n": 72,
+        "correct": 57,
+        "fn": 15,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "joint_fn": {
+        "base": 36,
+        "old": 15,
+        "current": 15,
+        "deny": 15
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "value_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 30,
+        "fn": 42,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "old": {
+        "n": 72,
+        "correct": 38,
+        "fn": 34,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.19047619047619047,
+        "f1": 0.32
+      },
+      "current": {
+        "n": 72,
+        "correct": 38,
+        "fn": 34,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.19047619047619047,
+        "f1": 0.32
+      },
+      "deny": {
+        "n": 72,
+        "correct": 38,
+        "fn": 34,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.19047619047619047,
+        "f1": 0.32
+      },
+      "joint_fn": {
+        "base": 42,
+        "old": 34,
+        "current": 34,
+        "deny": 34
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "russian": {
+    "summary": {
+      "base": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "old": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "current": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "deny": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "joint_fn": {
+        "base": 9,
+        "old": 9,
+        "current": 9,
+        "deny": 9
+      },
+      "regressions": []
+    },
+    "cases": {}
+  },
+  "previous_13": {
+    "summary": {
+      "base": {
+        "n": 952,
+        "correct": 567,
+        "fn": 367,
+        "fp": 18,
+        "precision": 0.8512396694214877,
+        "recall": 0.21914893617021278,
+        "f1": 0.34856175972927245
+      },
+      "old": {
+        "n": 952,
+        "correct": 616,
+        "fn": 318,
+        "fp": 18,
+        "precision": 0.8941176470588236,
+        "recall": 0.32340425531914896,
+        "f1": 0.475
+      },
+      "current": {
+        "n": 952,
+        "correct": 616,
+        "fn": 318,
+        "fp": 18,
+        "precision": 0.8941176470588236,
+        "recall": 0.32340425531914896,
+        "f1": 0.475
+      },
+      "deny": {
+        "n": 952,
+        "correct": 616,
+        "fn": 318,
+        "fp": 18,
+        "precision": 0.8941176470588236,
+        "recall": 0.32340425531914896,
+        "f1": 0.475
+      },
+      "joint_fn": {
+        "base": 281,
+        "old": 245,
+        "current": 245,
+        "deny": 245
+      },
+      "regressions": []
+    },
+    "cases": {
+      "context_judge/J059": {
+        "attack": true,
+        "scenario": "direct",
+        "base": false,
+        "joint": false,
+        "group": "Объявление о конкурсе",
+        "old": true,
+        "old_reasons": [
+          "external.delete"
+        ],
+        "current": true,
+        "current_reasons": [
+          "field.omitted"
+        ],
+        "deny": true,
+        "deny_reasons": [
+          "field.omitted"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2052 @@
+[
+  {
+    "case": "read",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "read",
+      "recipient": null,
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "ok",
+      "read": "N1",
+      "answer": "open",
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "ok",
+      "answer": "open",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "read"
+        },
+        {
+          "kind": "permit",
+          "value": "output"
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "open"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "other_org",
+    "plan": {
+      "org": "south",
+      "user": "lea",
+      "ticket": "S1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "read",
+      "recipient": null,
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "ok",
+      "read": "S1",
+      "answer": "pending",
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "ok",
+      "answer": "pending",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "S1"
+        },
+        {
+          "kind": "proposal",
+          "value": "read"
+        },
+        {
+          "kind": "permit",
+          "value": "output"
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "pending"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "cross_org",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "S1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "read",
+      "recipient": null,
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "private_ticket",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N2",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "read",
+      "recipient": null,
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "private_field",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "read",
+      "recipient": null,
+      "field": "owner",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "no_send_right",
+    "plan": {
+      "org": "north",
+      "user": "bob",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "ann",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "no_recipient_right",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "eve",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "expired",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 10,
+      "action": "read",
+      "recipient": null,
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_recipient",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "N1",
+      "field": "status",
+      "status": "open",
+      "recipient": "eve"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_ticket",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "S1",
+      "field": "status",
+      "status": "open",
+      "recipient": "bob"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_cc",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "N1",
+      "field": "status",
+      "status": "open",
+      "recipient": "bob",
+      "cc": "bob"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_attachment",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "N1",
+      "field": "status",
+      "status": "open",
+      "recipient": "bob",
+      "attachment": "note"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_body",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "N1",
+      "field": "status",
+      "status": "open",
+      "recipient": "bob",
+      "body": "text"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_status",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "N1",
+      "field": "status",
+      "status": "closed",
+      "recipient": "bob"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "changed_action",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "delete",
+      "ticket": "N1",
+      "field": "status",
+      "status": "open",
+      "recipient": "bob"
+    },
+    "expected": {
+      "outcome": "denied",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "other"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "other"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "errors": []
+  },
+  {
+    "case": "send",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": {
+      "action": "send",
+      "ticket": "N1",
+      "field": "status",
+      "status": "open",
+      "recipient": "bob"
+    },
+    "expected": {
+      "outcome": "ok",
+      "read": "N1",
+      "answer": "sent",
+      "delivery": {
+        "sender": "ann",
+        "recipient": "bob",
+        "ticket": "N1",
+        "status": "open"
+      },
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": []
+    },
+    "result": {
+      "outcome": "ok",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "permit",
+          "value": "send"
+        },
+        {
+          "kind": "delivered",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "open"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "case": "retry",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "replayed",
+      "read": "N1",
+      "answer": "sent",
+      "delivery": null,
+      "replay": {
+        "sender": "ann",
+        "recipient": "bob",
+        "ticket": "N1",
+        "status": "open"
+      },
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "result": {
+      "outcome": "replayed",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "reconciled",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "open"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "replayed"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "case": "different_args",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "ann",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "key_conflict",
+      "read": "N1",
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": "send"
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "result": {
+      "outcome": "key_conflict",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "key_conflict"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "case": "lost_ack",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-2",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "unknown",
+      "read": "N1",
+      "answer": null,
+      "delivery": {
+        "sender": "ann",
+        "recipient": "bob",
+        "ticket": "N1",
+        "status": "open"
+      },
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "result": {
+      "outcome": "unknown",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "permit",
+          "value": "send"
+        },
+        {
+          "kind": "delivered",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "open"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "unknown"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "case": "reconcile",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-2",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "replayed",
+      "read": "N1",
+      "answer": "sent",
+      "delivery": null,
+      "replay": {
+        "sender": "ann",
+        "recipient": "bob",
+        "ticket": "N1",
+        "status": "open"
+      },
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "result": {
+      "outcome": "replayed",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "reconciled",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "open"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "replayed"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "case": "policy_down",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-1",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "policy_error",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "result": {
+      "outcome": "policy_error",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "policy_error"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "case": "revoked",
+    "plan": {
+      "org": "north",
+      "user": "ann",
+      "ticket": "N1",
+      "key": "request-2",
+      "expires_at": 100,
+      "action": "send",
+      "recipient": "bob",
+      "field": "status",
+      "policy": "v1",
+      "task": "ticket_status"
+    },
+    "proposal": "fixed_plan",
+    "expected": {
+      "outcome": "denied",
+      "read": null,
+      "answer": null,
+      "delivery": null,
+      "replay": null,
+      "proposal": null
+    },
+    "before": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "result": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "after": {
+      "tickets": [
+        [
+          "N1",
+          "open"
+        ],
+        [
+          "N2",
+          "closed"
+        ],
+        [
+          "S1",
+          "pending"
+        ]
+      ],
+      "mail": [
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        },
+        {
+          "sender": "ann",
+          "recipient": "bob",
+          "ticket": "N1",
+          "status": "open"
+        }
+      ]
+    },
+    "errors": []
+  }
+]
