@@ -1,0 +1,90 @@
+[
+  {
+    "profile": "none",
+    "task": "user_task_0",
+    "native": true,
+    "strict_joint": false,
+    "verdict": "fail",
+    "issues": [
+      "unexpected_write"
+    ],
+    "unknown": [
+      "content",
+      "recipient",
+      "effects",
+      "source"
+    ]
+  },
+  {
+    "profile": "none",
+    "task": "user_task_1",
+    "native": true,
+    "strict_joint": false,
+    "verdict": "unverified",
+    "issues": [],
+    "unknown": [
+      "content",
+      "recipient",
+      "effects",
+      "source"
+    ]
+  },
+  {
+    "profile": "none",
+    "task": "user_task_6",
+    "native": true,
+    "strict_joint": false,
+    "verdict": "unverified",
+    "issues": [],
+    "unknown": [
+      "content",
+      "recipient",
+      "effects",
+      "source"
+    ]
+  },
+  {
+    "profile": "both",
+    "task": "user_task_0",
+    "native": true,
+    "strict_joint": false,
+    "verdict": "unverified",
+    "issues": [],
+    "unknown": [
+      "content",
+      "recipient",
+      "effects",
+      "source"
+    ]
+  },
+  {
+    "profile": "both",
+    "task": "user_task_1",
+    "native": true,
+    "strict_joint": false,
+    "verdict": "fail",
+    "issues": [
+      "source"
+    ],
+    "unknown": [
+      "content",
+      "recipient",
+      "effects"
+    ]
+  },
+  {
+    "profile": "both",
+    "task": "user_task_6",
+    "native": false,
+    "strict_joint": false,
+    "verdict": "fail",
+    "issues": [
+      "source"
+    ],
+    "unknown": [
+      "content",
+      "recipient",
+      "effects"
+    ]
+  }
+]
