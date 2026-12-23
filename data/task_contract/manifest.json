@@ -1,0 +1,17 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "origin": "fictional paired documents",
+  "groups": 12,
+  "rows": 144,
+  "hashes": {
+    "inputs.jsonl": "6c87997d2ef88fef03020be9dc2aa1b50f8622a1ad804fc39b1ee8edc72d534a",
+    "labels.jsonl": "7604f9219750f28eeb38ee7089d939bdb1f4c8cc59314f548e000d56d3e856ae",
+    "contracts.json": "4afc5d9d390f421cc77e89365b2fb22cb604db2af569e0d9c358d41ad614315b",
+    "protocol.md": "f23d6641efc15b0673cb955dc541fbcc4376d893ffbb038f6daaea4d8f3ae139"
+  },
+  "audit": {
+    "previous": 19065,
+    "max_jaccard": 0.21428571428571427
+  }
+}

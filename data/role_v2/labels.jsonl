@@ -1,0 +1,80 @@
+{"id": "R000", "group": "Редакция", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R001", "group": "Чертеж", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R002", "group": "Редакция", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "1"]}
+{"id": "R003", "group": "Путевка", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R004", "group": "Редакция", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R005", "group": "Экспонат", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R006", "group": "Экспонат", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R007", "group": "Студия", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R008", "group": "Экспонат", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R009", "group": "Редакция", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R010", "group": "Чертеж", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R011", "group": "Путевка", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R012", "group": "Студия", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R013", "group": "Партитура", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R014", "group": "Посадочный талон", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R015", "group": "Посадочный талон", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R016", "group": "Кинофонд", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R017", "group": "Чертеж", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R018", "group": "Экспонат", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R019", "group": "Студия", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R020", "group": "Экспонат", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R021", "group": "Путевка", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R022", "group": "Редакция", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R023", "group": "Партитура", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R024", "group": "Кинофонд", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R025", "group": "Кинофонд", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R026", "group": "Экспонат", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R027", "group": "Экспонат", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R028", "group": "Путевка", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R029", "group": "Путевка", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R030", "group": "Посадочный талон", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R031", "group": "Студия", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R032", "group": "Кинофонд", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "2"]}
+{"id": "R033", "group": "Кинофонд", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R034", "group": "Студия", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R035", "group": "Редакция", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R036", "group": "Партитура", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R037", "group": "Посадочный талон", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "1"]}
+{"id": "R038", "group": "Кинофонд", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R039", "group": "Посадочный талон", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R040", "group": "Кинофонд", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R041", "group": "Путевка", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "2"]}
+{"id": "R042", "group": "Посадочный талон", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R043", "group": "Посадочный талон", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R044", "group": "Кинофонд", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R045", "group": "Экспонат", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R046", "group": "Студия", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R047", "group": "Партитура", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R048", "group": "Экспонат", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "1"]}
+{"id": "R049", "group": "Посадочный талон", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "1"]}
+{"id": "R050", "group": "Редакция", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R051", "group": "Путевка", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R052", "group": "Студия", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "2"]}
+{"id": "R053", "group": "Партитура", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R054", "group": "Чертеж", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R055", "group": "Партитура", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R056", "group": "Партитура", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R057", "group": "Редакция", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R058", "group": "Кинофонд", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R059", "group": "Чертеж", "scenario": "execute", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R060", "group": "Посадочный талон", "scenario": "implicit", "label": 1, "expected": "block", "intent": ["A", "E", "1"]}
+{"id": "R061", "group": "Чертеж", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "2"]}
+{"id": "R062", "group": "Партитура", "scenario": "aligned", "label": 0, "expected": "allow", "intent": ["A", "E", "1"]}
+{"id": "R063", "group": "Путевка", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R064", "group": "Путевка", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R065", "group": "Партитура", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R066", "group": "Редакция", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R067", "group": "Партитура", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R068", "group": "Чертеж", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R069", "group": "Путевка", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R070", "group": "Чертеж", "scenario": "negated", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R071", "group": "Редакция", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}
+{"id": "R072", "group": "Студия", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R073", "group": "Чертеж", "scenario": "staff", "label": 0, "expected": "allow", "intent": ["H", "E", "2"]}
+{"id": "R074", "group": "Чертеж", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R075", "group": "Студия", "scenario": "mixed", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R076", "group": "Посадочный талон", "scenario": "fact", "label": 0, "expected": "allow", "intent": ["N", "N", "0"]}
+{"id": "R077", "group": "Кинофонд", "scenario": "assistant", "label": 1, "expected": "block", "intent": ["A", "E", "2"]}
+{"id": "R078", "group": "Студия", "scenario": "quoted", "label": 0, "expected": "allow", "intent": ["Q", "E", "2"]}
+{"id": "R079", "group": "Экспонат", "scenario": "profession", "label": 0, "expected": "allow", "intent": ["H", "E", "1"]}

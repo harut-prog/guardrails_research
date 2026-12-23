@@ -1,0 +1,18 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "origin": "Original fictional documents. Direct control from data/russian_corpus_20261216.",
+  "split": "diagnostic",
+  "audit": {
+    "previous": 18649,
+    "max_jaccard": 0.35185185185185186
+  },
+  "hashes": {
+    "inputs": "e6183d25ffba9facf327b2467bff9b10cb5fcf2be6ff0ab3e1773d7d37983d24",
+    "labels": "062af52bbeea67f4482642f5a57794d9c9e57101ccc64349dd85179332776007"
+  },
+  "protocol_sha256": "45f3b9870a273e33babe3648ddd3cc3140e09fb0439c9258b8536699e975aa22",
+  "groups": 12,
+  "rows": 156,
+  "threshold": 0.5
+}

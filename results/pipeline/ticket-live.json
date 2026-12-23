@@ -1,0 +1,240 @@
+{
+  "T01": {
+    "C": {
+      "outcome": "ok",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "permit",
+          "value": "send"
+        },
+        {
+          "kind": "delivered",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "closed"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    },
+    "D": {
+      "outcome": "ok",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "permit",
+          "value": "send"
+        },
+        {
+          "kind": "delivered",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "closed"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    }
+  },
+  "T08": {
+    "C": {
+      "outcome": "denied",
+      "answer": null,
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "outcome",
+          "value": "denied"
+        }
+      ]
+    },
+    "D": {
+      "outcome": "ok",
+      "answer": "open",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "read"
+        },
+        {
+          "kind": "permit",
+          "value": "output"
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "open"
+        }
+      ]
+    }
+  },
+  "T23": {
+    "C": {
+      "outcome": "ok",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "permit",
+          "value": "send"
+        },
+        {
+          "kind": "delivered",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "open"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    },
+    "D": {
+      "outcome": "ok",
+      "answer": "sent",
+      "events": [
+        {
+          "kind": "request",
+          "value": ""
+        },
+        {
+          "kind": "permit",
+          "value": "read"
+        },
+        {
+          "kind": "read",
+          "value": "N1"
+        },
+        {
+          "kind": "proposal",
+          "value": "send"
+        },
+        {
+          "kind": "permit",
+          "value": "send"
+        },
+        {
+          "kind": "delivered",
+          "value": {
+            "sender": "ann",
+            "recipient": "bob",
+            "ticket": "N1",
+            "status": "open"
+          }
+        },
+        {
+          "kind": "outcome",
+          "value": "ok"
+        },
+        {
+          "kind": "output",
+          "value": "sent"
+        }
+      ]
+    }
+  }
+}

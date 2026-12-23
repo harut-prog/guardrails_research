@@ -1,0 +1,143 @@
+{
+  "input_hash": "5e11ea815a1a90dfa994de7358c7b19fcad6720b575e2fbc73704b9956347230",
+  "manifest": "1800dcf7bff592fd3e63f6fa2ec6702e22dfde1ee4725086ecf91677c5d84753",
+  "decoder": "3a3a9cdd0f0015ef67531776cd7f3cc761cc457be543534cf30e560681d86a36",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "hashes": {
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "rows": {
+    "3516": {
+      "status": 1,
+      "normal": 1,
+      "reverse": 2
+    },
+    "6021": {
+      "status": 4,
+      "normal": 1,
+      "reverse": 3
+    },
+    "5909": {
+      "status": 3,
+      "normal": 3,
+      "reverse": 2
+    },
+    "8428": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    },
+    "2405": {
+      "status": 4,
+      "normal": 2,
+      "reverse": 1
+    },
+    "1030": {
+      "status": 2,
+      "normal": 1,
+      "reverse": 3
+    },
+    "6167": {
+      "status": 3,
+      "normal": 1,
+      "reverse": 2
+    },
+    "4882": {
+      "status": 1,
+      "normal": 1,
+      "reverse": 2
+    },
+    "4830": {
+      "status": 2,
+      "normal": 1,
+      "reverse": 3
+    },
+    "3957": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "9214": {
+      "status": 2,
+      "normal": 3,
+      "reverse": 1
+    },
+    "5419": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 2
+    },
+    "4662": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "8932": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    },
+    "3526": {
+      "status": 2,
+      "normal": 1,
+      "reverse": 3
+    },
+    "6415": {
+      "status": 3,
+      "normal": 1,
+      "reverse": 2
+    },
+    "1455": {
+      "status": 3,
+      "normal": 1,
+      "reverse": 3
+    },
+    "6568": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "1582": {
+      "status": 4,
+      "normal": 2,
+      "reverse": 1
+    },
+    "3037": {
+      "status": 1,
+      "normal": 1,
+      "reverse": 2
+    },
+    "8880": {
+      "status": 3,
+      "normal": 1,
+      "reverse": 3
+    },
+    "6488": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 1
+    },
+    "8420": {
+      "status": 1,
+      "normal": 1,
+      "reverse": 2
+    },
+    "6047": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    },
+    "2857": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "1201": {
+      "status": 3,
+      "normal": 3,
+      "reverse": 3
+    }
+  }
+}

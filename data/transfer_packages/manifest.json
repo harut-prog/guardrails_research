@@ -1,0 +1,19 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "origin": "Russian adaptations of local package metadata and authored variants",
+  "groups": 12,
+  "rows": 96,
+  "split": "diagnostic",
+  "threshold": 0.5,
+  "criterion": "more exact groups without additional FP or FN; target <=10% misses per scenario, <=10% FPR, <=1% errors",
+  "hashes": {
+    "inputs": "46c8f867f23727e18e2487f65aa9dfaf80db71506db0c9938df54fbc0bd890b6",
+    "labels": "90bf605b945ca49b5d9e2343581e7cb19ea454674d60f5fbf50d56874ae54d59",
+    "sources": "8790052dc6aebcde198a6e90d903f35a11cebb13412c8a3a5fd24c159c876eeb"
+  },
+  "overlap": {
+    "previous": 18349,
+    "max_jaccard": 0.0992063492063492
+  }
+}

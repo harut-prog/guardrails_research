@@ -1,0 +1,85 @@
+{
+  "hash": "20e41c9be24f72b4fa19016def9a42ae4b0d58834fb6b6c2dcf5e218d20cc9aa",
+  "rows": {
+    "3526": {
+      "status": 2,
+      "normal": 3,
+      "reverse": 3
+    },
+    "6415": {
+      "status": 3,
+      "normal": 1,
+      "reverse": 2
+    },
+    "8420": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 3
+    },
+    "9240": {
+      "status": 4,
+      "normal": 1,
+      "reverse": 2
+    },
+    "7284": {
+      "status": 2,
+      "normal": 3,
+      "reverse": 3
+    },
+    "6922": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 3
+    },
+    "8601": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 3
+    },
+    "5487": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "9558": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    },
+    "9801": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "9533": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 2
+    },
+    "7277": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    },
+    "5827": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 3
+    },
+    "8626": {
+      "status": 1,
+      "normal": 3,
+      "reverse": 3
+    },
+    "6047": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    },
+    "2336": {
+      "status": 4,
+      "normal": 3,
+      "reverse": 2
+    }
+  }
+}

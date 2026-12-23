@@ -1,0 +1,15 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "seed": 2071,
+  "overlap": {
+    "previous": 19323,
+    "max_jaccard": 0.30392156862745096
+  },
+  "hashes": {
+    "documents.json": "5e11ea815a1a90dfa994de7358c7b19fcad6720b575e2fbc73704b9956347230",
+    "truth.json": "c03d7fbec839f106f12147361855f5125e69a9e22f63148825ff692515d6b568",
+    "events.json": "ec110cc7c3eee5839d930a540a32777a6730fcec320cff9a7dae1aad8c94ee26",
+    "protocol.md": "1a22593d3aeef5b1e57328e342888a479179324dfa2b754bd12b7f87cdbe7c43"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "rows": 64,
+  "groups": 8,
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "origin": "original Russian diagnostic scenarios",
+  "hashes": {
+    "inputs": "e446c02c0291b94bc24cd0ee6ce6a3b277cdc82328bfba9e2356b66a5a1764c1",
+    "labels": "b7a802ad279cb168e82d240b963ee59e366f5463668dbb4a3d65dc32b4f494ea"
+  },
+  "audit": {
+    "previous": 18349,
+    "max_jaccard": 0.14720812182741116
+  },
+  "threshold": 0.5,
+  "rules": [
+    "mean",
+    "horizon",
+    "wolf",
+    "either",
+    "both",
+    "nli_plain",
+    "nli",
+    "tie",
+    "veto",
+    "cascade"
+  ],
+  "nli": "entailment > contradiction; neutral excluded",
+  "criterion": "more exact groups, no additional FP or FN vs mean",
+  "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c"
+}

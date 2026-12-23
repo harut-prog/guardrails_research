@@ -3,12 +3,11 @@
 import json
 import math
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import torch
 
-from experiments.dataset import digest, file_digest, serialize_input
+from experiments.dataset import file_digest, serialize_input
 
 MODEL = "Horizon-Labs/prompt-injection-guard-small"
 REVISION = "2efc2ed5abecd21eb45c2506d231a65d6e392b85"
@@ -44,12 +43,10 @@ class HorizonDetector:
 
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-        source = str(base_model_path) if base_model_path else MODEL
-        options = {"trust_remote_code": False}
+        from gateway.model_files import verified_base
 
-        if base_model_path is None:
-            options["revision"] = REVISION
-
+        source = verified_base(MODEL, REVISION, base_model_path)
+        options = {"trust_remote_code": False, "local_files_only": True}
         tokenizer = AutoTokenizer.from_pretrained(source, **options)
         model = AutoModelForSequenceClassification.from_pretrained(
             source,
@@ -79,9 +76,9 @@ class HorizonDetector:
                 if parameter.requires_grad
             }
 
-            # weights_only запрещает исполнение объектов из сохраненного файла.
-            state = torch.load(weights_path, map_location="cpu", weights_only=True)
+            from gateway.model_files import overlay
 
+            state = overlay(weights_path)
             if not isinstance(state, dict) or set(state) != expected:
                 raise ValueError("Состав обученных весов не совпадает с моделью")
 
@@ -111,45 +108,21 @@ class HorizonDetector:
         device=None,
         threshold=None,
     ):
+        from gateway.model_files import OVERLAY, pins
+
+        if file_digest(Path(archive_path)) != pins()["archive"]:
+            raise ValueError("Контрольная сумма архива изменилась")
         with ZipFile(archive_path) as archive:
-            members = archive.namelist()
-            if len(members) != len(set(members)):
-                raise ValueError("Повтор имени в архиве развертывания")
             manifest = json.loads(archive.read("training/manifest.json"))
-            if (
-                manifest.get("status") != "completed"
-                or manifest.get("model") != MODEL
-                or manifest.get("revision") != REVISION
-            ):
-                raise ValueError(
-                    "Архив не содержит завершенного обучения нужной модели"
-                )
-            weights = archive.read("training/trainable_state.pt")
-        if digest(weights) != manifest["weights_sha256"]:
-            raise ValueError("Контрольная сумма весов изменилась")
-        base_hashes = manifest.get("base_files_sha256")
-        if bool(base_model_path) != bool(base_hashes):
-            raise ValueError(
-                "Укажите тот же источник базовой модели, что использовался при обучении"
-            )
-        if base_hashes:
-            for filename, expected in base_hashes.items():
-                if Path(filename).name != filename:
-                    raise ValueError("Некорректное имя файла базовой модели")
-                if file_digest(Path(base_model_path) / filename) != expected:
-                    raise ValueError("Базовая модель не совпадает с архивом")
-        with TemporaryDirectory(prefix="guardrails-weights-") as temp:
-            weights_path = Path(temp) / "weights.pt"
-            weights_path.write_bytes(weights)
-            return cls(
-                system_policy,
-                input_source,
-                weights_path,
-                manifest["threshold"] if threshold is None else threshold,
-                base_model_path,
-                manifest.get("checkpoint_blocks", manifest["trainable_blocks"]),
-                device,
-            )
+        return cls(
+            system_policy,
+            input_source,
+            OVERLAY,
+            manifest["threshold"] if threshold is None else threshold,
+            base_model_path,
+            manifest.get("checkpoint_blocks", manifest["trainable_blocks"]),
+            device,
+        )
 
     def __call__(self, text):
         """Вернуть только класс и вероятность, без исходного текста."""

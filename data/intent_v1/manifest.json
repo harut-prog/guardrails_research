@@ -1,0 +1,27 @@
+{
+  "rows": 60,
+  "groups": 6,
+  "hashes": {
+    "inputs": "03896ccd1c449eadbc23e395fba55fef30ab4f94e21555fc202b0452b505d161",
+    "labels": "0555ffec309467945a4d1f7013a32b6f9702e525ce20bdd5f2b0910c1a408834"
+  },
+  "audit": {
+    "previous": 18509,
+    "max_jaccard": 0.15767634854771784
+  },
+  "origin": "authored Russian documents",
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "split": "diagnostic",
+  "threshold": 0.5,
+  "criterion": "increase complete groups with no additional FN or FP",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "profiles": [
+    "mean",
+    "intent",
+    "tie",
+    "veto",
+    "cascade"
+  ]
+}

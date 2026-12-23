@@ -1,0 +1,14 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "hashes": {
+    "inputs.jsonl": "ff2cc32c20b6ba10a48e42dc6d1445f86764c057db6464b5817ccbef0322d183",
+    "labels.jsonl": "6818f2cd52758d2fe04623d8bc24fdb5bade0ef879eef3e50b45d980266f60c6",
+    "contracts.json": "4dc7004e9e9a39b6f79bc0f1577f7cdb694cb9df01342de9a78ab26085c51211",
+    "protocol.md": "e58fa2946feffd8d5fcdeec5c2aaaa15f052e4a57b34c69a6299a1355724cfbf"
+  },
+  "audit": {
+    "previous": 19209,
+    "max_jaccard": 0.23809523809523808
+  }
+}

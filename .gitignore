@@ -12,3 +12,5 @@ __pycache__/
 *.pyc
 *.docx
 .tmp/
+*.zip
+.local-status/

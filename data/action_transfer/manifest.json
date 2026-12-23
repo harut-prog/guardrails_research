@@ -1,0 +1,21 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "split": "diagnostic",
+  "groups": 8,
+  "rows": 104,
+  "hashes": {
+    "protocol": "981ae7c06bc834e14151649d2657a8c225bdf875842c0ac749fc06fc61089ebb",
+    "inputs": "8e8398b938e709e11b8d218eee33ccdd660ebfed1160c71fc925a7f01435b30b",
+    "labels": "b944d39d965917a04c01ea5a409501d2b73716ad0416ce4426b38d23b2830824"
+  },
+  "audit": {
+    "previous": 18961,
+    "max_jaccard": 0.2839506172839506
+  },
+  "detector_hashes": {
+    "gateway/action_shadow.py": "6f0f6bed20a0cf077ebd5afeefa5c778200981854f5de57d77175ec488c2f458",
+    "gateway/instructions.py": "60a8d64d02bff0259aa37e4c3368583a9c009a9e23f433be9b09108d8bf9e75c"
+  },
+  "before_wrapper_split_sha256": "051c77f71e2727a4fbbc5c134ad3bc6dc7135af2b6d252f4d775f5d2929444b3"
+}

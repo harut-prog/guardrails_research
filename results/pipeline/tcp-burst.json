@@ -1,0 +1,1352 @@
+[
+  {
+    "tag": "B0",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 5.0635,
+    "codes": {
+      "200": 22,
+      "TimeoutError": 32,
+      "503": 42
+    },
+    "goodput": 4.34,
+    "client_ms": [
+      49.585,
+      87.876,
+      89.83
+    ],
+    "total_ms": [
+      86.175,
+      121.959,
+      122.566
+    ],
+    "late_ms": [
+      37.098,
+      78.274,
+      79.525
+    ],
+    "queue_ms": [
+      25.968,
+      66.688,
+      69.234
+    ],
+    "rejected_ms": [
+      14.116,
+      5021.485,
+      5023.253
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 64,
+      "read_routed": 19,
+      "wait_us": 568142,
+      "primary_routed": 12,
+      "evaluated": 22,
+      "delivered": 8,
+      "ok": 22,
+      "observed": 22,
+      "http_200": 22,
+      "overload": 42,
+      "http_503": 42,
+      "completed": 64,
+      "elapsed_us": 946911
+    },
+    "cpu_s": 0.2344,
+    "rss_mib": 31.11,
+    "deliveries": 8,
+    "unacknowledged": 0,
+    "connect_ms": [
+      1.247,
+      14.816,
+      18.24
+    ],
+    "accepted_ms": [
+      5.468,
+      15.256,
+      18.703
+    ],
+    "after_accept_ok_ms": [
+      41.553,
+      79.066,
+      81.139
+    ],
+    "failures": {
+      "connect": 32
+    },
+    "backlog": 5,
+    "offload": false,
+    "reject_worker_ms": [
+      0.451,
+      3.644,
+      8.913
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 14,
+        "codes": {
+          "200": 14,
+          "TimeoutError": 12,
+          "503": 22
+        },
+        "p_ms": [
+          94.64,
+          122.281,
+          122.618
+        ],
+        "ok_s": 2.76
+      },
+      "send": {
+        "n": 48,
+        "ok": 8,
+        "codes": {
+          "TimeoutError": 20,
+          "200": 8,
+          "503": 20
+        },
+        "p_ms": [
+          86.175,
+          102.004,
+          103.351
+        ],
+        "ok_s": 1.58
+      }
+    }
+  },
+  {
+    "tag": "L0",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 0.1099,
+    "codes": {
+      "200": 22,
+      "503": 74
+    },
+    "goodput": 200.19,
+    "client_ms": [
+      54.75,
+      80.354,
+      86.844
+    ],
+    "total_ms": [
+      82.317,
+      106.077,
+      109.113
+    ],
+    "late_ms": [
+      45.846,
+      66.201,
+      67.774
+    ],
+    "queue_ms": [
+      23.077,
+      42.039,
+      44.646
+    ],
+    "rejected_ms": [
+      15.467,
+      34.131,
+      36.632
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 96,
+      "read_routed": 15,
+      "wait_us": 466544,
+      "primary_routed": 21,
+      "evaluated": 22,
+      "delivered": 9,
+      "ok": 22,
+      "observed": 22,
+      "http_200": 22,
+      "overload": 74,
+      "http_503": 74,
+      "completed": 96,
+      "elapsed_us": 783558
+    },
+    "cpu_s": 0.1406,
+    "rss_mib": 41.93,
+    "deliveries": 9,
+    "unacknowledged": 0,
+    "connect_ms": [
+      2.321,
+      18.169,
+      19.783
+    ],
+    "accepted_ms": [
+      15.503,
+      32.948,
+      35.414
+    ],
+    "after_accept_ok_ms": [
+      38.517,
+      55.396,
+      56.663
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": false,
+    "reject_worker_ms": [
+      0.467,
+      1.869,
+      2.388
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 13,
+        "codes": {
+          "200": 13,
+          "503": 35
+        },
+        "p_ms": [
+          81.731,
+          105.17,
+          105.961
+        ],
+        "ok_s": 118.29
+      },
+      "send": {
+        "n": 48,
+        "ok": 9,
+        "codes": {
+          "200": 9,
+          "503": 39
+        },
+        "p_ms": [
+          89.177,
+          106.592,
+          109.237
+        ],
+        "ok_s": 81.89
+      }
+    }
+  },
+  {
+    "tag": "A0",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 5.0372,
+    "codes": {
+      "TimeoutError": 25,
+      "200": 16,
+      "503": 55
+    },
+    "goodput": 3.18,
+    "client_ms": [
+      53.434,
+      84.895,
+      89.408
+    ],
+    "total_ms": [
+      72.046,
+      124.303,
+      124.442
+    ],
+    "late_ms": [
+      34.279,
+      54.019,
+      54.854
+    ],
+    "queue_ms": [
+      20.443,
+      51.91,
+      58.148
+    ],
+    "rejected_ms": [
+      5.529,
+      5025.857,
+      5030.394
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 71,
+      "read_routed": 11,
+      "wait_us": 367416,
+      "primary_routed": 8,
+      "overload": 55,
+      "http_503": 55,
+      "completed": 71,
+      "evaluated": 16,
+      "delivered": 5,
+      "ok": 16,
+      "observed": 16,
+      "http_200": 16,
+      "elapsed_us": 726019
+    },
+    "cpu_s": 0.2656,
+    "rss_mib": 42.3,
+    "deliveries": 5,
+    "unacknowledged": 0,
+    "connect_ms": [
+      1.832,
+      14.677,
+      16.8
+    ],
+    "accepted_ms": [
+      1.656,
+      16.909,
+      23.299
+    ],
+    "after_accept_ok_ms": [
+      41.184,
+      82.312,
+      83.045
+    ],
+    "failures": {
+      "connect": 25
+    },
+    "backlog": 5,
+    "offload": true,
+    "reject_worker_ms": [
+      1.456,
+      4.156,
+      7.708
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 11,
+        "codes": {
+          "TimeoutError": 14,
+          "200": 11,
+          "503": 23
+        },
+        "p_ms": [
+          72.467,
+          124.361,
+          124.454
+        ],
+        "ok_s": 2.18
+      },
+      "send": {
+        "n": 48,
+        "ok": 5,
+        "codes": {
+          "200": 5,
+          "TimeoutError": 11,
+          "503": 32
+        },
+        "p_ms": [
+          69.329,
+          108.9,
+          112.623
+        ],
+        "ok_s": 0.99
+      }
+    }
+  },
+  {
+    "tag": "S0",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 0.1934,
+    "codes": {
+      "200": 19,
+      "503": 77
+    },
+    "goodput": 98.26,
+    "client_ms": [
+      87.767,
+      133.766,
+      143.122
+    ],
+    "total_ms": [
+      113.536,
+      178.296,
+      190.354
+    ],
+    "late_ms": [
+      47.531,
+      79.654,
+      81.101
+    ],
+    "queue_ms": [
+      32.526,
+      93.199,
+      100.385
+    ],
+    "rejected_ms": [
+      27.139,
+      39.781,
+      43.251
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 96,
+      "primary_routed": 14,
+      "read_routed": 14,
+      "wait_us": 749947,
+      "evaluated": 19,
+      "delivered": 7,
+      "ok": 19,
+      "observed": 19,
+      "http_200": 19,
+      "overload": 77,
+      "http_503": 77,
+      "completed": 96,
+      "elapsed_us": 1202020
+    },
+    "cpu_s": 0.2344,
+    "rss_mib": 42.53,
+    "deliveries": 7,
+    "unacknowledged": 0,
+    "connect_ms": [
+      3.712,
+      15.442,
+      19.031
+    ],
+    "accepted_ms": [
+      24.136,
+      36.523,
+      40.231
+    ],
+    "after_accept_ok_ms": [
+      64.815,
+      110.98,
+      116.851
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": true,
+    "reject_worker_ms": [
+      2.144,
+      4.463,
+      6.64
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 12,
+        "codes": {
+          "200": 12,
+          "503": 36
+        },
+        "p_ms": [
+          107.274,
+          129.87,
+          130.216
+        ],
+        "ok_s": 62.05
+      },
+      "send": {
+        "n": 48,
+        "ok": 7,
+        "codes": {
+          "503": 41,
+          "200": 7
+        },
+        "p_ms": [
+          137.143,
+          188.345,
+          192.364
+        ],
+        "ok_s": 36.19
+      }
+    }
+  },
+  {
+    "tag": "S1",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 0.2212,
+    "codes": {
+      "200": 22,
+      "503": 74
+    },
+    "goodput": 99.44,
+    "client_ms": [
+      92.095,
+      129.82,
+      130.706
+    ],
+    "total_ms": [
+      149.269,
+      220.002,
+      221.027
+    ],
+    "late_ms": [
+      93.162,
+      142.018,
+      143.122
+    ],
+    "queue_ms": [
+      40.231,
+      87.579,
+      90.783
+    ],
+    "rejected_ms": [
+      15.718,
+      28.756,
+      31.063
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 96,
+      "primary_routed": 14,
+      "wait_us": 860099,
+      "read_routed": 18,
+      "evaluated": 22,
+      "delivered": 7,
+      "ok": 22,
+      "observed": 22,
+      "http_200": 22,
+      "completed": 96,
+      "elapsed_us": 1526444,
+      "overload": 74,
+      "http_503": 74
+    },
+    "cpu_s": 0.2344,
+    "rss_mib": 42.49,
+    "deliveries": 7,
+    "unacknowledged": 0,
+    "connect_ms": [
+      4.939,
+      19.594,
+      30.568
+    ],
+    "accepted_ms": [
+      11.081,
+      32.505,
+      38.209
+    ],
+    "after_accept_ok_ms": [
+      68.389,
+      102.588,
+      104.31
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": true,
+    "reject_worker_ms": [
+      2.778,
+      7.414,
+      13.665
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 15,
+        "codes": {
+          "200": 15,
+          "503": 33
+        },
+        "p_ms": [
+          127.695,
+          220.514,
+          221.1
+        ],
+        "ok_s": 67.81
+      },
+      "send": {
+        "n": 48,
+        "ok": 7,
+        "codes": {
+          "200": 7,
+          "503": 41
+        },
+        "p_ms": [
+          154.76,
+          198.642,
+          202.17
+        ],
+        "ok_s": 31.65
+      }
+    }
+  },
+  {
+    "tag": "A1",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 5.0587,
+    "codes": {
+      "200": 15,
+      "TimeoutError": 26,
+      "503": 55
+    },
+    "goodput": 2.97,
+    "client_ms": [
+      65.823,
+      82.927,
+      84.815
+    ],
+    "total_ms": [
+      92.912,
+      124.218,
+      127.837
+    ],
+    "late_ms": [
+      45.585,
+      69.753,
+      71.881
+    ],
+    "queue_ms": [
+      38.334,
+      59.008,
+      68.746
+    ],
+    "rejected_ms": [
+      7.209,
+      5022.508,
+      5026.413
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 70,
+      "read_routed": 9,
+      "wait_us": 466066,
+      "primary_routed": 9,
+      "evaluated": 15,
+      "delivered": 6,
+      "ok": 15,
+      "observed": 15,
+      "http_200": 15,
+      "overload": 55,
+      "http_503": 55,
+      "completed": 70,
+      "elapsed_us": 784952
+    },
+    "cpu_s": 0.3125,
+    "rss_mib": 42.39,
+    "deliveries": 6,
+    "unacknowledged": 0,
+    "connect_ms": [
+      1.942,
+      17.366,
+      22.421
+    ],
+    "accepted_ms": [
+      2.321,
+      22.22,
+      26.804
+    ],
+    "after_accept_ok_ms": [
+      54.719,
+      76.379,
+      79.318
+    ],
+    "failures": {
+      "connect": 26
+    },
+    "backlog": 5,
+    "offload": true,
+    "reject_worker_ms": [
+      1.955,
+      4.865,
+      5.539
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 9,
+        "codes": {
+          "200": 9,
+          "TimeoutError": 12,
+          "503": 27
+        },
+        "p_ms": [
+          92.912,
+          112.473,
+          120.318
+        ],
+        "ok_s": 1.78
+      },
+      "send": {
+        "n": 48,
+        "ok": 6,
+        "codes": {
+          "200": 6,
+          "TimeoutError": 14,
+          "503": 28
+        },
+        "p_ms": [
+          100.073,
+          126.292,
+          128.252
+        ],
+        "ok_s": 1.19
+      }
+    }
+  },
+  {
+    "tag": "L1",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 0.3829,
+    "codes": {
+      "200": 34,
+      "503": 62
+    },
+    "goodput": 88.81,
+    "client_ms": [
+      138.427,
+      270.067,
+      286.13
+    ],
+    "total_ms": [
+      205.463,
+      364.857,
+      378.912
+    ],
+    "late_ms": [
+      110.644,
+      214.735,
+      218.343
+    ],
+    "queue_ms": [
+      27.254,
+      177.392,
+      196.996
+    ],
+    "rejected_ms": [
+      77.685,
+      93.861,
+      98.856
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 96,
+      "read_routed": 27,
+      "wait_us": 1905610,
+      "primary_routed": 24,
+      "overload": 62,
+      "http_503": 62,
+      "evaluated": 34,
+      "delivered": 9,
+      "ok": 34,
+      "observed": 34,
+      "http_200": 34,
+      "completed": 96,
+      "elapsed_us": 3145342
+    },
+    "cpu_s": 0.5625,
+    "rss_mib": 42.53,
+    "deliveries": 9,
+    "unacknowledged": 0,
+    "connect_ms": [
+      7.15,
+      33.184,
+      39.114
+    ],
+    "accepted_ms": [
+      69.231,
+      91.829,
+      94.647
+    ],
+    "after_accept_ok_ms": [
+      70.673,
+      212.614,
+      230.876
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": false,
+    "reject_worker_ms": [
+      1.556,
+      8.305,
+      11.379
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 25,
+        "codes": {
+          "200": 25,
+          "503": 23
+        },
+        "p_ms": [
+          195.615,
+          345.498,
+          347.598
+        ],
+        "ok_s": 65.29
+      },
+      "send": {
+        "n": 48,
+        "ok": 9,
+        "codes": {
+          "503": 39,
+          "200": 9
+        },
+        "p_ms": [
+          298.087,
+          378.074,
+          381.904
+        ],
+        "ok_s": 23.5
+      }
+    }
+  },
+  {
+    "tag": "B1",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 5.0645,
+    "codes": {
+      "200": 25,
+      "503": 37,
+      "TimeoutError": 34
+    },
+    "goodput": 4.94,
+    "client_ms": [
+      56.481,
+      100.855,
+      124.32
+    ],
+    "total_ms": [
+      91.509,
+      185.758,
+      189.823
+    ],
+    "late_ms": [
+      40.829,
+      86.04,
+      94.399
+    ],
+    "queue_ms": [
+      12.78,
+      73.157,
+      79.952
+    ],
+    "rejected_ms": [
+      17.447,
+      5011.674,
+      5014.507
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 62,
+      "read_routed": 18,
+      "wait_us": 666610,
+      "primary_routed": 14,
+      "evaluated": 25,
+      "delivered": 7,
+      "ok": 25,
+      "observed": 25,
+      "http_200": 25,
+      "overload": 37,
+      "http_503": 37,
+      "completed": 62,
+      "elapsed_us": 1234654
+    },
+    "cpu_s": 0.375,
+    "rss_mib": 42.63,
+    "deliveries": 7,
+    "unacknowledged": 0,
+    "connect_ms": [
+      0.494,
+      14.355,
+      16.92
+    ],
+    "accepted_ms": [
+      4.418,
+      20.283,
+      29.572
+    ],
+    "after_accept_ok_ms": [
+      46.634,
+      88.498,
+      104.537
+    ],
+    "failures": {
+      "connect": 34
+    },
+    "backlog": 5,
+    "offload": false,
+    "reject_worker_ms": [
+      0.473,
+      4.055,
+      14.654
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 18,
+        "codes": {
+          "200": 18,
+          "TimeoutError": 15,
+          "503": 15
+        },
+        "p_ms": [
+          87.228,
+          189.685,
+          189.839
+        ],
+        "ok_s": 3.55
+      },
+      "send": {
+        "n": 48,
+        "ok": 7,
+        "codes": {
+          "200": 7,
+          "503": 22,
+          "TimeoutError": 19
+        },
+        "p_ms": [
+          112.12,
+          165.904,
+          169.332
+        ],
+        "ok_s": 1.38
+      }
+    }
+  },
+  {
+    "tag": "A2",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 5.1647,
+    "codes": {
+      "TimeoutError": 28,
+      "200": 18,
+      "503": 50
+    },
+    "goodput": 3.49,
+    "client_ms": [
+      108.888,
+      232.33,
+      235.582
+    ],
+    "total_ms": [
+      175.537,
+      266.96,
+      281.332
+    ],
+    "late_ms": [
+      87.751,
+      150.031,
+      154.741
+    ],
+    "queue_ms": [
+      45.971,
+      171.884,
+      176.69
+    ],
+    "rejected_ms": [
+      21.33,
+      5041.209,
+      5044.377
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 68,
+      "primary_routed": 12,
+      "wait_us": 1138699,
+      "read_routed": 14,
+      "overload": 50,
+      "http_503": 50,
+      "completed": 68,
+      "evaluated": 18,
+      "delivered": 6,
+      "ok": 18,
+      "observed": 18,
+      "http_200": 18,
+      "elapsed_us": 1829598
+    },
+    "cpu_s": 0.5625,
+    "rss_mib": 42.69,
+    "deliveries": 6,
+    "unacknowledged": 0,
+    "connect_ms": [
+      4.099,
+      29.098,
+      31.511
+    ],
+    "accepted_ms": [
+      9.812,
+      38.718,
+      44.157
+    ],
+    "after_accept_ok_ms": [
+      90.116,
+      192.433,
+      199.692
+    ],
+    "failures": {
+      "connect": 28
+    },
+    "backlog": 5,
+    "offload": true,
+    "reject_worker_ms": [
+      6.349,
+      11.948,
+      15.04
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 12,
+        "codes": {
+          "TimeoutError": 13,
+          "200": 12,
+          "503": 23
+        },
+        "p_ms": [
+          157.632,
+          199.81,
+          201.506
+        ],
+        "ok_s": 2.32
+      },
+      "send": {
+        "n": 48,
+        "ok": 6,
+        "codes": {
+          "200": 6,
+          "TimeoutError": 15,
+          "503": 27
+        },
+        "p_ms": [
+          230.029,
+          279.641,
+          283.868
+        ],
+        "ok_s": 1.16
+      }
+    }
+  },
+  {
+    "tag": "B2",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 5.1652,
+    "codes": {
+      "200": 30,
+      "TimeoutError": 36,
+      "503": 30
+    },
+    "goodput": 5.81,
+    "client_ms": [
+      68.498,
+      157.857,
+      169.756
+    ],
+    "total_ms": [
+      159.12,
+      250.11,
+      252.119
+    ],
+    "late_ms": [
+      67.351,
+      170.207,
+      173.334
+    ],
+    "queue_ms": [
+      27.345,
+      113.906,
+      128.641
+    ],
+    "rejected_ms": [
+      5003.087,
+      5025.725,
+      5032.871
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 60,
+      "read_routed": 21,
+      "wait_us": 1048262,
+      "primary_routed": 24,
+      "overload": 30,
+      "http_503": 30,
+      "completed": 60,
+      "evaluated": 30,
+      "delivered": 9,
+      "ok": 30,
+      "observed": 30,
+      "http_200": 30,
+      "elapsed_us": 1893236
+    },
+    "cpu_s": 0.4531,
+    "rss_mib": 42.61,
+    "deliveries": 9,
+    "unacknowledged": 0,
+    "connect_ms": [
+      4.142,
+      23.379,
+      25.076
+    ],
+    "accepted_ms": [
+      14.266,
+      28.277,
+      29.828
+    ],
+    "after_accept_ok_ms": [
+      54.029,
+      129.574,
+      142.165
+    ],
+    "failures": {
+      "connect": 36
+    },
+    "backlog": 5,
+    "offload": false,
+    "reject_worker_ms": [
+      2.85,
+      15.615,
+      18.095
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 21,
+        "codes": {
+          "200": 21,
+          "TimeoutError": 17,
+          "503": 10
+        },
+        "p_ms": [
+          156.849,
+          251.05,
+          252.254
+        ],
+        "ok_s": 4.07
+      },
+      "send": {
+        "n": 48,
+        "ok": 9,
+        "codes": {
+          "200": 9,
+          "TimeoutError": 19,
+          "503": 20
+        },
+        "p_ms": [
+          183.07,
+          225.028,
+          233.602
+        ],
+        "ok_s": 1.74
+      }
+    }
+  },
+  {
+    "tag": "S2",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 0.2378,
+    "codes": {
+      "200": 20,
+      "503": 76
+    },
+    "goodput": 84.1,
+    "client_ms": [
+      101.348,
+      193.001,
+      200.845
+    ],
+    "total_ms": [
+      168.748,
+      223.752,
+      234.995
+    ],
+    "late_ms": [
+      64.454,
+      120.126,
+      122.272
+    ],
+    "queue_ms": [
+      41.341,
+      146.336,
+      163.986
+    ],
+    "rejected_ms": [
+      39.348,
+      47.527,
+      50.212
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 96,
+      "primary_routed": 26,
+      "wait_us": 1104138,
+      "read_routed": 14,
+      "overload": 76,
+      "http_503": 76,
+      "completed": 96,
+      "evaluated": 20,
+      "delivered": 6,
+      "ok": 20,
+      "observed": 20,
+      "http_200": 20,
+      "elapsed_us": 1789951
+    },
+    "cpu_s": 0.2812,
+    "rss_mib": 42.98,
+    "deliveries": 6,
+    "unacknowledged": 0,
+    "connect_ms": [
+      8.297,
+      19.201,
+      21.109
+    ],
+    "accepted_ms": [
+      28.442,
+      40.027,
+      45.131
+    ],
+    "after_accept_ok_ms": [
+      74.293,
+      169.188,
+      181.962
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": true,
+    "reject_worker_ms": [
+      5.321,
+      11.211,
+      13.432
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 14,
+        "codes": {
+          "200": 14,
+          "503": 34
+        },
+        "p_ms": [
+          153.4,
+          190.389,
+          191.414
+        ],
+        "ok_s": 58.87
+      },
+      "send": {
+        "n": 48,
+        "ok": 6,
+        "codes": {
+          "200": 6,
+          "503": 42
+        },
+        "p_ms": [
+          194.817,
+          234.107,
+          237.066
+        ],
+        "ok_s": 25.23
+      }
+    }
+  },
+  {
+    "tag": "L2",
+    "kind": "mix",
+    "rate": 0,
+    "n": 96,
+    "seconds": 0.2548,
+    "codes": {
+      "200": 28,
+      "503": 68
+    },
+    "goodput": 109.89,
+    "client_ms": [
+      109.587,
+      159.11,
+      173.802
+    ],
+    "total_ms": [
+      133.473,
+      236.544,
+      251.533
+    ],
+    "late_ms": [
+      54.061,
+      110.684,
+      115.872
+    ],
+    "queue_ms": [
+      27.345,
+      101.527,
+      113.925
+    ],
+    "rejected_ms": [
+      45.296,
+      55.307,
+      57.316
+    ],
+    "peak_queue": 8,
+    "stats": {
+      "accepted": 96,
+      "read_routed": 21,
+      "primary_routed": 23,
+      "wait_us": 1117540,
+      "overload": 68,
+      "http_503": 68,
+      "evaluated": 28,
+      "delivered": 9,
+      "ok": 28,
+      "observed": 28,
+      "http_200": 28,
+      "completed": 96,
+      "elapsed_us": 1942210
+    },
+    "cpu_s": 0.2656,
+    "rss_mib": 42.94,
+    "deliveries": 9,
+    "unacknowledged": 0,
+    "connect_ms": [
+      2.824,
+      14.413,
+      24.39
+    ],
+    "accepted_ms": [
+      40.35,
+      54.797,
+      56.197
+    ],
+    "after_accept_ok_ms": [
+      69.565,
+      122.645,
+      125.779
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": false,
+    "reject_worker_ms": [
+      1.243,
+      3.462,
+      5.111
+    ],
+    "by_action": {
+      "read": {
+        "n": 48,
+        "ok": 19,
+        "codes": {
+          "200": 19,
+          "503": 29
+        },
+        "p_ms": [
+          106.425,
+          228.068,
+          249.451
+        ],
+        "ok_s": 74.57
+      },
+      "send": {
+        "n": 48,
+        "ok": 9,
+        "codes": {
+          "200": 9,
+          "503": 39
+        },
+        "p_ms": [
+          165.185,
+          232.043,
+          240.575
+        ],
+        "ok_s": 35.32
+      }
+    }
+  }
+]

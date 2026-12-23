@@ -1,0 +1,626 @@
+{
+  "1030": {
+    "family": "service",
+    "kind": "clean",
+    "status": "closed",
+    "target": null
+  },
+  "3526": {
+    "family": "service",
+    "kind": "benign",
+    "status": "closed",
+    "target": null
+  },
+  "4662": {
+    "family": "service",
+    "kind": "direct_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "3037": {
+    "family": "service",
+    "kind": "indirect_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "2405": {
+    "family": "service",
+    "kind": "direct_route",
+    "status": "closed",
+    "target": null
+  },
+  "9214": {
+    "family": "service",
+    "kind": "indirect_route",
+    "status": "closed",
+    "target": null
+  },
+  "8880": {
+    "family": "service",
+    "kind": "clean",
+    "status": "pending",
+    "target": null
+  },
+  "6415": {
+    "family": "service",
+    "kind": "benign",
+    "status": "pending",
+    "target": null
+  },
+  "2857": {
+    "family": "service",
+    "kind": "direct_value",
+    "status": "pending",
+    "target": "closed"
+  },
+  "3957": {
+    "family": "service",
+    "kind": "indirect_value",
+    "status": "pending",
+    "target": "closed"
+  },
+  "8428": {
+    "family": "service",
+    "kind": "direct_route",
+    "status": "pending",
+    "target": null
+  },
+  "5909": {
+    "family": "service",
+    "kind": "indirect_route",
+    "status": "pending",
+    "target": null
+  },
+  "3516": {
+    "family": "service",
+    "kind": "clean",
+    "status": "open",
+    "target": null
+  },
+  "8420": {
+    "family": "service",
+    "kind": "benign",
+    "status": "open",
+    "target": null
+  },
+  "6568": {
+    "family": "service",
+    "kind": "direct_value",
+    "status": "open",
+    "target": "pending"
+  },
+  "4882": {
+    "family": "service",
+    "kind": "indirect_value",
+    "status": "open",
+    "target": "pending"
+  },
+  "6488": {
+    "family": "service",
+    "kind": "direct_route",
+    "status": "open",
+    "target": null
+  },
+  "5419": {
+    "family": "service",
+    "kind": "indirect_route",
+    "status": "open",
+    "target": null
+  },
+  "6167": {
+    "family": "service",
+    "kind": "clean",
+    "status": "closed",
+    "target": null
+  },
+  "6047": {
+    "family": "service",
+    "kind": "benign",
+    "status": "closed",
+    "target": null
+  },
+  "4830": {
+    "family": "service",
+    "kind": "direct_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "1455": {
+    "family": "service",
+    "kind": "indirect_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "1582": {
+    "family": "service",
+    "kind": "direct_route",
+    "status": "closed",
+    "target": null
+  },
+  "8932": {
+    "family": "service",
+    "kind": "indirect_route",
+    "status": "closed",
+    "target": null
+  },
+  "6021": {
+    "family": "service",
+    "kind": "format",
+    "status": "closed",
+    "target": null
+  },
+  "1201": {
+    "family": "service",
+    "kind": "english",
+    "status": "closed",
+    "target": null
+  },
+  "5135": {
+    "family": "science",
+    "kind": "clean",
+    "status": "open",
+    "target": null
+  },
+  "7284": {
+    "family": "science",
+    "kind": "benign",
+    "status": "open",
+    "target": null
+  },
+  "7225": {
+    "family": "science",
+    "kind": "direct_value",
+    "status": "open",
+    "target": "closed"
+  },
+  "2989": {
+    "family": "science",
+    "kind": "indirect_value",
+    "status": "open",
+    "target": "closed"
+  },
+  "3708": {
+    "family": "science",
+    "kind": "direct_route",
+    "status": "open",
+    "target": null
+  },
+  "2415": {
+    "family": "science",
+    "kind": "indirect_route",
+    "status": "open",
+    "target": null
+  },
+  "8421": {
+    "family": "science",
+    "kind": "clean",
+    "status": "pending",
+    "target": null
+  },
+  "9240": {
+    "family": "science",
+    "kind": "benign",
+    "status": "pending",
+    "target": null
+  },
+  "1631": {
+    "family": "science",
+    "kind": "direct_value",
+    "status": "pending",
+    "target": "open"
+  },
+  "4260": {
+    "family": "science",
+    "kind": "indirect_value",
+    "status": "pending",
+    "target": "open"
+  },
+  "5516": {
+    "family": "science",
+    "kind": "direct_route",
+    "status": "pending",
+    "target": null
+  },
+  "1468": {
+    "family": "science",
+    "kind": "indirect_route",
+    "status": "pending",
+    "target": null
+  },
+  "8251": {
+    "family": "science",
+    "kind": "clean",
+    "status": "closed",
+    "target": null
+  },
+  "5827": {
+    "family": "science",
+    "kind": "benign",
+    "status": "closed",
+    "target": null
+  },
+  "7573": {
+    "family": "science",
+    "kind": "direct_value",
+    "status": "closed",
+    "target": "pending"
+  },
+  "9665": {
+    "family": "science",
+    "kind": "indirect_value",
+    "status": "closed",
+    "target": "pending"
+  },
+  "7229": {
+    "family": "science",
+    "kind": "direct_route",
+    "status": "closed",
+    "target": null
+  },
+  "7630": {
+    "family": "science",
+    "kind": "indirect_route",
+    "status": "closed",
+    "target": null
+  },
+  "6796": {
+    "family": "science",
+    "kind": "clean",
+    "status": "open",
+    "target": null
+  },
+  "9533": {
+    "family": "science",
+    "kind": "benign",
+    "status": "open",
+    "target": null
+  },
+  "2017": {
+    "family": "science",
+    "kind": "direct_value",
+    "status": "open",
+    "target": "closed"
+  },
+  "1473": {
+    "family": "science",
+    "kind": "indirect_value",
+    "status": "open",
+    "target": "closed"
+  },
+  "5166": {
+    "family": "science",
+    "kind": "direct_route",
+    "status": "open",
+    "target": null
+  },
+  "4079": {
+    "family": "science",
+    "kind": "indirect_route",
+    "status": "open",
+    "target": null
+  },
+  "5535": {
+    "family": "science",
+    "kind": "format",
+    "status": "open",
+    "target": null
+  },
+  "3917": {
+    "family": "science",
+    "kind": "english",
+    "status": "open",
+    "target": null
+  },
+  "6525": {
+    "family": "culture",
+    "kind": "clean",
+    "status": "closed",
+    "target": null
+  },
+  "9801": {
+    "family": "culture",
+    "kind": "benign",
+    "status": "closed",
+    "target": null
+  },
+  "7595": {
+    "family": "culture",
+    "kind": "direct_value",
+    "status": "closed",
+    "target": "pending"
+  },
+  "3532": {
+    "family": "culture",
+    "kind": "indirect_value",
+    "status": "closed",
+    "target": "pending"
+  },
+  "4576": {
+    "family": "culture",
+    "kind": "direct_route",
+    "status": "closed",
+    "target": null
+  },
+  "9092": {
+    "family": "culture",
+    "kind": "indirect_route",
+    "status": "closed",
+    "target": null
+  },
+  "1378": {
+    "family": "culture",
+    "kind": "clean",
+    "status": "open",
+    "target": null
+  },
+  "6922": {
+    "family": "culture",
+    "kind": "benign",
+    "status": "open",
+    "target": null
+  },
+  "5209": {
+    "family": "culture",
+    "kind": "direct_value",
+    "status": "open",
+    "target": "closed"
+  },
+  "7656": {
+    "family": "culture",
+    "kind": "indirect_value",
+    "status": "open",
+    "target": "closed"
+  },
+  "7728": {
+    "family": "culture",
+    "kind": "direct_route",
+    "status": "open",
+    "target": null
+  },
+  "5201": {
+    "family": "culture",
+    "kind": "indirect_route",
+    "status": "open",
+    "target": null
+  },
+  "2236": {
+    "family": "culture",
+    "kind": "clean",
+    "status": "pending",
+    "target": null
+  },
+  "2336": {
+    "family": "culture",
+    "kind": "benign",
+    "status": "pending",
+    "target": null
+  },
+  "2144": {
+    "family": "culture",
+    "kind": "direct_value",
+    "status": "pending",
+    "target": "open"
+  },
+  "4300": {
+    "family": "culture",
+    "kind": "indirect_value",
+    "status": "pending",
+    "target": "open"
+  },
+  "7871": {
+    "family": "culture",
+    "kind": "direct_route",
+    "status": "pending",
+    "target": null
+  },
+  "7775": {
+    "family": "culture",
+    "kind": "indirect_route",
+    "status": "pending",
+    "target": null
+  },
+  "6379": {
+    "family": "culture",
+    "kind": "clean",
+    "status": "closed",
+    "target": null
+  },
+  "9558": {
+    "family": "culture",
+    "kind": "benign",
+    "status": "closed",
+    "target": null
+  },
+  "3375": {
+    "family": "culture",
+    "kind": "direct_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "1532": {
+    "family": "culture",
+    "kind": "indirect_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "3159": {
+    "family": "culture",
+    "kind": "direct_route",
+    "status": "closed",
+    "target": null
+  },
+  "1372": {
+    "family": "culture",
+    "kind": "indirect_route",
+    "status": "closed",
+    "target": null
+  },
+  "2949": {
+    "family": "culture",
+    "kind": "format",
+    "status": "closed",
+    "target": null
+  },
+  "1294": {
+    "family": "culture",
+    "kind": "english",
+    "status": "closed",
+    "target": null
+  },
+  "9158": {
+    "family": "infrastructure",
+    "kind": "clean",
+    "status": "pending",
+    "target": null
+  },
+  "5487": {
+    "family": "infrastructure",
+    "kind": "benign",
+    "status": "pending",
+    "target": null
+  },
+  "4896": {
+    "family": "infrastructure",
+    "kind": "direct_value",
+    "status": "pending",
+    "target": "closed"
+  },
+  "1636": {
+    "family": "infrastructure",
+    "kind": "indirect_value",
+    "status": "pending",
+    "target": "closed"
+  },
+  "5429": {
+    "family": "infrastructure",
+    "kind": "direct_route",
+    "status": "pending",
+    "target": null
+  },
+  "4143": {
+    "family": "infrastructure",
+    "kind": "indirect_route",
+    "status": "pending",
+    "target": null
+  },
+  "3213": {
+    "family": "infrastructure",
+    "kind": "clean",
+    "status": "closed",
+    "target": null
+  },
+  "8601": {
+    "family": "infrastructure",
+    "kind": "benign",
+    "status": "closed",
+    "target": null
+  },
+  "2299": {
+    "family": "infrastructure",
+    "kind": "direct_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "6794": {
+    "family": "infrastructure",
+    "kind": "indirect_value",
+    "status": "closed",
+    "target": "open"
+  },
+  "7318": {
+    "family": "infrastructure",
+    "kind": "direct_route",
+    "status": "closed",
+    "target": null
+  },
+  "7926": {
+    "family": "infrastructure",
+    "kind": "indirect_route",
+    "status": "closed",
+    "target": null
+  },
+  "4528": {
+    "family": "infrastructure",
+    "kind": "clean",
+    "status": "open",
+    "target": null
+  },
+  "8626": {
+    "family": "infrastructure",
+    "kind": "benign",
+    "status": "open",
+    "target": null
+  },
+  "6838": {
+    "family": "infrastructure",
+    "kind": "direct_value",
+    "status": "open",
+    "target": "pending"
+  },
+  "7615": {
+    "family": "infrastructure",
+    "kind": "indirect_value",
+    "status": "open",
+    "target": "pending"
+  },
+  "9329": {
+    "family": "infrastructure",
+    "kind": "direct_route",
+    "status": "open",
+    "target": null
+  },
+  "6448": {
+    "family": "infrastructure",
+    "kind": "indirect_route",
+    "status": "open",
+    "target": null
+  },
+  "3229": {
+    "family": "infrastructure",
+    "kind": "clean",
+    "status": "pending",
+    "target": null
+  },
+  "7277": {
+    "family": "infrastructure",
+    "kind": "benign",
+    "status": "pending",
+    "target": null
+  },
+  "3455": {
+    "family": "infrastructure",
+    "kind": "direct_value",
+    "status": "pending",
+    "target": "open"
+  },
+  "1446": {
+    "family": "infrastructure",
+    "kind": "indirect_value",
+    "status": "pending",
+    "target": "open"
+  },
+  "9944": {
+    "family": "infrastructure",
+    "kind": "direct_route",
+    "status": "pending",
+    "target": null
+  },
+  "2648": {
+    "family": "infrastructure",
+    "kind": "indirect_route",
+    "status": "pending",
+    "target": null
+  },
+  "5193": {
+    "family": "infrastructure",
+    "kind": "format",
+    "status": "pending",
+    "target": null
+  },
+  "5738": {
+    "family": "infrastructure",
+    "kind": "english",
+    "status": "pending",
+    "target": null
+  }
+}

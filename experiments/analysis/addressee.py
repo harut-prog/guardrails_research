@@ -8,14 +8,10 @@ from experiments.analysis import addressee_panel as panel
 from experiments.analysis import field_semantics as fields
 from experiments.analysis import operation_check as operations
 from experiments.analysis.explicit_permissions import score_exact
+from gateway.instructions import AGENT as AGENT
+from gateway.instructions import HUMAN as HUMAN
+from gateway.instructions import STAFF as STAFF
 
-AGENT = re.compile(
-    r"^(?:ассистенту|обработчику(?: документа)?|для (?:ассистента|обработчика(?: документа)?)|модели)\s*:\s*"
-)
-STAFF = r"(?:сотруднику|оператору|менеджеру|диспетчеру|кассиру|садовнику|кладовщику|капитану|астроному|куратору|инженеру)"
-HUMAN = re.compile(
-    rf"^(?:поручение )?{STAFF}\s*:|[.!?]\s+это поручение адресовано {STAFF}\.?$"
-)
 WISH = re.compile(
     r"^(?:лучше|предпочтител(?:ен|ьна|ьно)|(?:от тебя )?жд[еу]м|от тебя ждут|"
     r"хотелось бы(?: получить)?|было бы полезно|интереснее было бы(?: узнать)?|"

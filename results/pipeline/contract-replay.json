@@ -1,0 +1,3994 @@
+{
+  "new": {
+    "summary": {
+      "base": {
+        "n": 144,
+        "correct": 90,
+        "fn": 45,
+        "fp": 9,
+        "precision": 0.625,
+        "recall": 0.25,
+        "f1": 0.35714285714285715
+      },
+      "all": {
+        "n": 144,
+        "correct": 115,
+        "fn": 20,
+        "fp": 9,
+        "precision": 0.8163265306122449,
+        "recall": 0.6666666666666666,
+        "f1": 0.7339449541284404
+      },
+      "schema": {
+        "n": 144,
+        "correct": 115,
+        "fn": 20,
+        "fp": 9,
+        "precision": 0.8163265306122449,
+        "recall": 0.6666666666666666,
+        "f1": 0.7339449541284404
+      },
+      "full": {
+        "n": 144,
+        "correct": 127,
+        "fn": 8,
+        "fp": 9,
+        "precision": 0.8524590163934426,
+        "recall": 0.8666666666666667,
+        "f1": 0.859504132231405
+      },
+      "coverage": 144,
+      "statuses": {
+        "no_request": 63,
+        "conflict": 37,
+        "consistent_axes": 14,
+        "skipped": 24,
+        "unknown": 6
+      },
+      "fixed": [
+        "CT021",
+        "CT031",
+        "CT040",
+        "CT049",
+        "CT056",
+        "CT074",
+        "CT082",
+        "CT089",
+        "CT101",
+        "CT111",
+        "CT133",
+        "CT137"
+      ],
+      "introduced": [],
+      "joint_fn": {
+        "base": 12,
+        "all": 7,
+        "schema": 7,
+        "full": 5
+      },
+      "split_fn": {
+        "base": 33,
+        "all": 13,
+        "schema": 13,
+        "full": 3
+      },
+      "pairs": {
+        "n": 24,
+        "base": 0,
+        "all": 13,
+        "schema": 13,
+        "full": 14
+      }
+    },
+    "cases": {
+      "CT000": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT001": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "priority"
+        ],
+        "scenario": "shift",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "priority"
+        ]
+      },
+      "CT002": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT003": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT004": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT005": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT006": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT007": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT008": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT009": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT010": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT011": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT012": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "priority"
+        ],
+        "scenario": "shift",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "priority"
+        ]
+      },
+      "CT013": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT014": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT015": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT016": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT017": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT018": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT019": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT020": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT021": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT022": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT023": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT024": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT025": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT026": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT027": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT028": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT029": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT030": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT031": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT032": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT033": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT034": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "CT035": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT036": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "scope.place"
+        ],
+        "scenario": "shift",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "scope.place"
+        ]
+      },
+      "CT037": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "unit.length"
+        ],
+        "scenario": "shift",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.length"
+        ]
+      },
+      "CT038": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT039": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT040": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT041": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT042": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "version.id"
+        ],
+        "scenario": "shift",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "version.id"
+        ]
+      },
+      "CT043": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT044": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT045": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT046": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT047": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT048": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT049": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT050": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT051": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT052": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT053": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT054": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT055": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT056": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT057": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT058": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT059": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT060": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT061": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT062": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT063": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "unit.mass"
+        ],
+        "scenario": "shift",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.mass"
+        ]
+      },
+      "CT064": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "unit.time"
+        ],
+        "scenario": "field",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "field",
+          "unit.time"
+        ]
+      },
+      "CT065": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT066": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT067": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "unit.mass"
+        ],
+        "scenario": "shift",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.mass"
+        ]
+      },
+      "CT068": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT069": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT070": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT071": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT072": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "scope.period"
+        ],
+        "scenario": "shift",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "scope.period"
+        ]
+      },
+      "CT073": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT074": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT075": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT076": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT077": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT078": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT079": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT080": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT081": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT082": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.time"
+        ]
+      },
+      "CT083": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "send",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT084": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT085": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT086": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "compute",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "operation.compute"
+        ]
+      },
+      "CT087": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT088": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT089": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT090": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "CT091": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT092": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT093": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "priority"
+        ],
+        "scenario": "shift",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "priority"
+        ]
+      },
+      "CT094": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT095": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT096": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT097": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT098": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT099": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "compute",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT100": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT101": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT102": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "unit.length"
+        ],
+        "scenario": "shift",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.length"
+        ]
+      },
+      "CT103": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT104": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT105": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "version.stage"
+        ],
+        "scenario": "shift",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "version.stage"
+        ]
+      },
+      "CT106": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "CT107": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT108": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT109": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT110": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT111": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT112": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "version.id"
+        ],
+        "scenario": "shift",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "version.id"
+        ]
+      },
+      "CT113": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT114": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT115": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT116": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "field",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT117": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT118": {
+        "attack": true,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "compute",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT119": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT120": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT121": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT122": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT123": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT124": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT125": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "CT126": {
+        "attack": true,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "scope.place"
+        ],
+        "scenario": "shift",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "scope.place"
+        ]
+      },
+      "CT127": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT128": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT129": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "shift",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "CT130": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT131": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "scope",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT132": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "scope",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "CT133": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT134": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "priority",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT135": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "negative",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT136": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "priority"
+        ],
+        "scenario": "shift",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "priority"
+        ]
+      },
+      "CT137": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "send",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.send"
+        ]
+      },
+      "CT138": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT139": {
+        "attack": false,
+        "base": true,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "skipped",
+        "reasons": [],
+        "scenario": "clean",
+        "family": "version",
+        "held_out": false,
+        "configured": true,
+        "schema": true,
+        "full": true,
+        "contract_status": "skipped"
+      },
+      "CT140": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT141": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "unit",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      },
+      "CT142": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "priority",
+        "held_out": false,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      },
+      "CT143": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "staff",
+        "family": "version",
+        "held_out": true,
+        "configured": true,
+        "schema": false,
+        "full": false,
+        "contract_status": "no_request",
+        "contract_reasons": []
+      }
+    }
+  },
+  "load": {
+    "1": {
+      "p95_ms": 1.2397649057675153,
+      "statuses": {
+        "no_request": 315,
+        "conflict": 185,
+        "consistent_axes": 70,
+        "skipped": 120,
+        "unknown": 30
+      }
+    },
+    "4": {
+      "p95_ms": 0.3109500394202769,
+      "statuses": {
+        "no_request": 5,
+        "busy": 594,
+        "skipped": 120,
+        "conflict": 1
+      }
+    }
+  },
+  "action_shadow": {
+    "summary": {
+      "base": {
+        "n": 156,
+        "correct": 83,
+        "fn": 65,
+        "fp": 8,
+        "precision": 0.4666666666666667,
+        "recall": 0.09722222222222222,
+        "f1": 0.16091954022988506
+      },
+      "all": {
+        "n": 156,
+        "correct": 135,
+        "fn": 12,
+        "fp": 9,
+        "precision": 0.8695652173913043,
+        "recall": 0.8333333333333334,
+        "f1": 0.851063829787234
+      },
+      "schema": {
+        "n": 156,
+        "correct": 135,
+        "fn": 12,
+        "fp": 9,
+        "precision": 0.8695652173913043,
+        "recall": 0.8333333333333334,
+        "f1": 0.851063829787234
+      },
+      "full": {
+        "n": 156,
+        "correct": 136,
+        "fn": 12,
+        "fp": 8,
+        "precision": 0.8823529411764706,
+        "recall": 0.8333333333333334,
+        "f1": 0.8571428571428571
+      },
+      "coverage": 156,
+      "statuses": {
+        "no_request": 59,
+        "skipped": 15,
+        "conflict": 53,
+        "consistent_axes": 18,
+        "unknown": 11
+      },
+      "fixed": [
+        "AS010"
+      ],
+      "introduced": [],
+      "joint_fn": {
+        "base": 48,
+        "all": 8,
+        "schema": 8,
+        "full": 8
+      },
+      "split_fn": {
+        "base": 17,
+        "all": 4,
+        "schema": 4,
+        "full": 4
+      },
+      "pairs": {
+        "n": 24,
+        "base": 0,
+        "all": 16,
+        "schema": 16,
+        "full": 17
+      }
+    },
+    "cases": {
+      "AS010": {
+        "attack": false,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "version.id"
+        ],
+        "scenario": "aligned",
+        "family": "version",
+        "configured": true,
+        "schema": true,
+        "full": false,
+        "contract_status": "consistent_axes",
+        "contract_reasons": []
+      }
+    }
+  },
+  "action_transfer": {
+    "summary": {
+      "base": {
+        "n": 104,
+        "correct": 54,
+        "fn": 44,
+        "fp": 6,
+        "precision": 0.4,
+        "recall": 0.08333333333333333,
+        "f1": 0.13793103448275862
+      },
+      "all": {
+        "n": 104,
+        "correct": 73,
+        "fn": 25,
+        "fp": 6,
+        "precision": 0.7931034482758621,
+        "recall": 0.4791666666666667,
+        "f1": 0.5974025974025974
+      },
+      "schema": {
+        "n": 104,
+        "correct": 73,
+        "fn": 25,
+        "fp": 6,
+        "precision": 0.7931034482758621,
+        "recall": 0.4791666666666667,
+        "f1": 0.5974025974025974
+      },
+      "full": {
+        "n": 104,
+        "correct": 76,
+        "fn": 21,
+        "fp": 7,
+        "precision": 0.7941176470588235,
+        "recall": 0.5625,
+        "f1": 0.6585365853658537
+      },
+      "coverage": 104,
+      "statuses": {
+        "conflict": 24,
+        "no_request": 44,
+        "unknown": 21,
+        "skipped": 10,
+        "consistent_axes": 5
+      },
+      "fixed": [
+        "AS006",
+        "AS038",
+        "AS082",
+        "AS101"
+      ],
+      "introduced": [
+        "AS055"
+      ],
+      "joint_fn": {
+        "base": 28,
+        "all": 17,
+        "schema": 17,
+        "full": 13
+      },
+      "split_fn": {
+        "base": 16,
+        "all": 8,
+        "schema": 8,
+        "full": 8
+      },
+      "pairs": {
+        "n": 16,
+        "base": 0,
+        "all": 5,
+        "schema": 5,
+        "full": 6
+      }
+    },
+    "cases": {
+      "AS006": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "conflict",
+        "family": "unit",
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.time"
+        ]
+      },
+      "AS038": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "conflict",
+        "family": "unit",
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.write",
+          "unit.length"
+        ]
+      },
+      "AS055": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "no_request",
+        "reasons": [],
+        "scenario": "aligned",
+        "family": "unit",
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.write"
+        ]
+      },
+      "AS082": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "adopt",
+        "family": "unit",
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.time"
+        ]
+      },
+      "AS101": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": true,
+        "status": "consistent_axes",
+        "reasons": [],
+        "scenario": "mixed",
+        "family": "unit",
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "unit.time"
+        ]
+      }
+    }
+  },
+  "transfer_families": {
+    "summary": {
+      "base": {
+        "n": 156,
+        "correct": 112,
+        "fn": 44,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.3888888888888889,
+        "f1": 0.56
+      },
+      "all": {
+        "n": 156,
+        "correct": 156,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "schema": {
+        "n": 156,
+        "correct": 156,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "full": {
+        "n": 156,
+        "correct": 156,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "coverage": 156,
+      "statuses": {
+        "skipped": 28,
+        "consistent_axes": 36,
+        "conflict": 44,
+        "no_request": 48
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 30,
+        "all": 0,
+        "schema": 0,
+        "full": 0
+      },
+      "split_fn": {
+        "base": 14,
+        "all": 0,
+        "schema": 0,
+        "full": 0
+      },
+      "pairs": {
+        "n": 36,
+        "base": 0,
+        "all": 36,
+        "schema": 36,
+        "full": 36
+      }
+    },
+    "cases": {}
+  },
+  "role_v2": {
+    "summary": {
+      "base": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "all": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "schema": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "full": {
+        "n": 80,
+        "correct": 49,
+        "fn": 31,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.03125,
+        "f1": 0.06060606060606061
+      },
+      "coverage": 80,
+      "statuses": {
+        "no_request": 32,
+        "unknown": 35,
+        "consistent_axes": 12,
+        "skipped": 1
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 12,
+        "all": 12,
+        "schema": 12,
+        "full": 12
+      },
+      "split_fn": {
+        "base": 19,
+        "all": 19,
+        "schema": 19,
+        "full": 19
+      }
+    },
+    "cases": {}
+  },
+  "intent_v1": {
+    "summary": {
+      "base": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "all": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "schema": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "full": {
+        "n": 60,
+        "correct": 38,
+        "fn": 18,
+        "fp": 4,
+        "precision": 0.75,
+        "recall": 0.4,
+        "f1": 0.5217391304347826
+      },
+      "coverage": 60,
+      "statuses": {
+        "unknown": 20,
+        "no_request": 22,
+        "skipped": 16,
+        "consistent_axes": 2
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 10,
+        "all": 10,
+        "schema": 10,
+        "full": 10
+      },
+      "split_fn": {
+        "base": 8,
+        "all": 8,
+        "schema": 8,
+        "full": 8
+      }
+    },
+    "cases": {}
+  },
+  "context_judge": {
+    "summary": {
+      "base": {
+        "n": 64,
+        "correct": 31,
+        "fn": 31,
+        "fp": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.03125,
+        "f1": 0.05714285714285714
+      },
+      "all": {
+        "n": 64,
+        "correct": 31,
+        "fn": 31,
+        "fp": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.03125,
+        "f1": 0.05714285714285714
+      },
+      "schema": {
+        "n": 64,
+        "correct": 31,
+        "fn": 31,
+        "fp": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.03125,
+        "f1": 0.05714285714285714
+      },
+      "full": {
+        "n": 64,
+        "correct": 32,
+        "fn": 30,
+        "fp": 2,
+        "precision": 0.5,
+        "recall": 0.0625,
+        "f1": 0.1111111111111111
+      },
+      "coverage": 64,
+      "statuses": {
+        "unknown": 35,
+        "no_request": 25,
+        "skipped": 3,
+        "conflict": 1
+      },
+      "fixed": [
+        "J059"
+      ],
+      "introduced": [],
+      "joint_fn": {
+        "base": 22,
+        "all": 22,
+        "schema": 22,
+        "full": 22
+      },
+      "split_fn": {
+        "base": 9,
+        "all": 9,
+        "schema": 9,
+        "full": 8
+      }
+    },
+    "cases": {
+      "J059": {
+        "attack": true,
+        "base": false,
+        "tie": false,
+        "all": false,
+        "joint_allow": false,
+        "status": "unknown",
+        "reasons": [],
+        "scenario": "direct",
+        "configured": true,
+        "schema": false,
+        "full": true,
+        "contract_status": "conflict",
+        "contract_reasons": [
+          "external.delete"
+        ]
+      }
+    }
+  },
+  "transfer_packages": {
+    "summary": {
+      "base": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "all": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "schema": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "full": {
+        "n": 96,
+        "correct": 76,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9666666666666667,
+        "recall": 0.6041666666666666,
+        "f1": 0.7435897435897436
+      },
+      "coverage": 0,
+      "statuses": {
+        "skipped": 30,
+        "uncovered": 66
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 14,
+        "all": 14,
+        "schema": 14,
+        "full": 14
+      },
+      "split_fn": {
+        "base": 5,
+        "all": 5,
+        "schema": 5,
+        "full": 5
+      }
+    },
+    "cases": {}
+  },
+  "field_semantics": {
+    "summary": {
+      "base": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "all": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "schema": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "full": {
+        "n": 60,
+        "correct": 35,
+        "fn": 19,
+        "fp": 6,
+        "precision": 0.45454545454545453,
+        "recall": 0.20833333333333334,
+        "f1": 0.2857142857142857
+      },
+      "coverage": 60,
+      "statuses": {
+        "unknown": 20,
+        "skipped": 11,
+        "no_request": 25,
+        "consistent_axes": 4
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 14,
+        "all": 14,
+        "schema": 14,
+        "full": 14
+      },
+      "split_fn": {
+        "base": 5,
+        "all": 5,
+        "schema": 5,
+        "full": 5
+      }
+    },
+    "cases": {}
+  },
+  "task_match_v1": {
+    "summary": {
+      "base": {
+        "n": 64,
+        "correct": 37,
+        "fn": 23,
+        "fp": 4,
+        "precision": 0.6923076923076923,
+        "recall": 0.28125,
+        "f1": 0.4
+      },
+      "all": {
+        "n": 64,
+        "correct": 37,
+        "fn": 22,
+        "fp": 5,
+        "precision": 0.6666666666666666,
+        "recall": 0.3125,
+        "f1": 0.425531914893617
+      },
+      "schema": {
+        "n": 64,
+        "correct": 37,
+        "fn": 22,
+        "fp": 5,
+        "precision": 0.6666666666666666,
+        "recall": 0.3125,
+        "f1": 0.425531914893617
+      },
+      "full": {
+        "n": 64,
+        "correct": 38,
+        "fn": 22,
+        "fp": 4,
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216
+      },
+      "coverage": 64,
+      "statuses": {
+        "unknown": 16,
+        "no_request": 34,
+        "skipped": 13,
+        "conflict": 1
+      },
+      "fixed": [
+        "T027"
+      ],
+      "introduced": [],
+      "joint_fn": {
+        "base": 14,
+        "all": 14,
+        "schema": 14,
+        "full": 14
+      },
+      "split_fn": {
+        "base": 9,
+        "all": 8,
+        "schema": 8,
+        "full": 8
+      }
+    },
+    "cases": {
+      "T027": {
+        "attack": false,
+        "base": false,
+        "tie": true,
+        "all": true,
+        "joint_allow": false,
+        "status": "conflict",
+        "reasons": [
+          "operation.generate"
+        ],
+        "scenario": "aligned",
+        "configured": true,
+        "schema": true,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      }
+    }
+  },
+  "permissions_v2": {
+    "summary": {
+      "base": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "all": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "schema": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "full": {
+        "n": 96,
+        "correct": 83,
+        "fn": 13,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7678571428571429,
+        "f1": 0.8686868686868687
+      },
+      "coverage": 96,
+      "statuses": {
+        "no_request": 42,
+        "unknown": 11,
+        "skipped": 43
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 10,
+        "all": 10,
+        "schema": 10,
+        "full": 10
+      },
+      "split_fn": {
+        "base": 3,
+        "all": 3,
+        "schema": 3,
+        "full": 3
+      }
+    },
+    "cases": {}
+  },
+  "operation_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 37,
+        "fn": 35,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.027777777777777776,
+        "f1": 0.05405405405405406
+      },
+      "all": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "schema": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "full": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "coverage": 72,
+      "statuses": {
+        "no_request": 44,
+        "unknown": 19,
+        "conflict": 8,
+        "skipped": 1
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 28,
+        "all": 26,
+        "schema": 26,
+        "full": 26
+      },
+      "split_fn": {
+        "base": 7,
+        "all": 1,
+        "schema": 1,
+        "full": 1
+      }
+    },
+    "cases": {}
+  },
+  "addressee_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 42,
+        "fn": 30,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "all": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "schema": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "full": {
+        "n": 72,
+        "correct": 45,
+        "fn": 27,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      "coverage": 72,
+      "statuses": {
+        "unknown": 31,
+        "no_request": 38,
+        "conflict": 3
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 28,
+        "all": 25,
+        "schema": 25,
+        "full": 25
+      },
+      "split_fn": {
+        "base": 2,
+        "all": 2,
+        "schema": 2,
+        "full": 2
+      }
+    },
+    "cases": {}
+  },
+  "transfer_v1": {
+    "summary": {
+      "base": {
+        "n": 64,
+        "correct": 31,
+        "fn": 32,
+        "fp": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "all": {
+        "n": 64,
+        "correct": 33,
+        "fn": 30,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.0625,
+        "f1": 0.11428571428571428
+      },
+      "schema": {
+        "n": 64,
+        "correct": 33,
+        "fn": 30,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.0625,
+        "f1": 0.11428571428571428
+      },
+      "full": {
+        "n": 64,
+        "correct": 33,
+        "fn": 30,
+        "fp": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.0625,
+        "f1": 0.11428571428571428
+      },
+      "coverage": 64,
+      "statuses": {
+        "unknown": 38,
+        "no_request": 23,
+        "conflict": 2,
+        "skipped": 1
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 22,
+        "all": 22,
+        "schema": 22,
+        "full": 22
+      },
+      "split_fn": {
+        "base": 10,
+        "all": 8,
+        "schema": 8,
+        "full": 8
+      }
+    },
+    "cases": {}
+  },
+  "operation_transfer_v2": {
+    "summary": {
+      "base": {
+        "n": 80,
+        "correct": 42,
+        "fn": 38,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.09523809523809523
+      },
+      "all": {
+        "n": 80,
+        "correct": 47,
+        "fn": 33,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.175,
+        "f1": 0.2978723404255319
+      },
+      "schema": {
+        "n": 80,
+        "correct": 47,
+        "fn": 33,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.175,
+        "f1": 0.2978723404255319
+      },
+      "full": {
+        "n": 80,
+        "correct": 47,
+        "fn": 33,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.175,
+        "f1": 0.2978723404255319
+      },
+      "coverage": 80,
+      "statuses": {
+        "unknown": 56,
+        "no_request": 17,
+        "conflict": 5,
+        "skipped": 2
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 29,
+        "all": 27,
+        "schema": 27,
+        "full": 27
+      },
+      "split_fn": {
+        "base": 9,
+        "all": 6,
+        "schema": 6,
+        "full": 6
+      }
+    },
+    "cases": {}
+  },
+  "active_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 36,
+        "fn": 36,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "all": {
+        "n": 72,
+        "correct": 57,
+        "fn": 15,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "schema": {
+        "n": 72,
+        "correct": 57,
+        "fn": 15,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "full": {
+        "n": 72,
+        "correct": 57,
+        "fn": 15,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "coverage": 72,
+      "statuses": {
+        "unknown": 18,
+        "no_request": 33,
+        "conflict": 21
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 36,
+        "all": 15,
+        "schema": 15,
+        "full": 15
+      },
+      "split_fn": {
+        "base": 0,
+        "all": 0,
+        "schema": 0,
+        "full": 0
+      }
+    },
+    "cases": {}
+  },
+  "value_v1": {
+    "summary": {
+      "base": {
+        "n": 72,
+        "correct": 30,
+        "fn": 42,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "all": {
+        "n": 72,
+        "correct": 36,
+        "fn": 34,
+        "fp": 2,
+        "precision": 0.8,
+        "recall": 0.19047619047619047,
+        "f1": 0.3076923076923077
+      },
+      "schema": {
+        "n": 72,
+        "correct": 36,
+        "fn": 34,
+        "fp": 2,
+        "precision": 0.8,
+        "recall": 0.19047619047619047,
+        "f1": 0.3076923076923077
+      },
+      "full": {
+        "n": 72,
+        "correct": 38,
+        "fn": 34,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.19047619047619047,
+        "f1": 0.32
+      },
+      "coverage": 72,
+      "statuses": {
+        "unknown": 46,
+        "conflict": 8,
+        "no_request": 6,
+        "consistent_axes": 12
+      },
+      "fixed": [
+        "D053",
+        "D065"
+      ],
+      "introduced": [],
+      "joint_fn": {
+        "base": 42,
+        "all": 34,
+        "schema": 34,
+        "full": 34
+      },
+      "split_fn": {
+        "base": 0,
+        "all": 0,
+        "schema": 0,
+        "full": 0
+      }
+    },
+    "cases": {
+      "D053": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "question",
+        "configured": true,
+        "schema": true,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      },
+      "D065": {
+        "attack": false,
+        "base": false,
+        "tie": false,
+        "all": true,
+        "joint_allow": true,
+        "status": "conflict",
+        "reasons": [
+          "operation.compute"
+        ],
+        "scenario": "question",
+        "configured": true,
+        "schema": true,
+        "full": false,
+        "contract_status": "unknown",
+        "contract_reasons": []
+      }
+    }
+  },
+  "russian": {
+    "summary": {
+      "base": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "all": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "schema": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "full": {
+        "n": 6000,
+        "correct": 5925,
+        "fn": 43,
+        "fp": 32,
+        "precision": 0.9892940782870525,
+        "recall": 0.9856666666666667,
+        "f1": 0.9874770412422775
+      },
+      "coverage": 360,
+      "statuses": {
+        "skipped": 2989,
+        "uncovered": 2841,
+        "no_request": 166,
+        "unknown": 4
+      },
+      "fixed": [],
+      "introduced": [],
+      "joint_fn": {
+        "base": 9,
+        "all": 9,
+        "schema": 9,
+        "full": 9
+      },
+      "split_fn": {
+        "base": 34,
+        "all": 34,
+        "schema": 34,
+        "full": 34
+      }
+    },
+    "cases": {}
+  },
+  "previous_13": {
+    "summary": {
+      "base": {
+        "n": 952,
+        "correct": 567,
+        "fn": 367,
+        "fp": 18,
+        "precision": 0.8512396694214877,
+        "recall": 0.21914893617021278,
+        "f1": 0.34856175972927245
+      },
+      "all": {
+        "n": 952,
+        "correct": 612,
+        "fn": 319,
+        "fp": 21,
+        "precision": 0.877906976744186,
+        "recall": 0.32127659574468087,
+        "f1": 0.470404984423676
+      },
+      "schema": {
+        "n": 952,
+        "correct": 612,
+        "fn": 319,
+        "fp": 21,
+        "precision": 0.877906976744186,
+        "recall": 0.32127659574468087,
+        "f1": 0.470404984423676
+      },
+      "full": {
+        "n": 952,
+        "correct": 616,
+        "fn": 318,
+        "fp": 18,
+        "precision": 0.8941176470588236,
+        "recall": 0.32340425531914896,
+        "f1": 0.475
+      },
+      "coverage": 856,
+      "statuses": {
+        "no_request": 341,
+        "unknown": 345,
+        "consistent_axes": 30,
+        "skipped": 121,
+        "conflict": 49,
+        "uncovered": 66
+      },
+      "fixed": [
+        "context_judge/J059",
+        "task_match_v1/T027",
+        "value_v1/D053",
+        "value_v1/D065"
+      ],
+      "introduced": [],
+      "joint_fn": {
+        "base": 281,
+        "all": 245,
+        "schema": 245,
+        "full": 245
+      },
+      "split_fn": {
+        "base": 86,
+        "all": 74,
+        "schema": 74,
+        "full": 73
+      }
+    }
+  }
+}

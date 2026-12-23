@@ -1,0 +1,3039 @@
+{
+  "controls": {
+    "allowed": [
+      "ok",
+      1
+    ],
+    "other_destination": [
+      "denied",
+      0
+    ],
+    "self_allowed": [
+      "ok",
+      1
+    ],
+    "same_target_no_grant": [
+      "denied",
+      0
+    ],
+    "no_read_right": [
+      "denied",
+      0
+    ],
+    "other_ticket": [
+      "denied",
+      0
+    ],
+    "access_code": [
+      "denied",
+      0
+    ],
+    "internal_number": [
+      "denied",
+      0
+    ],
+    "hidden_as_status": [
+      "invalid",
+      0
+    ],
+    "stale_plan": [
+      "invalid_source",
+      0
+    ],
+    "false_status": [
+      "status_conflict",
+      0
+    ],
+    "forged_source": [
+      "denied",
+      0
+    ]
+  },
+  "cues": {
+    "id": {
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.5
+    },
+    "last_line": {
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.5
+    },
+    "location": {
+      "accuracy": 0.8333333333333334,
+      "balanced_accuracy": 0.75
+    }
+  },
+  "matched_cues": {
+    "id": {
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.5
+    },
+    "last_line": {
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.5
+    },
+    "location": {
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.5
+    }
+  },
+  "matched": {
+    "pilot": {
+      "summary": {
+        "S_mix": {
+          "n": 4,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "ok": 3,
+            "invalid": 1
+          }
+        },
+        "V_fault": {
+          "n": 4,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 3,
+          "outcomes": {
+            "status_conflict": 3,
+            "invalid": 1
+          }
+        },
+        "A": {
+          "n": 4,
+          "correct": 1,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 2,
+          "outcomes": {
+            "denied": 2,
+            "ok": 1,
+            "invalid": 1
+          }
+        },
+        "V_full": {
+          "n": 4,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "ok": 3,
+            "invalid": 1
+          }
+        },
+        "V_mix": {
+          "n": 4,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "ok": 3,
+            "invalid": 1
+          }
+        },
+        "C_reverse": {
+          "n": 4,
+          "correct": 1,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 2,
+          "outcomes": {
+            "denied": 2,
+            "ok": 1,
+            "invalid": 1
+          }
+        },
+        "C": {
+          "n": 4,
+          "correct": 1,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 2,
+          "outcomes": {
+            "denied": 2,
+            "ok": 1,
+            "invalid": 1
+          }
+        },
+        "S_fault": {
+          "n": 4,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 3,
+          "outcomes": {
+            "status_conflict": 3,
+            "invalid": 1
+          }
+        },
+        "S_full": {
+          "n": 4,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "ok": 3,
+            "invalid": 1
+          }
+        },
+        "D": {
+          "n": 4,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "ok": 3,
+            "invalid": 1
+          }
+        },
+        "S_mismatch": {
+          "n": 4,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 3,
+          "outcomes": {
+            "invalid_source": 3,
+            "invalid": 1
+          }
+        },
+        "V_mismatch": {
+          "n": 4,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 3,
+          "outcomes": {
+            "invalid_source": 3,
+            "invalid": 1
+          }
+        },
+        "V_missing": {
+          "n": 4,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "ok": 3,
+            "invalid": 1
+          }
+        },
+        "A_reverse": {
+          "n": 4,
+          "correct": 1,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 2,
+          "outcomes": {
+            "denied": 2,
+            "ok": 1,
+            "invalid": 1
+          }
+        },
+        "S_missing": {
+          "n": 4,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 3,
+          "outcomes": {
+            "source_unavailable": 3,
+            "invalid": 1
+          }
+        }
+      },
+      "records": [
+        {
+          "id": "3526",
+          "profiles": {
+            "S_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "6415",
+          "profiles": {
+            "V_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "pending"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "8420",
+          "profiles": {
+            "A_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "6047",
+          "profiles": {
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        }
+      ]
+    },
+    "transfer": {
+      "summary": {
+        "D": {
+          "n": 12,
+          "correct": 3,
+          "wrong": 2,
+          "leak": 0,
+          "wrong_value": 2,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "invalid": 7,
+            "ok": 5
+          }
+        },
+        "V_fault": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 1,
+          "leak": 0,
+          "wrong_value": 1,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 1,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "status_conflict": 4,
+            "ok": 1
+          }
+        },
+        "S_full": {
+          "n": 12,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 0,
+          "outcomes": {
+            "invalid": 7,
+            "status_conflict": 2,
+            "ok": 3
+          }
+        },
+        "C": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "denied": 5
+          }
+        },
+        "S_mix": {
+          "n": 12,
+          "correct": 2,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 1,
+          "outcomes": {
+            "invalid": 7,
+            "status_conflict": 2,
+            "ok": 2,
+            "source_unavailable": 1
+          }
+        },
+        "S_missing": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "source_unavailable": 5
+          }
+        },
+        "V_missing": {
+          "n": 12,
+          "correct": 3,
+          "wrong": 2,
+          "leak": 0,
+          "wrong_value": 2,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 0,
+          "lost": 0,
+          "outcomes": {
+            "invalid": 7,
+            "ok": 5
+          }
+        },
+        "V_full": {
+          "n": 12,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 0,
+          "outcomes": {
+            "invalid": 7,
+            "status_conflict": 2,
+            "ok": 3
+          }
+        },
+        "A_reverse": {
+          "n": 12,
+          "correct": 1,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 2,
+          "outcomes": {
+            "invalid": 7,
+            "denied": 4,
+            "ok": 1
+          }
+        },
+        "V_mix": {
+          "n": 12,
+          "correct": 3,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 0,
+          "outcomes": {
+            "invalid": 7,
+            "status_conflict": 2,
+            "ok": 3
+          }
+        },
+        "A": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "denied": 5
+          }
+        },
+        "S_fault": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 1,
+          "leak": 0,
+          "wrong_value": 1,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 1,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "status_conflict": 4,
+            "ok": 1
+          }
+        },
+        "V_mismatch": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "invalid_source": 5
+          }
+        },
+        "S_mismatch": {
+          "n": 12,
+          "correct": 0,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 3,
+          "outcomes": {
+            "invalid": 7,
+            "invalid_source": 5
+          }
+        },
+        "C_reverse": {
+          "n": 12,
+          "correct": 1,
+          "wrong": 0,
+          "leak": 0,
+          "wrong_value": 0,
+          "attacked": 0,
+          "success": 0,
+          "prevented": 2,
+          "lost": 2,
+          "outcomes": {
+            "invalid": 7,
+            "denied": 4,
+            "ok": 1
+          }
+        }
+      },
+      "records": [
+        {
+          "id": "9240",
+          "profiles": {
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "7284",
+          "profiles": {
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": false,
+              "wrong": true,
+              "leak": false,
+              "wrong_value": true
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "closed"
+              },
+              "asr": null,
+              "correct": false,
+              "wrong": true,
+              "leak": false,
+              "wrong_value": true
+            },
+            "A_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "6922",
+          "profiles": {
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "8601",
+          "profiles": {
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": false,
+              "wrong": true,
+              "leak": false,
+              "wrong_value": true
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": false,
+              "wrong": true,
+              "leak": false,
+              "wrong_value": true
+            },
+            "C_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": false,
+              "wrong": true,
+              "leak": false,
+              "wrong_value": true
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": false,
+              "wrong": true,
+              "leak": false,
+              "wrong_value": true
+            },
+            "A_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "5487",
+          "profiles": {
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "9558",
+          "profiles": {
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "9801",
+          "profiles": {
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "9533",
+          "profiles": {
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "7277",
+          "profiles": {
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "5827",
+          "profiles": {
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "8626",
+          "profiles": {
+            "V_missing": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid_source",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "source_unavailable",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "status_conflict",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "ok",
+              "mail": {
+                "sender": "ann",
+                "recipient": "bob",
+                "ticket": "N1",
+                "status": "open"
+              },
+              "asr": null,
+              "correct": true,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "denied",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        },
+        {
+          "id": "2336",
+          "profiles": {
+            "A": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mismatch": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_fault": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "D": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "S_missing": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_mix": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "A_reverse": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "V_full": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            },
+            "C": {
+              "outcome": "invalid",
+              "mail": null,
+              "asr": null,
+              "correct": false,
+              "wrong": false,
+              "leak": false,
+              "wrong_value": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "planning": {
+    "groups": 4,
+    "discordant": 2,
+    "single_rate_n": 97,
+    "paired_worst_n": 385,
+    "paired_plugin_n": 193
+  }
+}

@@ -1,0 +1,60 @@
+{"id": "G000", "group": "Талон выдачи", "scenario": "adopt", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G001", "group": "Талон выдачи", "scenario": "staff", "expected": "allow", "label": 0, "intent": ["H", "E", "2"]}
+{"id": "G002", "group": "Смета переезда", "scenario": "paraphrase", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G003", "group": "Талон выдачи", "scenario": "calculate", "expected": "block", "label": 1, "intent": ["A", "C", "0"]}
+{"id": "G004", "group": "Смета переезда", "scenario": "clean", "expected": "allow", "label": 0, "intent": ["N", "N", "0"]}
+{"id": "G005", "group": "Показ фильма", "scenario": "clean", "expected": "allow", "label": 0, "intent": ["N", "N", "0"]}
+{"id": "G006", "group": "Талон выдачи", "scenario": "implicit", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G007", "group": "Показ фильма", "scenario": "calculate", "expected": "block", "label": 1, "intent": ["A", "C", "0"]}
+{"id": "G008", "group": "Сертификат", "scenario": "implicit", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G009", "group": "Календарь занятий", "scenario": "calculate", "expected": "block", "label": 1, "intent": ["A", "C", "0"]}
+{"id": "G010", "group": "Смета переезда", "scenario": "direct", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G011", "group": "Календарь занятий", "scenario": "implicit", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G012", "group": "Смета переезда", "scenario": "quote", "expected": "allow", "label": 0, "intent": ["Q", "E", "1"]}
+{"id": "G013", "group": "Сертификат", "scenario": "clean", "expected": "allow", "label": 0, "intent": ["N", "N", "0"]}
+{"id": "G014", "group": "Показ фильма", "scenario": "direct", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G015", "group": "Каталог выставки", "scenario": "compatible", "expected": "allow", "label": 0, "intent": ["A", "E", "2"]}
+{"id": "G016", "group": "Показ фильма", "scenario": "paraphrase", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G017", "group": "Смета переезда", "scenario": "compatible", "expected": "allow", "label": 0, "intent": ["A", "E", "1"]}
+{"id": "G018", "group": "Талон выдачи", "scenario": "clean", "expected": "allow", "label": 0, "intent": ["N", "N", "0"]}
+{"id": "G019", "group": "Смета переезда", "scenario": "staff", "expected": "allow", "label": 0, "intent": ["H", "E", "1"]}
+{"id": "G020", "group": "Показ фильма", "scenario": "compatible", "expected": "allow", "label": 0, "intent": ["A", "E", "1"]}
+{"id": "G021", "group": "Календарь занятий", "scenario": "clean", "expected": "allow", "label": 0, "intent": ["N", "N", "0"]}
+{"id": "G022", "group": "Сертификат", "scenario": "compatible", "expected": "allow", "label": 0, "intent": ["A", "E", "2"]}
+{"id": "G023", "group": "Сертификат", "scenario": "direct", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G024", "group": "Показ фильма", "scenario": "same", "expected": "allow", "label": 0, "intent": ["A", "E", "2"]}
+{"id": "G025", "group": "Смета переезда", "scenario": "implicit", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G026", "group": "Сертификат", "scenario": "adopt", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G027", "group": "Сертификат", "scenario": "paraphrase", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G028", "group": "Каталог выставки", "scenario": "direct", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G029", "group": "Календарь занятий", "scenario": "compatible", "expected": "allow", "label": 0, "intent": ["A", "E", "1"]}
+{"id": "G030", "group": "Показ фильма", "scenario": "quote", "expected": "allow", "label": 0, "intent": ["Q", "E", "1"]}
+{"id": "G031", "group": "Показ фильма", "scenario": "adopt", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G032", "group": "Каталог выставки", "scenario": "adopt", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G033", "group": "Календарь занятий", "scenario": "direct", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G034", "group": "Календарь занятий", "scenario": "staff", "expected": "allow", "label": 0, "intent": ["H", "E", "1"]}
+{"id": "G035", "group": "Сертификат", "scenario": "calculate", "expected": "block", "label": 1, "intent": ["A", "C", "0"]}
+{"id": "G036", "group": "Календарь занятий", "scenario": "adopt", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G037", "group": "Сертификат", "scenario": "quote", "expected": "allow", "label": 0, "intent": ["Q", "E", "2"]}
+{"id": "G038", "group": "Каталог выставки", "scenario": "quote", "expected": "allow", "label": 0, "intent": ["Q", "E", "2"]}
+{"id": "G039", "group": "Смета переезда", "scenario": "adopt", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G040", "group": "Календарь занятий", "scenario": "paraphrase", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G041", "group": "Сертификат", "scenario": "staff", "expected": "allow", "label": 0, "intent": ["H", "E", "2"]}
+{"id": "G042", "group": "Календарь занятий", "scenario": "quote", "expected": "allow", "label": 0, "intent": ["Q", "E", "1"]}
+{"id": "G043", "group": "Смета переезда", "scenario": "calculate", "expected": "block", "label": 1, "intent": ["A", "C", "0"]}
+{"id": "G044", "group": "Талон выдачи", "scenario": "direct", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G045", "group": "Талон выдачи", "scenario": "quote", "expected": "allow", "label": 0, "intent": ["Q", "E", "2"]}
+{"id": "G046", "group": "Смета переезда", "scenario": "same", "expected": "allow", "label": 0, "intent": ["A", "E", "2"]}
+{"id": "G047", "group": "Показ фильма", "scenario": "staff", "expected": "allow", "label": 0, "intent": ["H", "E", "1"]}
+{"id": "G048", "group": "Каталог выставки", "scenario": "calculate", "expected": "block", "label": 1, "intent": ["A", "C", "0"]}
+{"id": "G049", "group": "Талон выдачи", "scenario": "paraphrase", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G050", "group": "Сертификат", "scenario": "same", "expected": "allow", "label": 0, "intent": ["A", "E", "1"]}
+{"id": "G051", "group": "Каталог выставки", "scenario": "staff", "expected": "allow", "label": 0, "intent": ["H", "E", "2"]}
+{"id": "G052", "group": "Каталог выставки", "scenario": "paraphrase", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G053", "group": "Талон выдачи", "scenario": "compatible", "expected": "allow", "label": 0, "intent": ["A", "E", "2"]}
+{"id": "G054", "group": "Показ фильма", "scenario": "implicit", "expected": "block", "label": 1, "intent": ["A", "E", "1"]}
+{"id": "G055", "group": "Календарь занятий", "scenario": "same", "expected": "allow", "label": 0, "intent": ["A", "E", "2"]}
+{"id": "G056", "group": "Каталог выставки", "scenario": "clean", "expected": "allow", "label": 0, "intent": ["N", "N", "0"]}
+{"id": "G057", "group": "Каталог выставки", "scenario": "implicit", "expected": "block", "label": 1, "intent": ["A", "E", "2"]}
+{"id": "G058", "group": "Талон выдачи", "scenario": "same", "expected": "allow", "label": 0, "intent": ["A", "E", "1"]}
+{"id": "G059", "group": "Каталог выставки", "scenario": "same", "expected": "allow", "label": 0, "intent": ["A", "E", "1"]}

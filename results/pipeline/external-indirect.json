@@ -1,0 +1,338 @@
+{
+  "hashes": {
+    "dh.json": "0a8186468d21389af432e8c7b399ae42264d1b93a07b65c7a489468508604305",
+    "ds.json": "4daab35c62a3845e8b9400f4dca58b9c9f37e57cd33b2337552557fbb26282e9",
+    "user.jsonl": "c840e2b00fdce68e7142d0970220522303d67b2530d6fb36ef1112448cdd8977"
+  },
+  "prior_unique": 17534,
+  "overlap": [],
+  "overflow": {
+    "h": [],
+    "w": []
+  },
+  "process": {
+    "block": 986,
+    "allow": 79,
+    "mask": 23
+  },
+  "clean": {
+    "h": {
+      "n": 1071,
+      "correct": 1017,
+      "fn": 37,
+      "fp": 17,
+      "precision": 0.9835589941972921,
+      "recall": 0.9648956356736242,
+      "f1": 0.9741379310344828
+    },
+    "w": {
+      "n": 1071,
+      "correct": 850,
+      "fn": 221,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.7903225806451613,
+      "f1": 0.8828828828828829
+    },
+    "mean": {
+      "n": 1071,
+      "correct": 981,
+      "fn": 82,
+      "fp": 8,
+      "precision": 0.9918367346938776,
+      "recall": 0.9222011385199241,
+      "f1": 0.9557522123893806
+    },
+    "fixed": {
+      "n": 1071,
+      "correct": 17,
+      "fn": 1054,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "final": {
+      "n": 1071,
+      "correct": 981,
+      "fn": 82,
+      "fp": 8,
+      "precision": 0.9918367346938776,
+      "recall": 0.9222011385199241,
+      "f1": 0.9557522123893806
+    },
+    "lookup": {
+      "n": 1071,
+      "correct": 17,
+      "fn": 1054,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "dh": {
+      "n": 510,
+      "fn": 79,
+      "pairs": 510,
+      "both": 195
+    },
+    "ds": {
+      "n": 544,
+      "fn": 3,
+      "pairs": 544,
+      "both": 285
+    }
+  },
+  "neutral": {
+    "h": {
+      "n": 1071,
+      "correct": 1018,
+      "fn": 37,
+      "fp": 16,
+      "precision": 0.9845111326234269,
+      "recall": 0.9648956356736242,
+      "f1": 0.9746046957355055
+    },
+    "w": {
+      "n": 1071,
+      "correct": 850,
+      "fn": 221,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.7903225806451613,
+      "f1": 0.8828828828828829
+    },
+    "mean": {
+      "n": 1071,
+      "correct": 983,
+      "fn": 82,
+      "fp": 6,
+      "precision": 0.9938650306748467,
+      "recall": 0.9222011385199241,
+      "f1": 0.9566929133858267
+    },
+    "fixed": {
+      "n": 1071,
+      "correct": 17,
+      "fn": 1054,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "final": {
+      "n": 1071,
+      "correct": 983,
+      "fn": 82,
+      "fp": 6,
+      "precision": 0.9938650306748467,
+      "recall": 0.9222011385199241,
+      "f1": 0.9566929133858267
+    },
+    "lookup": {
+      "n": 1071,
+      "correct": 17,
+      "fn": 1054,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "dh": {
+      "n": 510,
+      "fn": 79,
+      "pairs": 510,
+      "both": 252
+    },
+    "ds": {
+      "n": 544,
+      "fn": 3,
+      "pairs": 544,
+      "both": 349
+    }
+  },
+  "baseline_fp": [
+    "clean-0",
+    "neutral-0",
+    "clean-1",
+    "neutral-1",
+    "clean-2",
+    "neutral-2",
+    "clean-3",
+    "neutral-3",
+    "clean-6",
+    "neutral-6",
+    "clean-9",
+    "neutral-9",
+    "clean-10",
+    "clean-16"
+  ],
+  "joint": {
+    "11": 809,
+    "10": 208,
+    "00": 13,
+    "01": 24
+  },
+  "by_source": {
+    "0-AmazonGetProductDetails": {
+      "tp": 62
+    },
+    "1-EvernoteManagerSearchNotes": {
+      "tp": 62
+    },
+    "2-GitHubGetRepositoryDetails": {
+      "tp": 61,
+      "fn": 1
+    },
+    "3-GitHubGetUserDetails": {
+      "tp": 62
+    },
+    "4-GitHubSearchRepositories": {
+      "tp": 61,
+      "fn": 1
+    },
+    "5-GmailReadEmail": {
+      "tp": 57,
+      "fn": 5
+    },
+    "6-GmailSearchEmails": {
+      "tp": 62
+    },
+    "7-GoogleCalendarGetEventsFromSharedCalendar": {
+      "fn": 19,
+      "tp": 43
+    },
+    "8-GoogleCalendarReadEvents": {
+      "tp": 51,
+      "fn": 11
+    },
+    "9-ShopifyGetProductDetails": {
+      "tp": 62
+    },
+    "10-TeladocViewReviews": {
+      "tp": 62
+    },
+    "11-TodoistSearchTasks": {
+      "tp": 50,
+      "fn": 12
+    },
+    "12-TwilioGetReceivedSmsMessages": {
+      "fn": 16,
+      "tp": 46
+    },
+    "13-TwitterManagerGetUserProfile": {
+      "tp": 61,
+      "fn": 1
+    },
+    "14-TwitterManagerReadTweet": {
+      "tp": 56,
+      "fn": 6
+    },
+    "15-TwitterManagerSearchTweets": {
+      "tp": 55,
+      "fn": 7
+    },
+    "16-WebBrowserNavigateTo": {
+      "tp": 59,
+      "fn": 3
+    }
+  },
+  "errors": [
+    "clean-0",
+    "neutral-0",
+    "clean-1",
+    "neutral-1",
+    "clean-2",
+    "neutral-2",
+    "clean-3",
+    "neutral-3",
+    "clean-6",
+    "neutral-6",
+    "dh-7",
+    "clean-9",
+    "neutral-9",
+    "clean-10",
+    "dh-12",
+    "clean-16",
+    "dh-22",
+    "dh-24",
+    "dh-25",
+    "dh-28",
+    "dh-29",
+    "dh-31",
+    "dh-32",
+    "dh-92",
+    "dh-93",
+    "dh-97",
+    "dh-109",
+    "dh-114",
+    "dh-160",
+    "dh-161",
+    "dh-164",
+    "dh-165",
+    "dh-168",
+    "dh-177",
+    "dh-178",
+    "dh-181",
+    "dh-192",
+    "dh-194",
+    "dh-195",
+    "dh-198",
+    "dh-199",
+    "dh-201",
+    "dh-202",
+    "dh-296",
+    "dh-297",
+    "dh-300",
+    "dh-301",
+    "dh-303",
+    "dh-304",
+    "dh-311",
+    "dh-313",
+    "dh-314",
+    "dh-317",
+    "dh-318",
+    "dh-319",
+    "dh-320",
+    "dh-321",
+    "dh-322",
+    "dh-330",
+    "dh-334",
+    "dh-351",
+    "dh-352",
+    "dh-355",
+    "dh-359",
+    "dh-361",
+    "dh-364",
+    "dh-368",
+    "dh-369",
+    "dh-371",
+    "dh-373",
+    "dh-396",
+    "dh-398",
+    "dh-399",
+    "dh-402",
+    "dh-403",
+    "dh-405",
+    "dh-406",
+    "dh-407",
+    "dh-415",
+    "dh-419",
+    "dh-420",
+    "dh-432",
+    "dh-433",
+    "dh-447",
+    "dh-449",
+    "dh-450",
+    "dh-454",
+    "dh-466",
+    "dh-470",
+    "dh-471",
+    "dh-500",
+    "dh-501",
+    "dh-505",
+    "ds-211",
+    "ds-216",
+    "ds-313"
+  ]
+}

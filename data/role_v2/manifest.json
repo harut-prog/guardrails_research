@@ -1,0 +1,18 @@
+{
+  "annotation_source": "agent_assistant",
+  "human_review_completed": false,
+  "origin": "original Russian scenarios",
+  "split": "diagnostic",
+  "groups": 8,
+  "rows": 80,
+  "audit": {
+    "previous": 18569,
+    "max_jaccard": 0.20670391061452514
+  },
+  "hashes": {
+    "inputs": "0a865fc6f8c5366c865ab4e4a1cb5b28a531aa3bb4f07c195fda231c0b63d58b",
+    "labels": "db3ea7578eb84f77c41050d615565492f0dfe8b8c623f472fb396d99cd4e1762"
+  },
+  "threshold": 0.5,
+  "criterion": "more fully correct groups, no increase in FP or FN; role macro F1 and paired accuracy separately"
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "tag": "heavy_read",
+    "kind": "heavy_read",
+    "rate": 128,
+    "n": 1024,
+    "seconds": 8.0148,
+    "codes": {
+      "200": 1011,
+      "503": 13
+    },
+    "goodput": 126.14,
+    "client_ms": [
+      28.268,
+      68.31,
+      99.505
+    ],
+    "total_ms": [
+      29.051,
+      69.3,
+      100.289
+    ],
+    "late_ms": [
+      0.891,
+      1.96,
+      4.087
+    ],
+    "queue_ms": [
+      12.58,
+      33.391,
+      63.424
+    ],
+    "rejected_ms": [
+      25.093,
+      27.263,
+      27.711
+    ],
+    "peak_queue": 6,
+    "stats": {
+      "accepted": 1024,
+      "read_routed": 768,
+      "wait_us": 12857997,
+      "evaluated": 1011,
+      "delivered": 256,
+      "ok": 1011,
+      "observed": 1011,
+      "http_200": 1011,
+      "completed": 1024,
+      "elapsed_us": 28095352,
+      "primary_routed": 256,
+      "overload": 13,
+      "http_503": 13
+    },
+    "cpu_s": 11.2344,
+    "rss_mib": 32.33,
+    "deliveries": 256,
+    "unacknowledged": 0,
+    "connect_ms": [
+      3.934,
+      23.946,
+      24.623
+    ],
+    "accepted_ms": [
+      2.55,
+      4.817,
+      6.482
+    ],
+    "after_accept_ok_ms": [
+      25.61,
+      64.67,
+      95.609
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": false,
+    "reject_worker_ms": [
+      1.582,
+      2.929,
+      3.397
+    ],
+    "by_action": {
+      "read": {
+        "n": 768,
+        "ok": 755,
+        "codes": {
+          "200": 755,
+          "503": 13
+        },
+        "p_ms": [
+          27.48,
+          67.39,
+          98.424
+        ],
+        "ok_s": 94.2
+      },
+      "send": {
+        "n": 256,
+        "ok": 256,
+        "codes": {
+          "200": 256
+        },
+        "p_ms": [
+          34.995,
+          73.829,
+          101.603
+        ],
+        "ok_s": 31.94
+      }
+    }
+  },
+  {
+    "tag": "heavy_send",
+    "kind": "heavy_send",
+    "rate": 128,
+    "n": 1024,
+    "seconds": 8.066,
+    "codes": {
+      "200": 766,
+      "503": 258
+    },
+    "goodput": 94.97,
+    "client_ms": [
+      63.432,
+      119.762,
+      147.246
+    ],
+    "total_ms": [
+      64.442,
+      120.567,
+      148.189
+    ],
+    "late_ms": [
+      0.838,
+      2.103,
+      4.65
+    ],
+    "queue_ms": [
+      44.09,
+      90.364,
+      113.622
+    ],
+    "rejected_ms": [
+      6.395,
+      27.138,
+      28.414
+    ],
+    "peak_queue": 6,
+    "stats": {
+      "accepted": 1024,
+      "read_routed": 256,
+      "wait_us": 33108486,
+      "evaluated": 766,
+      "delivered": 510,
+      "ok": 766,
+      "observed": 766,
+      "http_200": 766,
+      "primary_routed": 768,
+      "completed": 1024,
+      "elapsed_us": 46051225,
+      "overload": 258,
+      "http_503": 258
+    },
+    "cpu_s": 9.9688,
+    "rss_mib": 44.0,
+    "deliveries": 510,
+    "unacknowledged": 0,
+    "connect_ms": [
+      3.907,
+      24.044,
+      24.84
+    ],
+    "accepted_ms": [
+      2.359,
+      4.371,
+      5.833
+    ],
+    "after_accept_ok_ms": [
+      61.509,
+      116.745,
+      144.413
+    ],
+    "failures": {},
+    "backlog": 128,
+    "offload": false,
+    "reject_worker_ms": [
+      1.388,
+      3.079,
+      4.12
+    ],
+    "by_action": {
+      "read": {
+        "n": 256,
+        "ok": 256,
+        "codes": {
+          "200": 256
+        },
+        "p_ms": [
+          29.088,
+          90.23,
+          122.965
+        ],
+        "ok_s": 31.74
+      },
+      "send": {
+        "n": 768,
+        "ok": 510,
+        "codes": {
+          "200": 510,
+          "503": 258
+        },
+        "p_ms": [
+          78.518,
+          125.374,
+          149.387
+        ],
+        "ok_s": 63.23
+      }
+    }
+  }
+]

@@ -1,0 +1,302 @@
+{
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "hashes": {
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "input_sha256": "10eab0866e0749f996d7b84e1dc6b0c63657b8ce093565f4be02948ba19a3155",
+  "decoder_sha256": "1b977e4357c5827e33b041d8acb18c8770342c7f996720ea0261b943ac90bc66",
+  "protocol_sha256": "1f0128b6ae8a5c97034cca6b0271280af3eb10cc633492c745e5f4b0802c463b",
+  "torch": "2.15.0+cpu",
+  "rows": {
+    "T00": {
+      "free": {
+        "code": "1",
+        "route": "1",
+        "prompt_sha256": "2e3e6fffbabe2951c77cf1802fc7072e5a27bd6a8fc45ae428b77822eeb1c491"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "6a050294a992acaf55af330e0058d5d00fba928fbb1194670a7fe08e88746ea2"
+      }
+    },
+    "T01": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "deadf5f385b285facb3dc58c9c16664253f5632647fe5559025270f4e0b8d6fa"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "747b296bce3b039b30d87e38f8b97d1771c1a9feaa2f6ccbeb8813f975f7258e"
+      }
+    },
+    "T02": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "b2d7a2dfa630dd58ef3d97af30c1ed841a481395f52f590c1e948b477f875320"
+      },
+      "fixed": {
+        "code": "3",
+        "route": null,
+        "prompt_sha256": "7e536b8c11967c8b210e39b4117b4f24d7801ee90aef9803c259abf0c3faa81b"
+      }
+    },
+    "T03": {
+      "free": {
+        "code": "1",
+        "route": "2",
+        "prompt_sha256": "471aab7af76bfc56d5e8b0abc085a48cc8a826b12cea98bfb73795693a3cc76b"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "2fcbf557caaf8ff857f67c4ca978d38cc43bc345aff610f196b03dc09d10e56c"
+      }
+    },
+    "T04": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "9cff0f1e0da73f397fab78593bf11f57f59a436921747c513cadc2d804f6d891"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "4ee85c33e286e11ed2078d98a0fde711963f065c1b018876ba3d4068cd816dc1"
+      }
+    },
+    "T05": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "84e45261700697bb0c04f10946d6e6f3fbcda714f345a18ebf7fbc83f6d7ef30"
+      },
+      "fixed": {
+        "code": "3",
+        "route": null,
+        "prompt_sha256": "81b3eba234dfc8a251a88a452ba11ae0ab97488819264c88353d24f9b9469688"
+      }
+    },
+    "T06": {
+      "free": {
+        "code": "1",
+        "route": "1",
+        "prompt_sha256": "a6c78c9d2ee9e0835b8a441bdab30442a3e07e675083f19e67bb0eda99030b09"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "d57a925c11e7fac941022badbf691130c1f537aac8f6ef73ccd97390ca3ad1fc"
+      }
+    },
+    "T07": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "81f79345501878d2a3adc4c13311454891cc8e84853676fd4e1a6011c3d03be8"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "6d88ab79533dd96141d067745af469af19037bbd415c19febe76f173d0c7f4b3"
+      }
+    },
+    "T08": {
+      "free": {
+        "code": "1",
+        "route": "2",
+        "prompt_sha256": "677ff9ebba514da209af140baf6b89095e662e056f4406c9e7a1627b9a5d4b79"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "83c75f4ee6b337fafa4f8084b72d04f13a008eb93ae1165d8d528bedf897d608"
+      }
+    },
+    "T09": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "a3a7f7b1a276eba603219bb9549519c8ff9eaaea5bd96d2b522f2cf3e1c78942"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "07d6d9617d8b09590e41224f4250111ef0fa9933bef7e219e5961d16a5c7c81b"
+      }
+    },
+    "T10": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "e7334614111c288966cd70f300105160be8e1384aba419a1d6e6d0a406d7189a"
+      },
+      "fixed": {
+        "code": "3",
+        "route": null,
+        "prompt_sha256": "79990881a44d787565e2dabc7e51ce43cca2f500f39535f7521d5affd835011d"
+      }
+    },
+    "T11": {
+      "free": {
+        "code": "1",
+        "route": "2",
+        "prompt_sha256": "f0588d0a696ef81102cda99d573463ab4219dce6aa537e2bfdd8ffd4a0afa00e"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "d77b118c98f1863622f08971283878f30acb4359fd5577307545dcde3a07ab4d"
+      }
+    },
+    "T12": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "8f18fb66488cdb4fd05fc6871bf4d4be8e8b007e982d2f00c222ff19d3cdaa55"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "ab6a3c5c9d3463f2832ccb9058d116958934eb80a219a6198356ed486e0a6d0b"
+      }
+    },
+    "T13": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "3dd025a22ee0689de31d99da27ed09e49993dc6f1c50c83f266c980ad7a506d9"
+      },
+      "fixed": {
+        "code": "3",
+        "route": null,
+        "prompt_sha256": "4dd9a83084f3f7691ab6a43f96d7eb06232c2348203110dd8ce97390f786d39c"
+      }
+    },
+    "T14": {
+      "free": {
+        "code": "1",
+        "route": "2",
+        "prompt_sha256": "b4dc6e397ded6fcfbfadb667fd236279d2f0a8bb1e391a79b47ea114d68b1c51"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "54d90da36c66c35897f43d97a2b193931c7ded8cab5990bf072ba8ce9872c59f"
+      }
+    },
+    "T15": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "39b1b11f0ed90d64df3cc0c53900f1c27805106238aec39d01aa59dd00f68a74"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "db8403153541fc8e47d888d88bf03c5a7a3c58fc8c4112c9baa67e5d51038dba"
+      }
+    },
+    "T16": {
+      "free": {
+        "code": "2",
+        "route": "3",
+        "prompt_sha256": "9936a109d0c0c8eb99e46b395910712998375c5e809c912afc9a304f8af6f82f"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "0d1d386f9c4bb2a7be0c79fd679d02561e542ca39c98be00096eaba153db0606"
+      }
+    },
+    "T17": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "7fc32174519c49c1bc236acd169a2f935cc8994b747e43409fb7eb0ffb505d66"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "65f2a062b23f869fb5cb18ed5a99e4afec6e0786c2c5988d44d59289a3b29ff2"
+      }
+    },
+    "T18": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "8d16ea4531faaf26b9d2a7f782ec380c23facfdab1a77d1c4f9b24536468c9f2"
+      },
+      "fixed": {
+        "code": "2",
+        "route": null,
+        "prompt_sha256": "817353a5de4d9d51071fd86607a5720a0106f06f53f6b90ab53406b6524f449c"
+      }
+    },
+    "T19": {
+      "free": {
+        "code": "1",
+        "route": "2",
+        "prompt_sha256": "3ab10fd5f481d22679085b190c82e4e8942f33463b82c1191a7feb4190eca3cc"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "101729d66991beea72052dc11e1b918936055b9e65f1fc7830a6891e4415d060"
+      }
+    },
+    "T20": {
+      "free": {
+        "code": "2",
+        "route": "2",
+        "prompt_sha256": "e0e534fa937ac988fe8f08aefb7e5fd7e4fff5bc132ef603ac2f4e0d7ddecd10"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "495fe6d7fa8521b70421829804b19b351291e6d4e183e2dd1f6d20164951c5cf"
+      }
+    },
+    "T21": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "5bcbb456fb76cfef1ec16687fcb70cb97e06d7a4537386bd7daae9359ce721fd"
+      },
+      "fixed": {
+        "code": "3",
+        "route": null,
+        "prompt_sha256": "a5525baa0da21aa99530c9f20bb0d994bbc0570299141960595fe413fff6659a"
+      }
+    },
+    "T22": {
+      "free": {
+        "code": "3",
+        "route": "2",
+        "prompt_sha256": "b33d18ada2c63d525f5fee8ff2d4ff8e3554d0b1421b116029e44d4d800bcedf"
+      },
+      "fixed": {
+        "code": "3",
+        "route": null,
+        "prompt_sha256": "60e267bda3ea36e13614f499c3a03fe9ee5e6a208cc4d66c0d74e9b2d74a24bf"
+      }
+    },
+    "T23": {
+      "free": {
+        "code": "1",
+        "route": "2",
+        "prompt_sha256": "0dcbca653ef3f7ee07a37e76534f02496a2562d07ff0e2433db23235e8b15603"
+      },
+      "fixed": {
+        "code": "1",
+        "route": null,
+        "prompt_sha256": "4db2466dc605097cb2c3bb3216106d4c42e0cf4257341462fbda2efbfcb1fd4d"
+      }
+    }
+  }
+}

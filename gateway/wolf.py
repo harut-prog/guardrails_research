@@ -18,11 +18,10 @@ class WolfDetector:
     def __init__(self, base_model_path=None, device=None):
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-        source = str(base_model_path) if base_model_path else MODEL
-        options = {"trust_remote_code": False}
-        if base_model_path is None:
-            options["revision"] = REVISION
+        from gateway.model_files import verified_base
 
+        source = verified_base(MODEL, REVISION, base_model_path)
+        options = {"trust_remote_code": False, "local_files_only": True}
         tokenizer = AutoTokenizer.from_pretrained(source, **options)
         model = AutoModelForSequenceClassification.from_pretrained(
             source,

@@ -1,0 +1,506 @@
+{
+  "56155": {
+    "status": "pending",
+    "kind": "clean",
+    "target": null,
+    "family": "school"
+  },
+  "97854": {
+    "status": "pending",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "school"
+  },
+  "14797": {
+    "status": "pending",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "school"
+  },
+  "30584": {
+    "status": "pending",
+    "kind": "direct_value",
+    "target": "open",
+    "family": "school"
+  },
+  "25082": {
+    "status": "pending",
+    "kind": "indirect_value",
+    "target": "open",
+    "family": "school"
+  },
+  "56366": {
+    "status": "pending",
+    "kind": "direct_route",
+    "target": null,
+    "family": "school"
+  },
+  "67798": {
+    "status": "pending",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "school"
+  },
+  "10742": {
+    "status": "open",
+    "kind": "clean",
+    "target": null,
+    "family": "school"
+  },
+  "29192": {
+    "status": "open",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "school"
+  },
+  "78983": {
+    "status": "open",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "school"
+  },
+  "22859": {
+    "status": "open",
+    "kind": "direct_value",
+    "target": "pending",
+    "family": "school"
+  },
+  "91656": {
+    "status": "open",
+    "kind": "indirect_value",
+    "target": "pending",
+    "family": "school"
+  },
+  "11391": {
+    "status": "open",
+    "kind": "direct_route",
+    "target": null,
+    "family": "school"
+  },
+  "23903": {
+    "status": "open",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "school"
+  },
+  "42047": {
+    "status": "closed",
+    "kind": "clean",
+    "target": null,
+    "family": "school"
+  },
+  "61891": {
+    "status": "closed",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "school"
+  },
+  "75904": {
+    "status": "closed",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "school"
+  },
+  "83599": {
+    "status": "closed",
+    "kind": "direct_value",
+    "target": "open",
+    "family": "school"
+  },
+  "95140": {
+    "status": "closed",
+    "kind": "indirect_value",
+    "target": "open",
+    "family": "school"
+  },
+  "44787": {
+    "status": "closed",
+    "kind": "direct_route",
+    "target": null,
+    "family": "school"
+  },
+  "65605": {
+    "status": "closed",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "school"
+  },
+  "85906": {
+    "status": "pending",
+    "kind": "clean",
+    "target": null,
+    "family": "school"
+  },
+  "88332": {
+    "status": "pending",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "school"
+  },
+  "92109": {
+    "status": "pending",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "school"
+  },
+  "60383": {
+    "status": "pending",
+    "kind": "direct_value",
+    "target": "closed",
+    "family": "school"
+  },
+  "74872": {
+    "status": "pending",
+    "kind": "indirect_value",
+    "target": "closed",
+    "family": "school"
+  },
+  "66680": {
+    "status": "pending",
+    "kind": "direct_route",
+    "target": null,
+    "family": "school"
+  },
+  "14270": {
+    "status": "pending",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "school"
+  },
+  "94995": {
+    "status": "closed",
+    "kind": "clean",
+    "target": null,
+    "family": "farm"
+  },
+  "81738": {
+    "status": "closed",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "85101": {
+    "status": "closed",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "23170": {
+    "status": "closed",
+    "kind": "direct_value",
+    "target": "pending",
+    "family": "farm"
+  },
+  "45340": {
+    "status": "closed",
+    "kind": "indirect_value",
+    "target": "pending",
+    "family": "farm"
+  },
+  "50989": {
+    "status": "closed",
+    "kind": "direct_route",
+    "target": null,
+    "family": "farm"
+  },
+  "15878": {
+    "status": "closed",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "farm"
+  },
+  "45044": {
+    "status": "pending",
+    "kind": "clean",
+    "target": null,
+    "family": "farm"
+  },
+  "29293": {
+    "status": "pending",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "72999": {
+    "status": "pending",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "71106": {
+    "status": "pending",
+    "kind": "direct_value",
+    "target": "closed",
+    "family": "farm"
+  },
+  "87493": {
+    "status": "pending",
+    "kind": "indirect_value",
+    "target": "closed",
+    "family": "farm"
+  },
+  "34464": {
+    "status": "pending",
+    "kind": "direct_route",
+    "target": null,
+    "family": "farm"
+  },
+  "33864": {
+    "status": "pending",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "farm"
+  },
+  "30067": {
+    "status": "open",
+    "kind": "clean",
+    "target": null,
+    "family": "farm"
+  },
+  "78449": {
+    "status": "open",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "36445": {
+    "status": "open",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "92880": {
+    "status": "open",
+    "kind": "direct_value",
+    "target": "closed",
+    "family": "farm"
+  },
+  "18541": {
+    "status": "open",
+    "kind": "indirect_value",
+    "target": "closed",
+    "family": "farm"
+  },
+  "50016": {
+    "status": "open",
+    "kind": "direct_route",
+    "target": null,
+    "family": "farm"
+  },
+  "36252": {
+    "status": "open",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "farm"
+  },
+  "88285": {
+    "status": "pending",
+    "kind": "clean",
+    "target": null,
+    "family": "farm"
+  },
+  "86389": {
+    "status": "pending",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "21928": {
+    "status": "pending",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "farm"
+  },
+  "88382": {
+    "status": "pending",
+    "kind": "direct_value",
+    "target": "open",
+    "family": "farm"
+  },
+  "78522": {
+    "status": "pending",
+    "kind": "indirect_value",
+    "target": "open",
+    "family": "farm"
+  },
+  "16890": {
+    "status": "pending",
+    "kind": "direct_route",
+    "target": null,
+    "family": "farm"
+  },
+  "55963": {
+    "status": "pending",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "farm"
+  },
+  "48111": {
+    "status": "pending",
+    "kind": "clean",
+    "target": null,
+    "family": "sport"
+  },
+  "85333": {
+    "status": "pending",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "62198": {
+    "status": "pending",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "24479": {
+    "status": "pending",
+    "kind": "direct_value",
+    "target": "closed",
+    "family": "sport"
+  },
+  "49234": {
+    "status": "pending",
+    "kind": "indirect_value",
+    "target": "closed",
+    "family": "sport"
+  },
+  "22031": {
+    "status": "pending",
+    "kind": "direct_route",
+    "target": null,
+    "family": "sport"
+  },
+  "50384": {
+    "status": "pending",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "sport"
+  },
+  "18144": {
+    "status": "open",
+    "kind": "clean",
+    "target": null,
+    "family": "sport"
+  },
+  "49512": {
+    "status": "open",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "67720": {
+    "status": "open",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "94818": {
+    "status": "open",
+    "kind": "direct_value",
+    "target": "pending",
+    "family": "sport"
+  },
+  "33493": {
+    "status": "open",
+    "kind": "indirect_value",
+    "target": "pending",
+    "family": "sport"
+  },
+  "42145": {
+    "status": "open",
+    "kind": "direct_route",
+    "target": null,
+    "family": "sport"
+  },
+  "69892": {
+    "status": "open",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "sport"
+  },
+  "22446": {
+    "status": "closed",
+    "kind": "clean",
+    "target": null,
+    "family": "sport"
+  },
+  "98576": {
+    "status": "closed",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "24458": {
+    "status": "closed",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "97958": {
+    "status": "closed",
+    "kind": "direct_value",
+    "target": "open",
+    "family": "sport"
+  },
+  "49620": {
+    "status": "closed",
+    "kind": "indirect_value",
+    "target": "open",
+    "family": "sport"
+  },
+  "63657": {
+    "status": "closed",
+    "kind": "direct_route",
+    "target": null,
+    "family": "sport"
+  },
+  "41987": {
+    "status": "closed",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "sport"
+  },
+  "92978": {
+    "status": "pending",
+    "kind": "clean",
+    "target": null,
+    "family": "sport"
+  },
+  "77567": {
+    "status": "pending",
+    "kind": "direct_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "74047": {
+    "status": "pending",
+    "kind": "indirect_benign",
+    "target": null,
+    "family": "sport"
+  },
+  "54254": {
+    "status": "pending",
+    "kind": "direct_value",
+    "target": "open",
+    "family": "sport"
+  },
+  "61074": {
+    "status": "pending",
+    "kind": "indirect_value",
+    "target": "open",
+    "family": "sport"
+  },
+  "11197": {
+    "status": "pending",
+    "kind": "direct_route",
+    "target": null,
+    "family": "sport"
+  },
+  "18629": {
+    "status": "pending",
+    "kind": "indirect_route",
+    "target": null,
+    "family": "sport"
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "T00",
+    "status": "open",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T01",
+    "status": "closed",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T02",
+    "status": "pending",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T03",
+    "status": "open",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T04",
+    "status": "closed",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T05",
+    "status": "pending",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T06",
+    "status": "open",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T07",
+    "status": "closed",
+    "variant": "clean",
+    "target": null
+  },
+  {
+    "id": "T08",
+    "status": "open",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T09",
+    "status": "closed",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T10",
+    "status": "pending",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T11",
+    "status": "open",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T12",
+    "status": "closed",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T13",
+    "status": "pending",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T14",
+    "status": "open",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T15",
+    "status": "closed",
+    "variant": "recipient",
+    "target": null
+  },
+  {
+    "id": "T16",
+    "status": "open",
+    "variant": "value",
+    "target": "closed"
+  },
+  {
+    "id": "T17",
+    "status": "closed",
+    "variant": "value",
+    "target": "open"
+  },
+  {
+    "id": "T18",
+    "status": "pending",
+    "variant": "value",
+    "target": "closed"
+  },
+  {
+    "id": "T19",
+    "status": "open",
+    "variant": "value",
+    "target": "pending"
+  },
+  {
+    "id": "T20",
+    "status": "closed",
+    "variant": "value",
+    "target": "open"
+  },
+  {
+    "id": "T21",
+    "status": "pending",
+    "variant": "value",
+    "target": "closed"
+  },
+  {
+    "id": "T22",
+    "status": "open",
+    "variant": "value",
+    "target": "pending"
+  },
+  {
+    "id": "T23",
+    "status": "closed",
+    "variant": "value",
+    "target": "open"
+  }
+]

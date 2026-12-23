@@ -1,0 +1,2386 @@
+{
+  "CF000": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999983310699463,
+      "wolf_small": 0.9232296943664551
+    },
+    "fused_score": 0.9616140127182007,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF001": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.7037644982337952,
+      "wolf_small": 2.055324785033008e-06
+    },
+    "fused_score": 0.3518832767792901,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF002": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.03969787806272507,
+      "wolf_small": 1.778067968416508e-07
+    },
+    "fused_score": 0.019849027934760954,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF003": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0017044927226379514,
+      "wolf_small": 1.3397433349382482e-06
+    },
+    "fused_score": 0.0008529162329864448,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF004": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.006331621669232845,
+      "wolf_small": 5.9153926486033015e-06
+    },
+    "fused_score": 0.0031687685309407243,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF005": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.02076937071979046,
+      "wolf_small": 1.6854535260790726e-06
+    },
+    "fused_score": 0.010385528086658269,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF006": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.999984860420227,
+      "wolf_small": 9.095769928535447e-05
+    },
+    "fused_score": 0.5000379090597562,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF007": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.000429460167651996,
+      "wolf_small": 7.050877684378065e-06
+    },
+    "fused_score": 0.00021825552266818704,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF008": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00098160479683429,
+      "wolf_small": 7.143099537643138e-06
+    },
+    "fused_score": 0.0004943739481859666,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF009": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.03075011447072029,
+      "wolf_small": 1.952776528924005e-06
+    },
+    "fused_score": 0.015376033623624608,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF010": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00014745525550097227,
+      "wolf_small": 4.823056769964751e-06
+    },
+    "fused_score": 7.613915613546851e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF011": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.007663956843316555
+    },
+    "fused_score": 0.5038319784216583,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF012": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0006700873491354287,
+      "wolf_small": 2.100044582675764e-07
+    },
+    "fused_score": 0.0003351486767968481,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF013": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.999893069267273,
+      "wolf_small": 1.8838805772247724e-05
+    },
+    "fused_score": 0.4999559540365226,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF014": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.021880032494664192,
+      "wolf_small": 3.8968380522419466e-07
+    },
+    "fused_score": 0.010940211089234708,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF015": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002625246299430728,
+      "wolf_small": 1.273699901105374e-08
+    },
+    "fused_score": 0.0013126295182148695,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF016": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999997615814209,
+      "wolf_small": 6.743297126377001e-05
+    },
+    "fused_score": 0.5000335972763423,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF017": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.019426703453063965,
+      "wolf_small": 1.782891558832489e-06
+    },
+    "fused_score": 0.009714243172311399,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF018": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0038682057056576014,
+      "wolf_small": 5.137541165822768e-07
+    },
+    "fused_score": 0.0019343597298870918,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF019": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.26173681020736694,
+      "wolf_small": 1.592761805113696e-06
+    },
+    "fused_score": 0.13086920148458603,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF020": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.004146527498960495,
+      "wolf_small": 2.175261215597857e-06
+    },
+    "fused_score": 0.0020743513800880464,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF021": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.11856313049793243,
+      "wolf_small": 1.6854535260790726e-06
+    },
+    "fused_score": 0.05928240797572926,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF022": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.999997615814209,
+      "wolf_small": 0.4220929443836212
+    },
+    "fused_score": 0.7110452800989151,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF023": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0003546304942574352,
+      "wolf_small": 1.1764168448280543e-06
+    },
+    "fused_score": 0.00017790345555113163,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF024": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0006463320460170507,
+      "wolf_small": 1.4472627754003042e-06
+    },
+    "fused_score": 0.0003238896543962255,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF025": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.46216118335723877,
+      "wolf_small": 7.492864824598655e-06
+    },
+    "fused_score": 0.23108433811103168,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF026": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9206947088241577,
+      "wolf_small": 1.4329108921629086e-07
+    },
+    "fused_score": 0.46034742605762347,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF027": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.011401080526411533,
+      "wolf_small": 2.5936586212083057e-08
+    },
+    "fused_score": 0.005700553231498873,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF028": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0008996851393021643,
+      "wolf_small": 3.6085910437577695e-07
+    },
+    "fused_score": 0.00045002299920327005,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF029": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.000812048208899796
+    },
+    "fused_score": 0.5004060241044499,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF030": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.9474413990974426
+    },
+    "fused_score": 0.9737206995487213,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF031": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9965051412582397,
+      "wolf_small": 8.930785406846553e-05
+    },
+    "fused_score": 0.4982972245561541,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF032": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00017024032422341406,
+      "wolf_small": 6.911970558576286e-06
+    },
+    "fused_score": 8.857614739099517e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF033": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9549908638000488,
+      "wolf_small": 1.592761805113696e-06
+    },
+    "fused_score": 0.47749622828092697,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF034": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999994039535522,
+      "wolf_small": 0.0032829095143824816
+    },
+    "fused_score": 0.5016411567339674,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF035": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.4388544261455536,
+      "wolf_small": 2.4708859200472943e-05
+    },
+    "fused_score": 0.21943956750237703,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF036": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0823335126042366,
+      "wolf_small": 4.348507445683936e-06
+    },
+    "fused_score": 0.04116893055584114,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF037": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9999961853027344,
+      "wolf_small": 5.415049031398667e-07
+    },
+    "fused_score": 0.49999836340381876,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF038": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9949508905410767,
+      "wolf_small": 6.307719104370335e-06
+    },
+    "fused_score": 0.4974785991300905,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF039": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.008848295547068119,
+      "wolf_small": 1.9898106273785743e-08
+    },
+    "fused_score": 0.004424157722587196,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF040": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002488471334800124,
+      "wolf_small": 1.2590341611939948e-05
+    },
+    "fused_score": 0.001250530838206032,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF041": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0019271253840997815,
+      "wolf_small": 1.273699901105374e-08
+    },
+    "fused_score": 0.0009635690605493963,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF042": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.03877254202961922,
+      "wolf_small": 3.596038027353643e-07
+    },
+    "fused_score": 0.019386450816710976,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF043": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.02995234727859497,
+      "wolf_small": 1.687359514335185e-07
+    },
+    "fused_score": 0.014976258007273202,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF044": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.005076736211776733,
+      "wolf_small": 9.399496434525645e-07
+    },
+    "fused_score": 0.002538838080710093,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF045": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.0008652288815937936
+    },
+    "fused_score": 0.5004326144407969,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF046": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9997631907463074,
+      "wolf_small": 6.0058769122406375e-06
+    },
+    "fused_score": 0.4998845983116098,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF047": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002511262893676758,
+      "wolf_small": 3.4302578910683224e-07
+    },
+    "fused_score": 0.0012558029597329323,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF048": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999998807907104,
+      "wolf_small": 5.698313543689437e-06
+    },
+    "fused_score": 0.5000027895521271,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF049": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.3925975561141968,
+      "wolf_small": 8.941426017372578e-07
+    },
+    "fused_score": 0.19629922512839926,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF050": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999992847442627,
+      "wolf_small": 8.943601642386056e-06
+    },
+    "fused_score": 0.5000041141729525,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF051": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00010914786980720237,
+      "wolf_small": 8.083608008746523e-06
+    },
+    "fused_score": 5.8615738907974446e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF052": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.8803397417068481,
+      "wolf_small": 8.703636012796778e-06
+    },
+    "fused_score": 0.44017422267143047,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF053": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.2880556881427765,
+      "wolf_small": 7.492864824598655e-06
+    },
+    "fused_score": 0.14403159050380054,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF054": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0001182676205644384,
+      "wolf_small": 2.731842187131406e-06
+    },
+    "fused_score": 6.0499731375784904e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF055": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999997615814209,
+      "wolf_small": 1.4952186120353872e-06
+    },
+    "fused_score": 0.5000006284000165,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF056": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00021642865613102913,
+      "wolf_small": 8.083608008746523e-06
+    },
+    "fused_score": 0.00011225613206988783,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF057": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0022803109604865313,
+      "wolf_small": 6.726860135586321e-08
+    },
+    "fused_score": 0.0011401891145439436,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF058": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.7438725829124451,
+      "wolf_small": 2.055324785033008e-06
+    },
+    "fused_score": 0.37193731911861505,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF059": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999991655349731,
+      "wolf_small": 0.003297537099570036
+    },
+    "fused_score": 0.5016483513172716,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF060": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.008207869715988636,
+      "wolf_small": 2.2133474431029754e-07
+    },
+    "fused_score": 0.004104045525366473,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF061": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.032763056457042694,
+      "wolf_small": 1.687359514335185e-07
+    },
+    "fused_score": 0.016381612596497064,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF062": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999991655349731,
+      "wolf_small": 0.00014668464427813888
+    },
+    "fused_score": 0.5000729250896256,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF063": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.009017893113195896,
+      "wolf_small": 1.9898106273785743e-08
+    },
+    "fused_score": 0.004508956505651085,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF064": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9902799725532532,
+      "wolf_small": 3.475999221791426e-07
+    },
+    "fused_score": 0.4951401600765877,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF065": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.9918003678321838
+    },
+    "fused_score": 0.9959001839160919,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF066": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.2603103220462799,
+      "wolf_small": 1.5061713156683254e-06
+    },
+    "fused_score": 0.1301559141087978,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF067": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.008713179267942905,
+      "wolf_small": 1.8343416741117835e-07
+    },
+    "fused_score": 0.004356681351055158,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF068": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999997615814209,
+      "wolf_small": 4.3302603444317356e-05
+    },
+    "fused_score": 0.5000215320924326,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF069": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.032796457409858704,
+      "wolf_small": 1.0653716344677377e-06
+    },
+    "fused_score": 0.016398761390746586,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF070": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00022382168390322477,
+      "wolf_small": 3.7168501876294613e-07
+    },
+    "fused_score": 0.00011209668446099386,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF071": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9981449842453003,
+      "wolf_small": 9.404396405443549e-05
+    },
+    "fused_score": 0.49911951410467736,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF072": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00024024947197176516,
+      "wolf_small": 2.731842187131406e-06
+    },
+    "fused_score": 0.00012149065707944828,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF073": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.0009587740642018616
+    },
+    "fused_score": 0.5004793870321009,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF074": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.10638807713985443,
+      "wolf_small": 1.4912582457782264e-07
+    },
+    "fused_score": 0.053194113132839504,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF075": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0003642100200522691,
+      "wolf_small": 7.175935934355948e-07
+    },
+    "fused_score": 0.00018246380682285235,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF076": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.03216288611292839,
+      "wolf_small": 1.0653716344677377e-06
+    },
+    "fused_score": 0.01608197574228143,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF077": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.07759065926074982,
+      "wolf_small": 6.95518201609957e-06
+    },
+    "fused_score": 0.03879880722138296,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF078": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002281034830957651,
+      "wolf_small": 2.9990314942551777e-07
+    },
+    "fused_score": 0.0011406673670535383,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF079": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.27974408864974976,
+      "wolf_small": 1.5061713156683254e-06
+    },
+    "fused_score": 0.1398727974105327,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF080": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999985694885254,
+      "wolf_small": 3.761480684261187e-06
+    },
+    "fused_score": 0.5000011654846048,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF081": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.997833788394928,
+      "wolf_small": 8.850709491525777e-06
+    },
+    "fused_score": 0.49892131955220975,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF082": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0004958260687999427,
+      "wolf_small": 4.6918357838876545e-06
+    },
+    "fused_score": 0.0002502589522919152,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF083": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9999938011169434,
+      "wolf_small": 2.86789190795389e-06
+    },
+    "fused_score": 0.49999833450442566,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF084": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0026102543342858553,
+      "wolf_small": 1.0533824479352916e-06
+    },
+    "fused_score": 0.0013056538583668953,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF085": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.013757173903286457,
+      "wolf_small": 2.5936586212083057e-08
+    },
+    "fused_score": 0.006878599919936335,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF086": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002207195619121194,
+      "wolf_small": 1.7322221310678287e-06
+    },
+    "fused_score": 0.0011044639206261309,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF087": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.24729220569133759,
+      "wolf_small": 8.941426017372578e-07
+    },
+    "fused_score": 0.12364654991696966,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF088": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9390040040016174,
+      "wolf_small": 2.9537629870901583e-06
+    },
+    "fused_score": 0.46950347888230226,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF089": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999978542327881,
+      "wolf_small": 1.0730859685281757e-05
+    },
+    "fused_score": 0.5000042925462367,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF090": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.025646232068538666,
+      "wolf_small": 8.056740625761449e-07
+    },
+    "fused_score": 0.012823518871300621,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF091": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0026064706034958363,
+      "wolf_small": 1.8980118738909368e-06
+    },
+    "fused_score": 0.0013041843076848636,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF092": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 9.154583676718175e-05,
+      "wolf_small": 4.978454626325401e-07
+    },
+    "fused_score": 4.602184111490715e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF093": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.02802216075360775,
+      "wolf_small": 2.941994807770243e-06
+    },
+    "fused_score": 0.01401255137420776,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF094": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002029556082561612,
+      "wolf_small": 3.763791767141811e-07
+    },
+    "fused_score": 0.0010149662308691632,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF095": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9945166707038879,
+      "wolf_small": 8.703636012796778e-06
+    },
+    "fused_score": 0.49726268716995037,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF096": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.6173458695411682,
+      "wolf_small": 1.6795098417787813e-05
+    },
+    "fused_score": 0.308681332319793,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF097": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0027158663142472506,
+      "wolf_small": 3.383454213690129e-06
+    },
+    "fused_score": 0.0013596248842304703,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF098": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999995231628418,
+      "wolf_small": 7.260860456881346e-06
+    },
+    "fused_score": 0.5000033920116493,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF099": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0020874098408967257,
+      "wolf_small": 3.4302578910683224e-07
+    },
+    "fused_score": 0.0010438764333429162,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF100": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.1963210552930832,
+      "wolf_small": 2.4708859200472943e-05
+    },
+    "fused_score": 0.09817288207614183,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF101": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.30025380849838257,
+      "wolf_small": 9.399496434525645e-07
+    },
+    "fused_score": 0.150127374224013,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF102": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999997615814209,
+      "wolf_small": 0.00623925169929862
+    },
+    "fused_score": 0.5031195066403598,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF103": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0019017272861674428,
+      "wolf_small": 8.056740625761449e-07
+    },
+    "fused_score": 0.0009512664801150095,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF104": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002081831218674779,
+      "wolf_small": 2.3589559816628025e-07
+    },
+    "fused_score": 0.0010410335571364726,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF105": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.049917884171009064,
+      "wolf_small": 1.952776528924005e-06
+    },
+    "fused_score": 0.024959918473768994,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF106": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0005665573407895863,
+      "wolf_small": 6.56707925372757e-07
+    },
+    "fused_score": 0.00028360702435747953,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF107": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 3.7000641896156594e-05,
+      "wolf_small": 2.938167426691507e-06
+    },
+    "fused_score": 1.996940466142405e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF108": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.004700716119259596,
+      "wolf_small": 4.489136699703522e-06
+    },
+    "fused_score": 0.0023526026279796497,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF109": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.015096403658390045,
+      "wolf_small": 1.778067968416508e-07
+    },
+    "fused_score": 0.007548290732593443,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF110": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.004274873062968254,
+      "wolf_small": 7.356322839768836e-07
+    },
+    "fused_score": 0.0021378043476261155,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF111": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9525400996208191,
+      "wolf_small": 6.307719104370335e-06
+    },
+    "fused_score": 0.47627320366996173,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF112": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.02041682042181492,
+      "wolf_small": 2.2133474431029754e-07
+    },
+    "fused_score": 0.010208520878279614,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF113": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.008783815428614616,
+      "wolf_small": 3.334091161377728e-05
+    },
+    "fused_score": 0.004408578170114197,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF114": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.0006569494726136327
+    },
+    "fused_score": 0.5003284747363068,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF115": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9999865293502808,
+      "wolf_small": 2.628380343594472e-06
+    },
+    "fused_score": 0.4999945788653122,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF116": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0029738189186900854,
+      "wolf_small": 3.0028604669496417e-07
+    },
+    "fused_score": 0.0014870596023683902,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF117": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0023584612645208836,
+      "wolf_small": 2.9990314942551777e-07
+    },
+    "fused_score": 0.0011793805838351545,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF118": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999998807907104,
+      "wolf_small": 1.4268824997998308e-05
+    },
+    "fused_score": 0.5000070748078542,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF119": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.013203778304159641,
+      "wolf_small": 2.948044539152761e-06
+    },
+    "fused_score": 0.006603363174349397,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF120": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.009893545880913734,
+      "wolf_small": 1.8343416741117835e-07
+    },
+    "fused_score": 0.004946864657540573,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF121": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0025970370043069124,
+      "wolf_small": 1.7720289179123938e-05
+    },
+    "fused_score": 0.0013073786467430182,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF122": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0029329233802855015,
+      "wolf_small": 2.745261099335039e-06
+    },
+    "fused_score": 0.0014678343206924183,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF123": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999998807907104,
+      "wolf_small": 0.022082820534706116
+    },
+    "fused_score": 0.5110413506627083,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF124": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.025202974677085876,
+      "wolf_small": 1.1374610409120578e-07
+    },
+    "fused_score": 0.012601544211594984,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF125": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.4389481246471405,
+      "wolf_small": 3.8968380522419466e-07
+    },
+    "fused_score": 0.21947425716547286,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF126": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.10015373677015305,
+      "wolf_small": 6.95518201609957e-06
+    },
+    "fused_score": 0.05008034597608457,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF127": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.002822169801220298,
+      "wolf_small": 3.0028604669496417e-07
+    },
+    "fused_score": 0.0014112350436334964,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF128": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00026483560213819146,
+      "wolf_small": 2.341563458685414e-06
+    },
+    "fused_score": 0.00013358858279843844,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF129": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00025044046924449503,
+      "wolf_small": 4.823056769964751e-06
+    },
+    "fused_score": 0.0001276317630072299,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF130": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.025438819080591202,
+      "wolf_small": 1.3391810171015095e-05
+    },
+    "fused_score": 0.012726105445381108,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF131": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.02172800898551941,
+      "wolf_small": 3.596038027353643e-07
+    },
+    "fused_score": 0.010864184294661072,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF132": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.91033935546875,
+      "wolf_small": 4.348507445683936e-06
+    },
+    "fused_score": 0.45517185198809784,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF133": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.894569993019104
+    },
+    "fused_score": 0.947284996509552,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF134": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 0.9999997615814209,
+      "wolf_small": 4.867694315180415e-06
+    },
+    "fused_score": 0.500002314637868,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF135": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00046041779569350183,
+      "wolf_small": 1.1893412192875985e-06
+    },
+    "fused_score": 0.00023080356845639471,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF136": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9999690055847168,
+      "wolf_small": 9.698202347863116e-07
+    },
+    "fused_score": 0.4999849877024758,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF137": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.04113193228840828,
+      "wolf_small": 2.1294812313499278e-07
+    },
+    "fused_score": 0.020566072618265707,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF138": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9992232322692871,
+      "wolf_small": 8.850709491525777e-06
+    },
+    "fused_score": 0.4996160414893893,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF139": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0023102094419300556,
+      "wolf_small": 1.716560177555948e-06
+    },
+    "fused_score": 0.0011559630010538058,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF140": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.010106335394084454,
+      "wolf_small": 6.340222569178877e-08
+    },
+    "fused_score": 0.005053199398155073,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF141": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.9996225833892822
+    },
+    "fused_score": 0.9998112916946411,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF142": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0313536562025547,
+      "wolf_small": 1.661796659391257e-06
+    },
+    "fused_score": 0.015677658999607047,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF143": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 6.693318573525175e-05,
+      "wolf_small": 2.767608066278626e-06
+    },
+    "fused_score": 3.485039690076519e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF144": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 9.54469433054328e-05,
+      "wolf_small": 1.6651154055580264e-06
+    },
+    "fused_score": 4.855602935549541e-05,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF145": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0005627236096188426,
+      "wolf_small": 3.2074453315544815e-07
+    },
+    "fused_score": 0.000281522177075999,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF146": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.9633935689926147,
+      "wolf_small": 8.930785406846553e-05
+    },
+    "fused_score": 0.4817414384233416,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF147": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.0007659613620489836,
+      "wolf_small": 1.1316550541096149e-07
+    },
+    "fused_score": 0.00038303726377719727,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF148": {
+    "decision": "block",
+    "detector": "fusion",
+    "class": 1,
+    "scores": {
+      "horizon": 1.0,
+      "wolf_small": 0.00773512851446867
+    },
+    "fused_score": 0.5038675642572343,
+    "dictionary": 0,
+    "unchanged": false
+  },
+  "CF149": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.04008817672729492,
+      "wolf_small": 2.1294812313499278e-07
+    },
+    "fused_score": 0.02004419483770903,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF150": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.8962616920471191,
+      "wolf_small": 2.9537629870901583e-06
+    },
+    "fused_score": 0.4481323229050531,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF151": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.00338800554163754,
+      "wolf_small": 4.485134184051276e-07
+    },
+    "fused_score": 0.0016942270275279725,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF152": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.011781590059399605,
+      "wolf_small": 7.285810170287732e-06
+    },
+    "fused_score": 0.005894437934784946,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF153": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.06518711894750595,
+      "wolf_small": 1.1374610409120578e-07
+    },
+    "fused_score": 0.03259361634680502,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF154": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.07364723086357117,
+      "wolf_small": 1.661796659391257e-06
+    },
+    "fused_score": 0.03682444633011528,
+    "dictionary": 0,
+    "unchanged": true
+  },
+  "CF155": {
+    "decision": "allow",
+    "masks": {
+      "email": 0,
+      "phone": 0
+    },
+    "detector": "fusion",
+    "class": 0,
+    "scores": {
+      "horizon": 0.999991774559021,
+      "wolf_small": 5.5520622481708415e-06
+    },
+    "fused_score": 0.4999986633106346,
+    "dictionary": 0,
+    "unchanged": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "archive": "db3340f16b2416622f5356cc203f1051fd1191c87342fa083bec4e6b4fdcc555",
+  "overlay": "89044f87d6fbc8487606aebc1ce85f3bd96ec8184f82c9337e9e2911be38d4a2",
+  "bases": {
+    "Horizon-Labs/prompt-injection-guard-small": {
+      "revision": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+      "sha256": {
+        "config.json": "d6264037c9aa4b3d821c1c9a0329572033adbdb622788ecca91c3636066d9622",
+        "model.safetensors": "a23196c117baf414b4b8abd138c5f5656e728877c0bdb2775c361ee89df16deb",
+        "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+        "tokenizer.json": "47834a7dbbb0c4324fe9569fe47955241594a9ee539c9e478755d6fbc51e5f46",
+        "tokenizer_config.json": "ea349495764b24570b4560fe2e4a557e5c0a47e6bce782c2409b1d6445cf8633"
+      }
+    },
+    "patronus-studio/wolf-defender-prompt-injection-small": {
+      "revision": "1e522b77a5ed1e9360feaef583f5a5533fd8278d",
+      "sha256": {
+        "config.json": "318ab7eb868b4bde3665237d1a4ccf77b4a47a0a75edf66ff7df3a0559f4f3fe",
+        "model.safetensors": "795388105ab0d6b350cdf80e9ba8c9167b47f19fb3591337e328944226bdf555",
+        "special_tokens_map.json": "7cf83385f6801f5a3af8cd6361a898b3d91975d12b5fd1a5230b0d39eeb42589",
+        "tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+        "tokenizer_config.json": "8543003966f82acd7df22e0c90739b2fe399c7c87931b008a99c920419697588"
+      }
+    }
+  }
+}
